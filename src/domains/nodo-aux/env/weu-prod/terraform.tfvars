@@ -15,7 +15,10 @@ log_analytics_workspace_resource_group_name = "pagopa-p-monitor-rg"
 
 nodo_observability_enabled = true
 
-dns_zone_internal_prefix = "internal.uat.platform"
+nodo_observability_enabled = true
+
+
+dns_zone_internal_prefix = "internal.platform"
 
 pgres_flex_params = {
   idh_resource_tier                      = "pgflex2"
