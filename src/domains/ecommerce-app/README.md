@@ -49,6 +49,7 @@
 | <a name="module_apim_pagopa_ecommerce_technical_helpdesk_service_api_v2"></a> [apim\_pagopa\_ecommerce\_technical\_helpdesk\_service\_api\_v2](#module\_apim\_pagopa\_ecommerce\_technical\_helpdesk\_service\_api\_v2) | ./.terraform/modules/__v4__/api_management_api | n/a |
 | <a name="module_apim_pagopa_notifications_service_api_v1"></a> [apim\_pagopa\_notifications\_service\_api\_v1](#module\_apim\_pagopa\_notifications\_service\_api\_v1) | ./.terraform/modules/__v4__/api_management_api | n/a |
 | <a name="module_cert_mounter"></a> [cert\_mounter](#module\_cert\_mounter) | ./.terraform/modules/__v4__/cert_mounter | n/a |
+| <a name="module_cert_mounter_haproxy"></a> [cert\_mounter\_haproxy](#module\_cert\_mounter\_haproxy) | ./.terraform/modules/__v4__/cert_mounter | n/a |
 | <a name="module_ecommerce_cdn"></a> [ecommerce\_cdn](#module\_ecommerce\_cdn) | ./.terraform/modules/__v4__/cdn_frontdoor | n/a |
 | <a name="module_ecommerce_fe_web_test"></a> [ecommerce\_fe\_web\_test](#module\_ecommerce\_fe\_web\_test) | ./.terraform/modules/__v4__/application_insights_standard_web_test | n/a |
 | <a name="module_tag_config"></a> [tag\_config](#module\_tag\_config) | ../../tag_config | n/a |
