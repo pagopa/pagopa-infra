@@ -5478,6 +5478,26 @@
               "default": 50,
               "title": "Page Size"
             }
+          },
+          {
+            "name": "revision_result",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Revision Result",
+              "$ref": "#/components/schemas/RevisionResultEnum",
+              "nullable": true
+            }
+          },
+          {
+            "name": "ticket_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Ticket Status",
+              "type": "string",
+              "nullable": true
+            }
           }
         ],
         "responses": {
