@@ -18671,6 +18671,30 @@
         ],
         "title": "TlCommentResolve"
       },
+      "TlContributingScope": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name"
+        ],
+        "title": "TlContributingScope"
+      },
       "TlDeleteAffectedFeature": {
         "properties": {
           "id": {
@@ -21544,6 +21568,12 @@
             "title": "Reference Env",
             "type": "string",
             "nullable": true
+          },
+          "requirement_scope_id": {
+            "title": "Requirement Scope Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
           }
         },
         "type": "object",
@@ -21601,6 +21631,12 @@
           "reference_env": {
             "title": "Reference Env",
             "type": "string",
+            "nullable": true
+          },
+          "requirement_scope_id": {
+            "title": "Requirement Scope Id",
+            "type": "string",
+            "format": "uuid",
             "nullable": true
           },
           "next_feature_number": {
@@ -21707,6 +21743,12 @@
           "reference_env": {
             "title": "Reference Env",
             "type": "string",
+            "nullable": true
+          },
+          "requirement_scope_id": {
+            "title": "Requirement Scope Id",
+            "type": "string",
+            "format": "uuid",
             "nullable": true
           }
         },
@@ -22044,6 +22086,14 @@
             "title": "Env",
             "type": "string",
             "nullable": true
+          },
+          "contributing_scopes": {
+            "items": {
+              "$ref": "#/components/schemas/TlContributingScope"
+            },
+            "type": "array",
+            "title": "Contributing Scopes",
+            "default": []
           },
           "environments_available": {
             "items": {
@@ -22439,6 +22489,11 @@
           },
           "via_srs": {
             "title": "Via Srs",
+            "type": "string",
+            "nullable": true
+          },
+          "scope_code": {
+            "title": "Scope Code",
             "type": "string",
             "nullable": true
           }
