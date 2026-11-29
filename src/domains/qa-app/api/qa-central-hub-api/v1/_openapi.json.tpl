@@ -9993,6 +9993,818 @@
           }
         }
       }
+    },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/requirements": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Requirements",
+        "operationId": "list_requirements_api_v1_test_lifecycle_scopes__scope_id__requirements_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlRequirementOut"
+                  },
+                  "title": "Response List Requirements Api V1 Test Lifecycle Scopes  Scope Id  Requirements Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Create Requirement",
+        "operationId": "create_requirement_api_v1_test_lifecycle_scopes__scope_id__requirements_post",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlRequirementCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/requirements/{requirement_id}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Update Requirement",
+        "operationId": "update_requirement_api_v1_test_lifecycle_requirements__requirement_id__patch",
+        "parameters": [
+          {
+            "name": "requirement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Requirement Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlRequirementUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Delete Requirement",
+        "operationId": "delete_requirement_api_v1_test_lifecycle_requirements__requirement_id__delete",
+        "parameters": [
+          {
+            "name": "requirement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Requirement Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/requirements/{requirement_id}/links": {
+      "put": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Set Requirement Links",
+        "operationId": "set_requirement_links_api_v1_test_lifecycle_requirements__requirement_id__links_put",
+        "parameters": [
+          {
+            "name": "requirement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Requirement Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlRequirementLinkSet"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/requirements/{requirement_id}/waive": {
+      "put": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Waive Requirement",
+        "operationId": "waive_requirement_api_v1_test_lifecycle_requirements__requirement_id__waive_put",
+        "parameters": [
+          {
+            "name": "requirement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Requirement Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlWaive"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/requirements/{requirement_id}/acknowledge": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Acknowledge Requirement",
+        "operationId": "acknowledge_requirement_api_v1_test_lifecycle_requirements__requirement_id__acknowledge_post",
+        "parameters": [
+          {
+            "name": "requirement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Requirement Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/documents": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Documents",
+        "operationId": "list_documents_api_v1_test_lifecycle_scopes__scope_id__documents_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlDocumentOut"
+                  },
+                  "title": "Response List Documents Api V1 Test Lifecycle Scopes  Scope Id  Documents Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Add Document",
+        "operationId": "add_document_api_v1_test_lifecycle_scopes__scope_id__documents_post",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlDocumentCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlDocumentOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/documents/{document_id}/sync": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Sync Document",
+        "operationId": "sync_document_api_v1_test_lifecycle_documents__document_id__sync_post",
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlSyncRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlSyncOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/documents/{document_id}": {
+      "delete": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Delete Document",
+        "operationId": "delete_document_api_v1_test_lifecycle_documents__document_id__delete",
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/syncs": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Syncs",
+        "operationId": "list_syncs_api_v1_test_lifecycle_scopes__scope_id__syncs_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlSyncOut"
+                  },
+                  "title": "Response List Syncs Api V1 Test Lifecycle Scopes  Scope Id  Syncs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/syncs/{sync_id}/acknowledge": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Acknowledge Sync",
+        "operationId": "acknowledge_sync_api_v1_test_lifecycle_syncs__sync_id__acknowledge_post",
+        "parameters": [
+          {
+            "name": "sync_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Sync Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlSyncOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/link-suggestions": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Link Suggestions",
+        "operationId": "link_suggestions_api_v1_test_lifecycle_scopes__scope_id__link_suggestions_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlLinkSuggestion"
+                  },
+                  "title": "Response Link Suggestions Api V1 Test Lifecycle Scopes  Scope Id  Link Suggestions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/traceability": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Traceability Cards",
+        "operationId": "traceability_cards_api_v1_test_lifecycle_traceability_get",
+        "parameters": [
+          {
+            "name": "env",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Env",
+              "type": "string",
+              "pattern": "^(DEV|UAT|PROD)$",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlTraceCard"
+                  },
+                  "title": "Response Traceability Cards Api V1 Test Lifecycle Traceability Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/traceability/{scope_id}": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Traceability Detail",
+        "operationId": "traceability_detail_api_v1_test_lifecycle_traceability__scope_id__get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          },
+          {
+            "name": "env",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Env",
+              "type": "string",
+              "pattern": "^(DEV|UAT|PROD)$",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlTraceDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/traceability/{scope_id}/csv": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Traceability Csv",
+        "operationId": "traceability_csv_api_v1_test_lifecycle_traceability__scope_id__csv_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          },
+          {
+            "name": "env",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Env",
+              "type": "string",
+              "pattern": "^(DEV|UAT|PROD)$",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -18043,6 +18855,98 @@
         ],
         "title": "TlDeleteResult"
       },
+      "TlDocumentCreate": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brd",
+              "srs"
+            ],
+            "title": "Kind"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "actor_email": {
+            "title": "Actor Email",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "url"
+        ],
+        "title": "TlDocumentCreate"
+      },
+      "TlDocumentOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brd",
+              "srs"
+            ],
+            "title": "Kind"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "confluence_page_id": {
+            "title": "Confluence Page Id",
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "nullable": true
+          },
+          "doc_version": {
+            "title": "Doc Version",
+            "type": "integer",
+            "nullable": true
+          },
+          "last_synced_at": {
+            "title": "Last Synced At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "last_synced_by": {
+            "title": "Last Synced By",
+            "type": "string",
+            "nullable": true
+          },
+          "requirement_count": {
+            "type": "integer",
+            "title": "Requirement Count",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "scope_id",
+          "kind",
+          "url"
+        ],
+        "title": "TlDocumentOut"
+      },
       "TlExamples": {
         "properties": {
           "headers": {
@@ -18712,6 +19616,22 @@
         ],
         "title": "TlImportGitResult"
       },
+      "TlImportanceCount": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "default": 0
+          },
+          "covered_green": {
+            "type": "integer",
+            "title": "Covered Green",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "TlImportanceCount"
+      },
       "TlIssueActor": {
         "properties": {
           "actor_email": {
@@ -19001,6 +19921,36 @@
           "message"
         ],
         "title": "TlLineError"
+      },
+      "TlLinkSuggestion": {
+        "properties": {
+          "srs_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Srs Id"
+          },
+          "srs_code": {
+            "type": "string",
+            "title": "Srs Code"
+          },
+          "brd_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Brd Id"
+          },
+          "brd_code": {
+            "type": "string",
+            "title": "Brd Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "srs_id",
+          "srs_code",
+          "brd_id",
+          "brd_code"
+        ],
+        "title": "TlLinkSuggestion"
       },
       "TlMigrationActor": {
         "properties": {
@@ -19559,6 +20509,35 @@
         ],
         "title": "TlPreviewOut"
       },
+      "TlRadarFinding": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "requirement_id": {
+            "title": "Requirement Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "code",
+          "message"
+        ],
+        "title": "TlRadarFinding"
+      },
       "TlRebaseApply": {
         "properties": {
           "lock_version": {
@@ -19709,6 +20688,274 @@
           "lock_version"
         ],
         "title": "TlRebaseView"
+      },
+      "TlRequirementCreate": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brd",
+              "srs"
+            ],
+            "title": "Kind"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes",
+            "default": ""
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "must",
+              "should",
+              "could",
+              "wont"
+            ],
+            "title": "Importance",
+            "default": "should"
+          },
+          "req_type": {
+            "title": "Req Type",
+            "type": "string",
+            "enum": [
+              "F",
+              "NF"
+            ],
+            "nullable": true
+          },
+          "jira_issue": {
+            "title": "Jira Issue",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "code",
+          "title"
+        ],
+        "title": "TlRequirementCreate"
+      },
+      "TlRequirementLinkSet": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "title": "TlRequirementLinkSet"
+      },
+      "TlRequirementOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brd",
+              "srs"
+            ],
+            "title": "Kind"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "doc_ref": {
+            "title": "Doc Ref",
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "must",
+              "should",
+              "could",
+              "wont"
+            ],
+            "title": "Importance"
+          },
+          "req_type": {
+            "title": "Req Type",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_issue": {
+            "title": "Jira Issue",
+            "type": "string",
+            "nullable": true
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "document",
+              "manual"
+            ],
+            "title": "Origin"
+          },
+          "doc_state": {
+            "title": "Doc State",
+            "type": "string",
+            "enum": [
+              "in_sync",
+              "changed",
+              "missing_in_document"
+            ],
+            "nullable": true
+          },
+          "testable": {
+            "type": "boolean",
+            "title": "Testable"
+          },
+          "waiver_reason": {
+            "title": "Waiver Reason",
+            "type": "string",
+            "nullable": true
+          },
+          "review_needed": {
+            "type": "boolean",
+            "title": "Review Needed"
+          },
+          "nonstandard_code": {
+            "type": "boolean",
+            "title": "Nonstandard Code",
+            "default": false
+          },
+          "brd_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Brd Ids",
+            "default": []
+          },
+          "srs_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Srs Ids",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "scope_id",
+          "kind",
+          "code",
+          "title",
+          "description",
+          "notes",
+          "importance",
+          "origin",
+          "testable",
+          "review_needed"
+        ],
+        "title": "TlRequirementOut"
+      },
+      "TlRequirementUpdate": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "title": "Description",
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string",
+            "nullable": true
+          },
+          "importance": {
+            "title": "Importance",
+            "type": "string",
+            "enum": [
+              "must",
+              "should",
+              "could",
+              "wont"
+            ],
+            "nullable": true
+          },
+          "req_type": {
+            "title": "Req Type",
+            "type": "string",
+            "enum": [
+              "F",
+              "NF"
+            ],
+            "nullable": true
+          },
+          "jira_issue": {
+            "title": "Jira Issue",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "TlRequirementUpdate"
       },
       "TlRestoreHeaderOut": {
         "properties": {
@@ -20287,6 +21534,16 @@
             "title": "Jira Component",
             "type": "string",
             "nullable": true
+          },
+          "requirement_prefix": {
+            "title": "Requirement Prefix",
+            "type": "string",
+            "nullable": true
+          },
+          "reference_env": {
+            "title": "Reference Env",
+            "type": "string",
+            "nullable": true
           }
         },
         "type": "object",
@@ -20333,6 +21590,16 @@
           },
           "jira_component": {
             "title": "Jira Component",
+            "type": "string",
+            "nullable": true
+          },
+          "requirement_prefix": {
+            "title": "Requirement Prefix",
+            "type": "string",
+            "nullable": true
+          },
+          "reference_env": {
+            "title": "Reference Env",
             "type": "string",
             "nullable": true
           },
@@ -20431,6 +21698,16 @@
             "title": "Jira Component",
             "type": "string",
             "nullable": true
+          },
+          "requirement_prefix": {
+            "title": "Requirement Prefix",
+            "type": "string",
+            "nullable": true
+          },
+          "reference_env": {
+            "title": "Reference Env",
+            "type": "string",
+            "nullable": true
           }
         },
         "type": "object",
@@ -20468,6 +21745,103 @@
           "implemented"
         ],
         "title": "TlStepPhraseOut"
+      },
+      "TlSyncDiff": {
+        "properties": {
+          "added": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Added",
+            "default": []
+          },
+          "changed": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Changed",
+            "default": []
+          },
+          "removed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Removed",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "TlSyncDiff"
+      },
+      "TlSyncOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "acknowledged_at": {
+            "title": "Acknowledged At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "diff": {
+            "$ref": "#/components/schemas/TlSyncDiff"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "scope_id",
+          "actor",
+          "created_at",
+          "diff"
+        ],
+        "title": "TlSyncOut"
+      },
+      "TlSyncRequest": {
+        "properties": {
+          "actor_email": {
+            "title": "Actor Email",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "TlSyncRequest"
       },
       "TlTagCleanup": {
         "properties": {
@@ -20532,6 +21906,556 @@
         ],
         "title": "TlTagCleanupRow",
         "description": "A scenario that carries test-type tags (they belong to the file)."
+      },
+      "TlTraceCard": {
+        "properties": {
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "prefix": {
+            "type": "string",
+            "title": "Prefix"
+          },
+          "brd_count": {
+            "type": "integer",
+            "title": "Brd Count"
+          },
+          "srs_count": {
+            "type": "integer",
+            "title": "Srs Count"
+          },
+          "readiness": {
+            "title": "Readiness",
+            "type": "number",
+            "nullable": true
+          },
+          "by_importance": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TlImportanceCount"
+            },
+            "type": "object",
+            "title": "By Importance",
+            "default": {}
+          },
+          "test_types": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Test Types",
+            "default": {}
+          },
+          "radar_count": {
+            "type": "integer",
+            "title": "Radar Count",
+            "default": 0
+          },
+          "unacknowledged_sync": {
+            "type": "boolean",
+            "title": "Unacknowledged Sync",
+            "default": false
+          },
+          "env": {
+            "title": "Env",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope_id",
+          "code",
+          "name",
+          "prefix",
+          "brd_count",
+          "srs_count"
+        ],
+        "title": "TlTraceCard"
+      },
+      "TlTraceDetail": {
+        "properties": {
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "prefix": {
+            "type": "string",
+            "title": "Prefix"
+          },
+          "brd_count": {
+            "type": "integer",
+            "title": "Brd Count"
+          },
+          "srs_count": {
+            "type": "integer",
+            "title": "Srs Count"
+          },
+          "readiness": {
+            "title": "Readiness",
+            "type": "number",
+            "nullable": true
+          },
+          "by_importance": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TlImportanceCount"
+            },
+            "type": "object",
+            "title": "By Importance",
+            "default": {}
+          },
+          "test_types": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Test Types",
+            "default": {}
+          },
+          "radar_count": {
+            "type": "integer",
+            "title": "Radar Count",
+            "default": 0
+          },
+          "unacknowledged_sync": {
+            "type": "boolean",
+            "title": "Unacknowledged Sync",
+            "default": false
+          },
+          "env": {
+            "title": "Env",
+            "type": "string",
+            "nullable": true
+          },
+          "environments_available": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Environments Available",
+            "default": []
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/TlDocumentOut"
+            },
+            "type": "array",
+            "title": "Documents",
+            "default": []
+          },
+          "last_sync": {
+            "$ref": "#/components/schemas/TlSyncOut",
+            "nullable": true
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/TlTraceRequirement"
+            },
+            "type": "array",
+            "title": "Requirements",
+            "default": []
+          },
+          "radar": {
+            "items": {
+              "$ref": "#/components/schemas/TlRadarFinding"
+            },
+            "type": "array",
+            "title": "Radar",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope_id",
+          "code",
+          "name",
+          "prefix",
+          "brd_count",
+          "srs_count"
+        ],
+        "title": "TlTraceDetail"
+      },
+      "TlTraceExternal": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "run_at": {
+            "title": "Run At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "TlTraceExternal"
+      },
+      "TlTraceRequirement": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brd",
+              "srs"
+            ],
+            "title": "Kind"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "doc_ref": {
+            "title": "Doc Ref",
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "must",
+              "should",
+              "could",
+              "wont"
+            ],
+            "title": "Importance"
+          },
+          "req_type": {
+            "title": "Req Type",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_issue": {
+            "title": "Jira Issue",
+            "type": "string",
+            "nullable": true
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "document",
+              "manual"
+            ],
+            "title": "Origin"
+          },
+          "doc_state": {
+            "title": "Doc State",
+            "type": "string",
+            "enum": [
+              "in_sync",
+              "changed",
+              "missing_in_document"
+            ],
+            "nullable": true
+          },
+          "testable": {
+            "type": "boolean",
+            "title": "Testable"
+          },
+          "waiver_reason": {
+            "title": "Waiver Reason",
+            "type": "string",
+            "nullable": true
+          },
+          "review_needed": {
+            "type": "boolean",
+            "title": "Review Needed"
+          },
+          "nonstandard_code": {
+            "type": "boolean",
+            "title": "Nonstandard Code",
+            "default": false
+          },
+          "brd_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Brd Ids",
+            "default": []
+          },
+          "srs_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Srs Ids",
+            "default": []
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "none",
+              "planned",
+              "hollow",
+              "covered"
+            ],
+            "title": "Coverage",
+            "default": "none"
+          },
+          "test_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Test Types",
+            "default": []
+          },
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/TlTraceScenario"
+            },
+            "type": "array",
+            "title": "Scenarios",
+            "default": []
+          },
+          "result": {
+            "$ref": "#/components/schemas/TlTraceResult"
+          },
+          "srs_covered": {
+            "title": "Srs Covered",
+            "type": "integer",
+            "nullable": true
+          },
+          "srs_total": {
+            "title": "Srs Total",
+            "type": "integer",
+            "nullable": true
+          },
+          "brd_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Brd Codes",
+            "default": []
+          },
+          "srs_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Srs Codes",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "scope_id",
+          "kind",
+          "code",
+          "title",
+          "description",
+          "notes",
+          "importance",
+          "origin",
+          "testable",
+          "review_needed",
+          "result"
+        ],
+        "title": "TlTraceRequirement"
+      },
+      "TlTraceResult": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "green",
+              "amber",
+              "red",
+              "grey"
+            ],
+            "title": "State"
+          },
+          "satisfaction": {
+            "title": "Satisfaction",
+            "type": "number",
+            "nullable": true
+          },
+          "passed": {
+            "type": "integer",
+            "title": "Passed",
+            "default": 0
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "default": 0
+          },
+          "external": {
+            "items": {
+              "$ref": "#/components/schemas/TlTraceExternal"
+            },
+            "type": "array",
+            "title": "External",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "TlTraceResult"
+      },
+      "TlTraceScenario": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scenario Id"
+          },
+          "scenario_tag": {
+            "type": "string",
+            "title": "Scenario Tag"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "feature_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Feature Id"
+          },
+          "feature_code": {
+            "type": "string",
+            "title": "Feature Code"
+          },
+          "feature_title": {
+            "type": "string",
+            "title": "Feature Title"
+          },
+          "feature_status": {
+            "type": "string",
+            "title": "Feature Status"
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "nullable": true
+          },
+          "status_tag": {
+            "type": "string",
+            "title": "Status Tag"
+          },
+          "flaky": {
+            "type": "boolean",
+            "title": "Flaky",
+            "default": false
+          },
+          "published": {
+            "type": "boolean",
+            "title": "Published"
+          },
+          "result": {
+            "title": "Result",
+            "type": "string",
+            "nullable": true
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "run_at": {
+            "title": "Run At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
+            "nullable": true
+          },
+          "via_srs": {
+            "title": "Via Srs",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "scenario_tag",
+          "title",
+          "feature_id",
+          "feature_code",
+          "feature_title",
+          "feature_status",
+          "status_tag",
+          "published"
+        ],
+        "title": "TlTraceScenario"
       },
       "TlTransitionAction": {
         "type": "string",
@@ -20649,6 +22573,24 @@
           "created_at"
         ],
         "title": "TlVersionOut"
+      },
+      "TlWaive": {
+        "properties": {
+          "testable": {
+            "type": "boolean",
+            "title": "Testable"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "testable"
+        ],
+        "title": "TlWaive"
       },
       "TrendWeek": {
         "properties": {
