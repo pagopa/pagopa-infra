@@ -3,7 +3,7 @@
 ##############
 
 module "apim_fdr_nodo_dei_pagamenti_legacy_product" {
-  source = "./.terraform/modules/__v3__/api_management_product"
+  source = "./.terraform/modules/__v4__/api_management_product"
 
   product_id   = "fdr-legacy"
   display_name = "FdR Legacy - Nodo dei Pagamenti"
@@ -94,8 +94,6 @@ resource "azurerm_api_management_api" "apim_fdr_per_pa_api_v1" {
   path         = local.apim_fdr_legacy_api.path
   protocols    = ["https"]
 
-  soap_pass_through = true
-
   import {
     content_format = "wsdl"
     content_value  = file("./api/fdr-legacy/v1/NodoPerPa.wsdl")
@@ -121,7 +119,6 @@ resource "azurerm_api_management_api" "apim_fdr_per_psp_api_v1" {
   path         = local.apim_fdr_legacy_api.path_psp
   protocols    = ["https"]
 
-  soap_pass_through = true
 
   import {
     content_format = "wsdl"

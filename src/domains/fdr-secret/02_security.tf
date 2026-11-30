@@ -6,7 +6,7 @@ resource "azurerm_resource_group" "sec_rg" {
 }
 
 module "key_vault" {
-  source = "git::https://github.com/pagopa/terraform-azurerm-v3.git//key_vault?ref=v8.53.0"
+  source = "./.terraform/modules/__v4__/key_vault"
 
   name                       = "${local.product}-${var.domain}-kv"
   location                   = azurerm_resource_group.sec_rg.location
@@ -73,24 +73,20 @@ resource "azurerm_key_vault_access_policy" "adgroup_externals_policy" {
   certificate_permissions = ["Get", "List", "Update", "Create", "Import", "Delete", "Restore", "Purge", "Recover"]
 }
 
-
-data "azuread_service_principal" "pipe_principal" {
-  count        = var.enable_iac_pipeline ? 1 : 0
-  display_name = format("pagopaspa-pagoPA-projects-%s", data.azurerm_subscription.current.subscription_id)
-}
-
 resource "azurerm_key_vault_access_policy" "azdevops_pipe_policy" {
-  count        = var.enable_iac_pipeline ? 1 : 0
+  count = var.enable_iac_pipeline ? 1 : 0
+
   key_vault_id = module.key_vault.id
   tenant_id    = data.azurerm_client_config.current.tenant_id
-  object_id    = data.azuread_service_principal.pipe_principal[0].object_id
+  object_id    = "e73ff119-2597-4307-9b70-34d456b7642f"
 
-  secret_permissions      = ["Get", "List", "Set", ]
+  secret_permissions      = ["Get", "List", "Set"]
   certificate_permissions = ["SetIssuers", "DeleteIssuers", "Purge", "List", "Get"]
   key_permissions         = ["Get", "List", "Update", "Create", "Import", "Delete", "Encrypt", "Decrypt"]
 
   storage_permissions = []
 }
+
 
 ################
 ##   Secrets  ##
@@ -99,7 +95,7 @@ resource "azurerm_key_vault_access_policy" "azdevops_pipe_policy" {
 # create json letsencrypt inside kv
 # requierd: Docker
 module "letsencrypt_fdr" {
-  source = "git::https://github.com/pagopa/terraform-azurerm-v3.git//letsencrypt_credential?ref=v8.53.0"
+  source = "./.terraform/modules/__v4__/letsencrypt_credential"
 
   prefix            = var.prefix
   env               = var.env_short
