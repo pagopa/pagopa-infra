@@ -1,11 +1,8 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Pagopa Debt Position Handler API",
-    "description": "API's that will be used for pagoPA POS flow integration",
-    "contact": {
-      "name": "pagoPA - Touchpoints team"
-    },
+    "title": "pagoPA posgw - debt position handler API",
+    "description": "API to create and invalidate debt positions for the POS gateway flow",
     "version": "1.0.0"
   },
   "servers": [
