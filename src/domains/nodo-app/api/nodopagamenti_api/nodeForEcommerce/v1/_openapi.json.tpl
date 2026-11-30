@@ -259,21 +259,6 @@
           }
         }
       },
-      "PaymentStatusRequest": {
-        "required": [
-          "caller"
-        ],
-        "type": "object",
-        "properties": {
-          "caller": {
-            "type": "string"
-          },
-          "daysToGoBack": {
-            "type": "integer",
-            "format": "int32"
-          }
-        }
-      },
       "PaymentStatusData": {
         "required": [
           "id",
@@ -301,11 +286,11 @@
           },
           "notice_id": {
             "type": "string",
-            "description": "Numero dell'avviso di pagamento (IUV) formato esteso 18 caratteri"
+            "description": "Identificativo del creditore dal sistema del PSP (notice number)"
           },
           "creditor_reference_id": {
             "type": "string",
-            "description": "Identificativo del creditore dal sistema del PSP"
+            "description": "Numero dell'avviso di pagamento (IUV) formato esteso 18 caratteri"
           },
           "payment_token": {
             "type": "string",
