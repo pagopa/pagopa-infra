@@ -1,7 +1,5 @@
 <fragment>
 
-        <set-variable name="paymentStatus_subkey" value="@(context.Request.Headers.GetValueOrDefault("Ocp-Apim-Subscription-Key", ""))" />
-
         <set-variable name="paymentStatus_userId" value="@(context.User?.Id ?? "NONE")" />
 
         <choose>
