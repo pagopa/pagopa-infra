@@ -5498,6 +5498,16 @@
               "type": "string",
               "nullable": true
             }
+          },
+          {
+            "name": "with_tickets",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "With Tickets"
+            }
           }
         ],
         "responses": {
