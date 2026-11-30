@@ -10004,13 +10004,190 @@
         }
       }
     },
-    "/api/v1/test-lifecycle/scopes/{scope_id}/requirements": {
+    "/api/v1/test-lifecycle/test-objects": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Test Objects",
+        "operationId": "list_test_objects_api_v1_test_lifecycle_test_objects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TlTestObjectOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Test Objects Api V1 Test Lifecycle Test Objects Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/test-objects/{test_object_id}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Patch Test Object",
+        "operationId": "patch_test_object_api_v1_test_lifecycle_test_objects__test_object_id__patch",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlTestObjectPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlTestObjectOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/test-objects/{test_object_id}/requirements": {
       "get": {
         "tags": [
           "test-lifecycle"
         ],
         "summary": "List Requirements",
-        "operationId": "list_requirements_api_v1_test_lifecycle_scopes__scope_id__requirements_get",
+        "operationId": "list_requirements_api_v1_test_lifecycle_test_objects__test_object_id__requirements_get",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlRequirementOut"
+                  },
+                  "title": "Response List Requirements Api V1 Test Lifecycle Test Objects  Test Object Id  Requirements Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Create Requirement",
+        "operationId": "create_requirement_api_v1_test_lifecycle_test_objects__test_object_id__requirements_post",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlRequirementCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/requirements": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Scope Requirements",
+        "description": "Requirements the scenarios of a scope can carry (those of its test object).",
+        "operationId": "list_scope_requirements_api_v1_test_lifecycle_scopes__scope_id__requirements_get",
         "parameters": [
           {
             "name": "scope_id",
@@ -10033,58 +10210,7 @@
                   "items": {
                     "$ref": "#/components/schemas/TlRequirementOut"
                   },
-                  "title": "Response List Requirements Api V1 Test Lifecycle Scopes  Scope Id  Requirements Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "test-lifecycle"
-        ],
-        "summary": "Create Requirement",
-        "operationId": "create_requirement_api_v1_test_lifecycle_scopes__scope_id__requirements_post",
-        "parameters": [
-          {
-            "name": "scope_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Scope Id"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TlRequirementCreate"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TlRequirementOut"
+                  "title": "Response List Scope Requirements Api V1 Test Lifecycle Scopes  Scope Id  Requirements Get"
                 }
               }
             }
@@ -10338,22 +10464,22 @@
         }
       }
     },
-    "/api/v1/test-lifecycle/scopes/{scope_id}/documents": {
+    "/api/v1/test-lifecycle/test-objects/{test_object_id}/documents": {
       "get": {
         "tags": [
           "test-lifecycle"
         ],
         "summary": "List Documents",
-        "operationId": "list_documents_api_v1_test_lifecycle_scopes__scope_id__documents_get",
+        "operationId": "list_documents_api_v1_test_lifecycle_test_objects__test_object_id__documents_get",
         "parameters": [
           {
-            "name": "scope_id",
+            "name": "test_object_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid",
-              "title": "Scope Id"
+              "title": "Test Object Id"
             }
           }
         ],
@@ -10367,7 +10493,7 @@
                   "items": {
                     "$ref": "#/components/schemas/TlDocumentOut"
                   },
-                  "title": "Response List Documents Api V1 Test Lifecycle Scopes  Scope Id  Documents Get"
+                  "title": "Response List Documents Api V1 Test Lifecycle Test Objects  Test Object Id  Documents Get"
                 }
               }
             }
@@ -10389,16 +10515,16 @@
           "test-lifecycle"
         ],
         "summary": "Add Document",
-        "operationId": "add_document_api_v1_test_lifecycle_scopes__scope_id__documents_post",
+        "operationId": "add_document_api_v1_test_lifecycle_test_objects__test_object_id__documents_post",
         "parameters": [
           {
-            "name": "scope_id",
+            "name": "test_object_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid",
-              "title": "Scope Id"
+              "title": "Test Object Id"
             }
           }
         ],
@@ -10525,22 +10651,22 @@
         }
       }
     },
-    "/api/v1/test-lifecycle/scopes/{scope_id}/syncs": {
+    "/api/v1/test-lifecycle/test-objects/{test_object_id}/syncs": {
       "get": {
         "tags": [
           "test-lifecycle"
         ],
         "summary": "List Syncs",
-        "operationId": "list_syncs_api_v1_test_lifecycle_scopes__scope_id__syncs_get",
+        "operationId": "list_syncs_api_v1_test_lifecycle_test_objects__test_object_id__syncs_get",
         "parameters": [
           {
-            "name": "scope_id",
+            "name": "test_object_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid",
-              "title": "Scope Id"
+              "title": "Test Object Id"
             }
           }
         ],
@@ -10554,7 +10680,7 @@
                   "items": {
                     "$ref": "#/components/schemas/TlSyncOut"
                   },
-                  "title": "Response List Syncs Api V1 Test Lifecycle Scopes  Scope Id  Syncs Get"
+                  "title": "Response List Syncs Api V1 Test Lifecycle Test Objects  Test Object Id  Syncs Get"
                 }
               }
             }
@@ -10615,22 +10741,22 @@
         }
       }
     },
-    "/api/v1/test-lifecycle/scopes/{scope_id}/link-suggestions": {
+    "/api/v1/test-lifecycle/test-objects/{test_object_id}/link-suggestions": {
       "get": {
         "tags": [
           "test-lifecycle"
         ],
         "summary": "Link Suggestions",
-        "operationId": "link_suggestions_api_v1_test_lifecycle_scopes__scope_id__link_suggestions_get",
+        "operationId": "link_suggestions_api_v1_test_lifecycle_test_objects__test_object_id__link_suggestions_get",
         "parameters": [
           {
-            "name": "scope_id",
+            "name": "test_object_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid",
-              "title": "Scope Id"
+              "title": "Test Object Id"
             }
           }
         ],
@@ -10644,7 +10770,7 @@
                   "items": {
                     "$ref": "#/components/schemas/TlLinkSuggestion"
                   },
-                  "title": "Response Link Suggestions Api V1 Test Lifecycle Scopes  Scope Id  Link Suggestions Get"
+                  "title": "Response Link Suggestions Api V1 Test Lifecycle Test Objects  Test Object Id  Link Suggestions Get"
                 }
               }
             }
@@ -10669,40 +10795,17 @@
         ],
         "summary": "Traceability Cards",
         "operationId": "traceability_cards_api_v1_test_lifecycle_traceability_get",
-        "parameters": [
-          {
-            "name": "env",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "title": "Env",
-              "type": "string",
-              "pattern": "^(DEV|UAT|PROD)$",
-              "nullable": true
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/TlTraceCard"
                   },
+                  "type": "array",
                   "title": "Response Traceability Cards Api V1 Test Lifecycle Traceability Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -10710,33 +10813,22 @@
         }
       }
     },
-    "/api/v1/test-lifecycle/traceability/{scope_id}": {
+    "/api/v1/test-lifecycle/traceability/{test_object_id}": {
       "get": {
         "tags": [
           "test-lifecycle"
         ],
         "summary": "Traceability Detail",
-        "operationId": "traceability_detail_api_v1_test_lifecycle_traceability__scope_id__get",
+        "operationId": "traceability_detail_api_v1_test_lifecycle_traceability__test_object_id__get",
         "parameters": [
           {
-            "name": "scope_id",
+            "name": "test_object_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid",
-              "title": "Scope Id"
-            }
-          },
-          {
-            "name": "env",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "title": "Env",
-              "type": "string",
-              "pattern": "^(DEV|UAT|PROD)$",
-              "nullable": true
+              "title": "Test Object Id"
             }
           }
         ],
@@ -10764,33 +10856,22 @@
         }
       }
     },
-    "/api/v1/test-lifecycle/traceability/{scope_id}/csv": {
+    "/api/v1/test-lifecycle/traceability/{test_object_id}/csv": {
       "get": {
         "tags": [
           "test-lifecycle"
         ],
         "summary": "Traceability Csv",
-        "operationId": "traceability_csv_api_v1_test_lifecycle_traceability__scope_id__csv_get",
+        "operationId": "traceability_csv_api_v1_test_lifecycle_traceability__test_object_id__csv_get",
         "parameters": [
           {
-            "name": "scope_id",
+            "name": "test_object_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid",
-              "title": "Scope Id"
-            }
-          },
-          {
-            "name": "env",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "title": "Env",
-              "type": "string",
-              "pattern": "^(DEV|UAT|PROD)$",
-              "nullable": true
+              "title": "Test Object Id"
             }
           }
         ],
@@ -18907,6 +18988,11 @@
             "title": "Actor Email",
             "type": "string",
             "nullable": true
+          },
+          "initiative": {
+            "title": "Initiative",
+            "type": "string",
+            "nullable": true
           }
         },
         "type": "object",
@@ -18923,10 +19009,10 @@
             "format": "uuid",
             "title": "Id"
           },
-          "scope_id": {
+          "test_object_id": {
             "type": "string",
             "format": "uuid",
-            "title": "Scope Id"
+            "title": "Test Object Id"
           },
           "kind": {
             "type": "string",
@@ -18935,6 +19021,11 @@
               "srs"
             ],
             "title": "Kind"
+          },
+          "initiative": {
+            "title": "Initiative",
+            "type": "string",
+            "nullable": true
           },
           "url": {
             "type": "string",
@@ -18975,7 +19066,7 @@
         "type": "object",
         "required": [
           "id",
-          "scope_id",
+          "test_object_id",
           "kind",
           "url"
         ],
@@ -19665,6 +19756,44 @@
         },
         "type": "object",
         "title": "TlImportanceCount"
+      },
+      "TlInitiativeSummary": {
+        "properties": {
+          "initiative": {
+            "type": "string",
+            "title": "Initiative"
+          },
+          "brd_count": {
+            "type": "integer",
+            "title": "Brd Count"
+          },
+          "srs_count": {
+            "type": "integer",
+            "title": "Srs Count"
+          },
+          "readiness": {
+            "title": "Readiness",
+            "type": "number",
+            "nullable": true
+          },
+          "covered": {
+            "type": "integer",
+            "title": "Covered",
+            "default": 0
+          },
+          "must_total": {
+            "type": "integer",
+            "title": "Must Total",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "initiative",
+          "brd_count",
+          "srs_count"
+        ],
+        "title": "TlInitiativeSummary"
       },
       "TlIssueActor": {
         "properties": {
@@ -20809,10 +20938,10 @@
             "format": "uuid",
             "title": "Id"
           },
-          "scope_id": {
+          "test_object_id": {
             "type": "string",
             "format": "uuid",
-            "title": "Scope Id"
+            "title": "Test Object Id"
           },
           "document_id": {
             "title": "Document Id",
@@ -20831,6 +20960,11 @@
           "code": {
             "type": "string",
             "title": "Code"
+          },
+          "initiative": {
+            "title": "Initiative",
+            "type": "string",
+            "nullable": true
           },
           "doc_ref": {
             "title": "Doc Ref",
@@ -20927,7 +21061,7 @@
         "type": "object",
         "required": [
           "id",
-          "scope_id",
+          "test_object_id",
           "kind",
           "code",
           "title",
@@ -21569,20 +21703,9 @@
             "type": "string",
             "nullable": true
           },
-          "requirement_prefix": {
-            "title": "Requirement Prefix",
+          "test_object": {
+            "title": "Test Object",
             "type": "string",
-            "nullable": true
-          },
-          "reference_env": {
-            "title": "Reference Env",
-            "type": "string",
-            "nullable": true
-          },
-          "requirement_scope_id": {
-            "title": "Requirement Scope Id",
-            "type": "string",
-            "format": "uuid",
             "nullable": true
           }
         },
@@ -21633,20 +21756,15 @@
             "type": "string",
             "nullable": true
           },
-          "requirement_prefix": {
-            "title": "Requirement Prefix",
-            "type": "string",
-            "nullable": true
-          },
-          "reference_env": {
-            "title": "Reference Env",
-            "type": "string",
-            "nullable": true
-          },
-          "requirement_scope_id": {
-            "title": "Requirement Scope Id",
+          "test_object_id": {
+            "title": "Test Object Id",
             "type": "string",
             "format": "uuid",
+            "nullable": true
+          },
+          "test_object": {
+            "title": "Test Object",
+            "type": "string",
             "nullable": true
           },
           "next_feature_number": {
@@ -21745,20 +21863,9 @@
             "type": "string",
             "nullable": true
           },
-          "requirement_prefix": {
-            "title": "Requirement Prefix",
+          "test_object": {
+            "title": "Test Object",
             "type": "string",
-            "nullable": true
-          },
-          "reference_env": {
-            "title": "Reference Env",
-            "type": "string",
-            "nullable": true
-          },
-          "requirement_scope_id": {
-            "title": "Requirement Scope Id",
-            "type": "string",
-            "format": "uuid",
             "nullable": true
           }
         },
@@ -21836,10 +21943,10 @@
             "format": "uuid",
             "title": "Id"
           },
-          "scope_id": {
+          "test_object_id": {
             "type": "string",
             "format": "uuid",
-            "title": "Scope Id"
+            "title": "Test Object Id"
           },
           "document_id": {
             "title": "Document Id",
@@ -21877,7 +21984,7 @@
         "type": "object",
         "required": [
           "id",
-          "scope_id",
+          "test_object_id",
           "actor",
           "created_at",
           "diff"
@@ -21888,6 +21995,11 @@
         "properties": {
           "actor_email": {
             "title": "Actor Email",
+            "type": "string",
+            "nullable": true
+          },
+          "initiative": {
+            "title": "Initiative",
             "type": "string",
             "nullable": true
           }
@@ -21959,24 +22071,71 @@
         "title": "TlTagCleanupRow",
         "description": "A scenario that carries test-type tags (they belong to the file)."
       },
-      "TlTraceCard": {
+      "TlTestObjectOut": {
         "properties": {
-          "scope_id": {
+          "id": {
+            "title": "Id",
             "type": "string",
             "format": "uuid",
-            "title": "Scope Id"
-          },
-          "code": {
-            "type": "string",
-            "title": "Code"
+            "nullable": true
           },
           "name": {
             "type": "string",
             "title": "Name"
           },
-          "prefix": {
+          "scope_count": {
+            "type": "integer",
+            "title": "Scope Count",
+            "default": 0
+          },
+          "reference_env": {
+            "title": "Reference Env",
             "type": "string",
-            "title": "Prefix"
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "TlTestObjectOut",
+        "description": "A component under test: `id` is None while no scope or requirement uses it yet."
+      },
+      "TlTestObjectPatch": {
+        "properties": {
+          "reference_env": {
+            "title": "Reference Env",
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "TlTestObjectPatch",
+        "description": "Only the fields sent are changed. `name` must be a candidate; if a test object with that\nname already exists the two are merged."
+      },
+      "TlTraceCard": {
+        "properties": {
+          "test_object_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Test Object Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "initiatives": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Initiatives",
+            "default": []
           },
           "brd_count": {
             "type": "integer",
@@ -22025,33 +22184,32 @@
         },
         "type": "object",
         "required": [
-          "scope_id",
-          "code",
+          "test_object_id",
           "name",
-          "prefix",
           "brd_count",
           "srs_count"
         ],
-        "title": "TlTraceCard"
+        "title": "TlTraceCard",
+        "description": "One card per test object."
       },
       "TlTraceDetail": {
         "properties": {
-          "scope_id": {
+          "test_object_id": {
             "type": "string",
             "format": "uuid",
-            "title": "Scope Id"
-          },
-          "code": {
-            "type": "string",
-            "title": "Code"
+            "title": "Test Object Id"
           },
           "name": {
             "type": "string",
             "title": "Name"
           },
-          "prefix": {
-            "type": "string",
-            "title": "Prefix"
+          "initiatives": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Initiatives",
+            "default": []
           },
           "brd_count": {
             "type": "integer",
@@ -22096,6 +22254,19 @@
             "title": "Env",
             "type": "string",
             "nullable": true
+          },
+          "reference_env": {
+            "title": "Reference Env",
+            "type": "string",
+            "nullable": true
+          },
+          "initiative_summaries": {
+            "items": {
+              "$ref": "#/components/schemas/TlInitiativeSummary"
+            },
+            "type": "array",
+            "title": "Initiative Summaries",
+            "default": []
           },
           "contributing_scopes": {
             "items": {
@@ -22144,10 +22315,8 @@
         },
         "type": "object",
         "required": [
-          "scope_id",
-          "code",
+          "test_object_id",
           "name",
-          "prefix",
           "brd_count",
           "srs_count"
         ],
@@ -22195,10 +22364,10 @@
             "format": "uuid",
             "title": "Id"
           },
-          "scope_id": {
+          "test_object_id": {
             "type": "string",
             "format": "uuid",
-            "title": "Scope Id"
+            "title": "Test Object Id"
           },
           "document_id": {
             "title": "Document Id",
@@ -22217,6 +22386,11 @@
           "code": {
             "type": "string",
             "title": "Code"
+          },
+          "initiative": {
+            "title": "Initiative",
+            "type": "string",
+            "nullable": true
           },
           "doc_ref": {
             "title": "Doc Ref",
@@ -22320,6 +22494,14 @@
             "title": "Coverage",
             "default": "none"
           },
+          "env_states": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Env States",
+            "default": {}
+          },
           "test_types": {
             "items": {
               "type": "string"
@@ -22369,7 +22551,7 @@
         "type": "object",
         "required": [
           "id",
-          "scope_id",
+          "test_object_id",
           "kind",
           "code",
           "title",
