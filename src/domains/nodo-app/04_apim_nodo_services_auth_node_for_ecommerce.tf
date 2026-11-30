@@ -105,3 +105,12 @@ resource "azurerm_api_management_api_operation_policy" "auth_close_payment_api_v
   xml_content         = file("./api/nodopagamenti_api/nodeForEcommerce/v2/wisp-closepayment.xml")
 }
 
+# paymentStatus api policy
+resource "azurerm_api_management_api_operation_policy" "auth_payment_status_api_v1_policy" {
+  api_name            = module.apim_node_for_ecommerce_api_v1.name
+  resource_group_name = data.azurerm_api_management.apim.resource_group_name
+  api_management_name = data.azurerm_api_management.apim.name
+  operation_id        = "paymentStatus"
+  xml_content         = file("./api/nodopagamenti_api/nodeForEcommerce/v1/paymentStatus_api_policy.xml")
+}
+
