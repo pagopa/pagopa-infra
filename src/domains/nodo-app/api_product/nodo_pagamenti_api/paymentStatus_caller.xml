@@ -17,7 +17,7 @@
                 </when>
                 <otherwise>
                         <set-query-parameter name="caller" exists-action="override">
-                                <value>unknown</value>
+                                <value>UNKNOWN</value>
                         </set-query-parameter>
                 </otherwise>
         </choose>

@@ -42,6 +42,8 @@ module "apim_node_for_ecommerce_api_v1" {
 
   source = "./.terraform/modules/__v3__/api_management_api"
 
+  depends_on = [azapi_resource.paymentStatus_caller]
+
   name                  = azurerm_api_management_api_version_set.node_for_ecommerce_api.name
   api_management_name   = data.azurerm_api_management.apim.name
   resource_group_name   = data.azurerm_api_management.apim.resource_group_name
