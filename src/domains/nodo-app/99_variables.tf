@@ -133,13 +133,6 @@ variable "cidr_subnet_vmss" {
   description = "VMSS network address space."
 }
 
-# nodo dei pagamenti - ndp
-variable "nodo_ndp_subscription_limit" {
-  type        = number
-  description = "subscriptions limit"
-  default     = 1000
-}
-
 variable "lb_frontend_private_ip_address" {
   type        = string
   description = "load balancer egress nodo private ip"
@@ -432,6 +425,19 @@ variable "node_decoupler_primitives" {
   type        = string
   description = "Node decoupler primitives"
   default     = "nodoChiediNumeroAvviso,nodoChiediCatalogoServizi,nodoChiediInformativaPA,nodoChiediInformativaPSP,nodoChiediTemplateInformativaPSP,nodoPAChiediInformativaPA,nodoChiediSceltaWISP,demandPaymentNotice"
+}
+
+variable "decoupler_paymenttoken_ttl_duration" {
+  type        = number
+  default     = 5184000
+  description = "Set the TTL for the payment tokens cached by Decoupler"
+}
+
+variable "decoupler_fiscalCodeNoticeNumber_ttl_duration" {
+  type = number
+  //  default     = 3600 // 1 hour
+  default     = 86400 // 24 hour
+  description = "Set the TTL for the fiscalCode-noticeNumber tokens cached by Decoupler"
 }
 
 
