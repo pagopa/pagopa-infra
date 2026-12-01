@@ -102,6 +102,6 @@ resource "azurerm_monitor_activity_log_alert" "biz_send_filter_stream_stopped" {
     action_group_id = data.azurerm_monitor_action_group.opsgenie[0].id
   }
 
-  tags = module.tag_config.tags
+  tags     = module.tag_config.tags
   location = var.location
 }
