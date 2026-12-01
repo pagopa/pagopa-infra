@@ -7413,6 +7413,90 @@
         }
       }
     },
+    "/api/v1/test-lifecycle/features/import-preview": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Feature Import Preview",
+        "description": "What creating a feature from this file would import. Writes nothing.",
+        "operationId": "feature_import_preview_api_v1_test_lifecycle_features_import_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlImportPreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlImportPreview"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/import": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Create Feature From File",
+        "description": "Creates a feature with its draft filled from a feature file (uploaded or on Git).",
+        "operationId": "create_feature_from_file_api_v1_test_lifecycle_features_import_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlFeatureImportCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlImportGitResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/test-lifecycle/features/{feature_id}/delete-preview": {
       "get": {
         "tags": [
@@ -7658,6 +7742,60 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TlImportGitResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/path-check": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Feature Path Check",
+        "description": "Whether a file already exists at `path` on the base branch (a warning, never a block).",
+        "operationId": "feature_path_check_api_v1_test_lifecycle_features__feature_id__path_check_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 500,
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlPathCheck"
                 }
               }
             }
@@ -19099,6 +19237,25 @@
         ],
         "title": "TlExamples"
       },
+      "TlExistingFeatureRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code"
+        ],
+        "title": "TlExistingFeatureRef"
+      },
       "TlFeatureCreate": {
         "properties": {
           "scope_id": {
@@ -19247,6 +19404,16 @@
             "type": "string",
             "nullable": true
           },
+          "target_path": {
+            "title": "Target Path",
+            "type": "string",
+            "nullable": true
+          },
+          "file_path": {
+            "title": "File Path",
+            "type": "string",
+            "nullable": true
+          },
           "open_issues": {
             "type": "integer",
             "title": "Open Issues",
@@ -19325,6 +19492,78 @@
           "updated_at"
         ],
         "title": "TlFeatureDetail"
+      },
+      "TlFeatureImportCreate": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "upload",
+              "git"
+            ],
+            "title": "Source"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string",
+            "maxLength": 255,
+            "nullable": true
+          },
+          "content": {
+            "title": "Content",
+            "type": "string",
+            "maxLength": 1048576,
+            "nullable": true
+          },
+          "url": {
+            "title": "Url",
+            "type": "string",
+            "maxLength": 2000,
+            "nullable": true
+          },
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "design_owner_id": {
+            "title": "Design Owner Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "enum": [
+              "integration",
+              "e2e",
+              "api"
+            ],
+            "nullable": true
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "target_path": {
+            "title": "Target Path",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "scope_id",
+          "title",
+          "actor_email"
+        ],
+        "title": "TlFeatureImportCreate"
       },
       "TlFeatureListItem": {
         "properties": {
@@ -19516,6 +19755,11 @@
             "title": "Migration Note",
             "type": "string",
             "maxLength": 20000,
+            "nullable": true
+          },
+          "target_path": {
+            "title": "Target Path",
+            "type": "string",
             "nullable": true
           },
           "actor_email": {
@@ -19740,6 +19984,100 @@
           "feature"
         ],
         "title": "TlImportGitResult"
+      },
+      "TlImportPreview": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "nullable": true
+          },
+          "scenarios": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Scenarios",
+            "default": []
+          },
+          "ignored_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ignored Tags",
+            "default": []
+          },
+          "has_header": {
+            "type": "boolean",
+            "title": "Has Header",
+            "default": false
+          },
+          "source_path": {
+            "title": "Source Path",
+            "type": "string",
+            "nullable": true
+          },
+          "existing_feature": {
+            "$ref": "#/components/schemas/TlExistingFeatureRef",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "TlImportPreview"
+      },
+      "TlImportPreviewRequest": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "upload",
+              "git"
+            ],
+            "title": "Source"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string",
+            "maxLength": 255,
+            "nullable": true
+          },
+          "content": {
+            "title": "Content",
+            "type": "string",
+            "maxLength": 1048576,
+            "nullable": true
+          },
+          "url": {
+            "title": "Url",
+            "type": "string",
+            "maxLength": 2000,
+            "nullable": true
+          },
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "scope_id",
+          "actor_email"
+        ],
+        "title": "TlImportPreviewRequest"
       },
       "TlImportanceCount": {
         "properties": {
@@ -20606,6 +20944,19 @@
           "scenario_tag"
         ],
         "title": "TlNrtRunLink"
+      },
+      "TlPathCheck": {
+        "properties": {
+          "exists_on_base": {
+            "type": "boolean",
+            "title": "Exists On Base"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exists_on_base"
+        ],
+        "title": "TlPathCheck"
       },
       "TlPolarity": {
         "type": "string",
