@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "nodo_observability_rg" {
 module "nodo_observability_sa" {
   source = "./.terraform/modules/__v4__/storage_account"
 
-  count    = var.nodo_observability_enabled ? 1 : 0
+  count = var.nodo_observability_enabled ? 1 : 0
   depends_on = [
     azurerm_resource_group.nodo_observability_rg
   ]
@@ -28,8 +28,8 @@ module "nodo_observability_sa" {
   blob_delete_retention_days    = var.nodo_observability_storage_account.blob_delete_retention_days
   public_network_access_enabled = false
 
-  index_document                = "index.html"
-  error_404_document            = "error.html"
+  index_document     = "index.html"
+  error_404_document = "error.html"
 
   tags = module.tag_config.tags
 }

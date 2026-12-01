@@ -43,5 +43,5 @@ module "gh_runner_job" {
   resource_group_name     = data.azurerm_resource_group.identity_rg.name
   domain_security_rg_name = "${local.product}-${var.domain}-sec-rg"
 
-  tags                    = module.tag_config.tags
+  tags = module.tag_config.tags
 }
