@@ -32,7 +32,7 @@ locals {
       description = "Stream Analytics job ${local.project}-evh-stream-send-filter-job has backlogged input events: events are not being processed"
       metric_name = "InputEventsSourcesBacklogged"
       aggregation = "Maximum"
-      threshold   = 0
+      threshold   = 500
       jsm         = false
     }
   } : {}
