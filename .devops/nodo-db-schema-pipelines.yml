@@ -82,8 +82,6 @@ variables:
   CFG_USERNAME: cfg
   CFG_READ_USERNAME: cfgr
   CFG_SCHEMA: cfg
-  OBSERVABILITY_USERNAME: observability
-  OBSERVABILITY_SCHEMA: observability
   OFFLINE_USERNAME: offline
   OFFLINE_SCHEMA: offline
   ONLINE_USERNAME: online
@@ -109,7 +107,7 @@ stages:
             inputs:
               azureSubscription: $(AZURE_SERVICE_CONNECTION)
               keyVaultName: $(KEY_VAULT_NAME)
-              secretsFilter: 'db-administrator-login-password,db-cfg-password,db-online-password,db-offline-password,db-re-password,db-wfesp-password,db-partition-password,db-observability-password,db-cfg-password-read,db-online-password-read'
+              secretsFilter: 'db-administrator-login-password,db-cfg-password,db-online-password,db-offline-password,db-re-password,db-wfesp-password,db-partition-password,db-cfg-password-read,db-online-password-read'
 
           - task: AzureCLI@2
             displayName: "create all schemas"
@@ -142,7 +140,6 @@ stages:
                 }
 
                 create_schema "$CFG_SCHEMA"     "$CFG_USERNAME"     "$(db-cfg-password)"
-                create_schema "$OBSERVABILITY_SCHEMA"   "$OBSERVABILITY_USERNAME"   "$(db-observability-password)"
                 create_schema "$OFFLINE_SCHEMA" "$OFFLINE_USERNAME" "$(db-offline-password)"
                 create_schema "$ONLINE_SCHEMA"  "$ONLINE_USERNAME"  "$(db-online-password)"
                 create_schema "$RE_SCHEMA"      "$RE_USERNAME"      "$(db-re-password)"
