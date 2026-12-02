@@ -31,6 +31,7 @@
 							: {{decoupler-paymenttoken-ttl-duration}};
 							}" caching-type="external"
 					/>
+					<!-- after default ttl duration expiration, the paymentToken will be removed from cache and the request will send however to default node service instance -->
 				</when>
 			</choose>
             <!--
