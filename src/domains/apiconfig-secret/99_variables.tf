@@ -70,4 +70,10 @@ variable "enable_iac_pipeline" {
   default     = false
 }
 
+variable "azdevops_pipe_object_id" {
+  type        = string
+  description = "Azure DevOps pipeline Object ID, environment-specific."
+  default     = null
+}
+
 

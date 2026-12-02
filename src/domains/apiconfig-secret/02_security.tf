@@ -80,11 +80,11 @@ resource "azurerm_key_vault_access_policy" "adgroup_externals_policy" {
 }
 
 resource "azurerm_key_vault_access_policy" "azdevops_pipe_policy" {
-  count = var.enable_iac_pipeline ? 1 : 0
+  count = var.enable_iac_pipeline && var.azdevops_pipe_object_id != null ? 1 : 0
 
   key_vault_id = module.key_vault.id
   tenant_id    = data.azurerm_client_config.current.tenant_id
-  object_id    = "e73ff119-2597-4307-9b70-34d456b7642f"
+  object_id    = var.azdevops_pipe_object_id
 
   secret_permissions      = ["Get", "List", "Set"]
   certificate_permissions = ["SetIssuers", "DeleteIssuers", "Purge", "List", "Get"]
