@@ -1,59 +1,57 @@
-module "tls_checker" {
-  source = "./.terraform/modules/__v4__/tls_checker"
-  # source = "git::https://github.com/pagopa/terraform-azurerm-v3.git//tls_checker?ref=tls-checker-update"
+module "aks_middleware" {
+  source = "../../aks_middleware"
 
-  https_endpoint                                            = local.shared_hostname
-  alert_name                                                = local.shared_hostname
-  alert_enabled                                             = true
-  helm_chart_present                                        = true
   namespace                                                 = kubernetes_namespace.namespace.metadata[0].name
   location_string                                           = var.location_string
   kv_secret_name_for_application_insights_connection_string = "ai-${var.env_short}-connection-string"
-  keyvault_name                                             = data.azurerm_key_vault.kv.name
-  keyvault_tenant_id                                        = data.azurerm_key_vault.kv.tenant_id
   application_insights_resource_group                       = data.azurerm_resource_group.monitor_rg.name
   application_insights_id                                   = data.azurerm_application_insights.application_insights.id
   application_insights_action_group_ids                     = [data.azurerm_monitor_action_group.slack.id, data.azurerm_monitor_action_group.email.id]
+  keyvault_name                                             = data.azurerm_key_vault.kv.name
+  keyvault_tenant_id                                        = data.azurerm_client_config.current.tenant_id
 
-  workload_identity_enabled              = true
   workload_identity_service_account_name = module.workload_identity.workload_identity_service_account_name
   workload_identity_client_id            = module.workload_identity.workload_identity_client_id
+
+  certificates = merge({
+    nginx = {
+      https_endpoint     = local.shared_hostname
+      alert_name         = local.shared_hostname
+      alert_enabled      = true
+      helm_chart_present = true
+    }
+    },
+    var.env != "prod" ? {
+      haproxy = {
+        https_endpoint     = local.shared_haproxy_hostname
+        alert_name         = local.shared_haproxy_hostname
+        alert_enabled      = true
+        helm_chart_present = true
+      }
+    } : {}
+  )
+
+
+  depends_on = [module.workload_identity]
 }
 
-resource "helm_release" "cert_mounter" {
-  name         = "cert-mounter-blueprint"
-  repository   = "https://pagopa.github.io/aks-helm-cert-mounter-blueprint"
-  chart        = "cert-mounter-blueprint"
-  version      = "2.0.2"
-  namespace    = var.domain
-  timeout      = 120
-  force_update = true
-
-  values = [
-    templatefile("${path.root}/helm/cert-mounter.yaml.tpl", {
-      NAMESPACE                   = var.domain,
-      DOMAIN                      = var.domain,
-      CERTIFICATE_NAME            = replace(local.shared_hostname, ".", "-"),
-      ENV_SHORT                   = var.env_short,
-      SERVICE_ACCOUNT_NAME        = module.workload_identity.workload_identity_service_account_name,
-      WORKLOAD_IDENTITY_CLIENT_ID = module.workload_identity.workload_identity_client_id,
-    })
-  ]
+# --- Temporary moved resources to aks_middleware module, to be removed after migration to v4 of aks_middleware module
+moved {
+  from = helm_release.cert_mounter
+  to   = module.aks_middleware.module.aks_middleware.helm_release.helm_cert_mounter_this["nginx"]
 }
 
-resource "helm_release" "reloader" {
-  name       = "reloader"
-  repository = "https://stakater.github.io/stakater-charts"
-  chart      = "reloader"
-  version    = "v1.0.69"
-  namespace  = kubernetes_namespace.namespace.metadata[0].name
+moved {
+  from = helm_release.reloader
+  to   = module.aks_middleware.module.aks_middleware.helm_release.helm_reloader_this
+}
 
-  set {
-    name  = "reloader.watchGlobally"
-    value = "false"
-  }
+moved {
+  from = module.tls_checker.azurerm_monitor_metric_alert.alert_this
+  to   = module.aks_middleware.module.aks_middleware.azurerm_monitor_metric_alert.alert_this["nginx"]
+}
 
-  depends_on = [
-    kubernetes_namespace.namespace
-  ]
+moved {
+  from = module.tls_checker.helm_release.helm_this[0]
+  to   = module.aks_middleware.module.aks_middleware.helm_release.helm_tls_checker_this["nginx"]
 }
