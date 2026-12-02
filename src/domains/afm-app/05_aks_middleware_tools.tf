@@ -39,6 +39,8 @@ module "cert_mounter" {
 }
 
 module "cert_mounter_haproxy" {
+  count = var.env != "prod" ? 1 : 0
+
   depends_on                             = [module.workload_identity_configuration]
   source                                 = "./.terraform/modules/__v3__/cert_mounter"
   namespace                              = var.domain
