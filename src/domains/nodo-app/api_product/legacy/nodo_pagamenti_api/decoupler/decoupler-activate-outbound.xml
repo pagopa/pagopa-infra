@@ -22,17 +22,15 @@
 			<choose>
 				<when condition="@(!((string)context.Variables["paymentToken"]).Equals("NONE"))">
 					<cache-store-value key="@((string)context.Variables["domain"]+"_"+(string)context.Variables["paymentToken"])" value="@{
-                            var requestData = JObject.Parse((string)context.Variables["dataToSet"]);
-                            return (string)requestData["nodeId"];
-							}" duration="@{
-								var requestData = JObject.Parse((string)context.Variables["dataToSet"]);
-								var nodeId = (string)requestData["nodeId"];
-								bool isDefault = string.Equals(nodeId, "{{default-nodo-id}}", StringComparison.OrdinalIgnoreCase);
-
-					return isDefault
-					? int.Parse("{{decoupler-default-paymenttoken-ttl-duration}}")
-					: int.Parse("{{decoupler-paymenttoken-ttl-duration}}");
-					}" caching-type="external" />
+						var requestData = JObject.Parse((string)context.Variables["dataToSet"]);
+						return (string)requestData["nodeId"];
+						}" duration="@{
+    						var nodeId = (string)JObject.Parse((string)context.Variables["dataToSet"])["nodeId"];
+							return string.Equals(nodeId, "{{default-nodo-id}}", StringComparison.OrdinalIgnoreCase)
+							? {{decoupler-default-paymenttoken-ttl-duration}}
+							: {{decoupler-paymenttoken-ttl-duration}};
+							}" caching-type="external"
+					/>
 				</when>
 			</choose>
             <!--
