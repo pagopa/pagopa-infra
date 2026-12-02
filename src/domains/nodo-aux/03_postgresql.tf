@@ -55,7 +55,7 @@ module "nodo_aux_postgres_flexible_server" {
 
   delegated_subnet_id      = module.postgres_flexible_snet.id
   private_dns_registration = var.pgres_flex_params.enable_private_dns_registration
-  private_dns_zone_name    = data.azurerm_private_dns_zone.postgres.name
+  private_dns_zone_name    = "${var.env_short}.internal.postgresql.pagopa.it"
   private_dns_zone_rg_name = data.azurerm_private_dns_zone.postgres.resource_group_name
   private_dns_record_cname = "nodo-aux-db"
 
