@@ -184,9 +184,11 @@ wfesp_dismantling = {
   wfesp_fixed_url = "https://wfesp.pagopa.gov.it/redirect/wpl05/get?idSession="
 }
 
-apim_nodo_decoupler_enable          = true
-apim_nodo_auth_decoupler_enable     = true
-decoupler_paymenttoken_ttl_duration = 5184000
+apim_nodo_decoupler_enable                    = true
+apim_nodo_auth_decoupler_enable               = true
+decoupler_paymenttoken_ttl_duration           = 5184000
+decoupler_default_paymenttoken_ttl_duration   = 604800 # 7 days
+decoupler_fiscalCodeNoticeNumber_ttl_duration = 86400  // 24 hour
 
 app_gateway_allowed_paths_pagopa_onprem_only = {
   paths = [
