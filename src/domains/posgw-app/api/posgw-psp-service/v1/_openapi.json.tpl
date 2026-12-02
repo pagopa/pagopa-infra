@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "pagoPA posgw - psp service API",
+    "title": "pagoPA posgw - PSP service API",
     "description": "API exposed to POS gateway components to interact with the PSP POS layer",
     "version": "1.0.0"
   },

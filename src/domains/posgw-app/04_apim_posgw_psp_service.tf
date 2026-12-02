@@ -6,8 +6,8 @@ module "apim_posgw_psp_service_product" {
   source = "./.terraform/modules/__v4__/api_management_product"
 
   product_id   = "posgw-psp-service"
-  display_name = "posgw pagoPA psp service"
-  description  = "Product for posgw pagoPA psp service"
+  display_name = "posgw pagoPA PSP service"
+  description  = "Product for posgw pagoPA PSP service"
 
   api_management_name = local.apim_name
   resource_group_name = local.apim_rg_name
@@ -21,11 +21,11 @@ module "apim_posgw_psp_service_product" {
 }
 
 ###########################
-## API posgw psp service ##
+## API posgw PSP service ##
 ###########################
 locals {
   apim_posgw_psp_service_api = {
-    display_name          = "pagoPA posgw - psp service API"
+    display_name          = "pagoPA posgw - PSP service API"
     description           = "API exposed to POS gateway components to interact with the PSP POS layer"
     path                  = "posgw/psp-service"
     subscription_required = true
@@ -72,12 +72,12 @@ module "apim_posgw_psp_service_api_v1" {
   depends_on = [module.apim_posgw_ci_service_api_v1]
 }
 
-# subscription key for posgw components (ci-service) calling the psp service API
+# subscription key for posgw components (ci-service) calling the PSP service API
 resource "azurerm_api_management_subscription" "posgw_psp_service_subkey" {
   api_management_name = data.azurerm_api_management.apim.name
   resource_group_name = data.azurerm_api_management.apim.resource_group_name
   product_id          = module.apim_posgw_psp_service_product.id
-  display_name        = "Subscription for posgw psp service api"
+  display_name        = "Subscription for posgw PSP service API"
   allow_tracing       = false
   state               = "active"
 }
