@@ -67,6 +67,9 @@ module "apim_posgw_psp_service_api_v1" {
   xml_content = templatefile("./api/posgw-psp-service/v1/_base_policy.xml.tpl", {
     hostname = local.domain_hostname
   })
+
+  # both ci and psp specs share the service-level tag pagopa-pos-gateway-layer, this avoids a race condition
+  depends_on = [module.apim_posgw_ci_service_api_v1]
 }
 
 # subscription key for posgw components (ci-service) calling the psp service API

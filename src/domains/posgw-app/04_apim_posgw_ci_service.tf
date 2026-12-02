@@ -6,8 +6,8 @@ module "apim_posgw_ci_service_product" {
   source = "./.terraform/modules/__v4__/api_management_product"
 
   product_id   = "posgw-ci-service"
-  display_name = "posgw pagoPA ci service"
-  description  = "Product for posgw pagoPA ci service"
+  display_name = "posgw pagoPA CI service"
+  description  = "Product for posgw pagoPA CI service"
 
   api_management_name = local.apim_name
   resource_group_name = local.apim_rg_name
@@ -25,7 +25,7 @@ module "apim_posgw_ci_service_product" {
 ##########################
 locals {
   apim_posgw_ci_service_api = {
-    display_name          = "pagoPA posgw - ci service API"
+    display_name          = "pagoPA posgw - CI service API"
     description           = "API exposed to creditor institutions to integrate with the POS gateway flow"
     path                  = "posgw/ci-service"
     subscription_required = true
