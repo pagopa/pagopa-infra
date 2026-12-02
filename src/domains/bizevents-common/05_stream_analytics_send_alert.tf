@@ -46,7 +46,7 @@ resource "azurerm_monitor_metric_alert" "biz_send_filter_stream" {
   scopes              = [azurerm_stream_analytics_job.biz_send_filter_stream[0].id]
   description         = each.value.description
   severity            = 1
-  frequency           = "PT1M"
+  frequency           = "PT5M"
   window_size         = "PT5M"
   auto_mitigate       = false
   enabled             = true
@@ -76,7 +76,12 @@ resource "azurerm_monitor_metric_alert" "biz_send_filter_stream" {
     }
   }
 
-  tags = module.tag_config.tags
+  tags = merge(
+    module.tag_config.tags,
+    {
+      workflow = "BIZ-EVENT-TO-SEND"
+    }
+  )
 }
 
 resource "azurerm_monitor_activity_log_alert" "biz_send_filter_stream_stopped" {
@@ -102,6 +107,11 @@ resource "azurerm_monitor_activity_log_alert" "biz_send_filter_stream_stopped" {
     action_group_id = data.azurerm_monitor_action_group.opsgenie[0].id
   }
 
-  tags     = module.tag_config.tags
+  tags     = merge(
+    module.tag_config.tags,
+    {
+      workflow = "BIZ-EVENT-TO-SEND"
+    }
+  )
   location = var.location
 }
