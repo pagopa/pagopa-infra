@@ -13,7 +13,7 @@
   "tags": [
     {
       "name": "pagopa-pos-gateway-layer",
-      "description": "APIs exposed by pagopa POS Gateway layer for CI integration"
+      "description": "APIs exposed by pagopa POS Gateway layer to POS gateway components"
     }
   ],
   "externalDocs": {
@@ -38,7 +38,7 @@
           }
         ],
         "description": "Get the list of terminals available for the specified CI",
-        "operationId": "ciGetPosTerminalList",
+        "operationId": "getPosTerminalList",
         "parameters": [
           {
             "$ref": "#/components/parameters/CorrelationId"
