@@ -73,21 +73,6 @@ resource "azurerm_key_vault_access_policy" "adgroup_externals_policy" {
   certificate_permissions = ["Get", "List", "Update", "Create", "Import", "Delete", "Restore", "Purge", "Recover"]
 }
 
-resource "azurerm_key_vault_access_policy" "azdevops_pipe_policy" {
-  count = var.enable_iac_pipeline && var.azdevops_pipe_object_id != null ? 1 : 0
-
-  key_vault_id = module.key_vault.id
-  tenant_id    = data.azurerm_client_config.current.tenant_id
-  object_id    = var.azdevops_pipe_object_id
-
-  secret_permissions      = ["Get", "List", "Set"]
-  certificate_permissions = ["SetIssuers", "DeleteIssuers", "Purge", "List", "Get"]
-  key_permissions         = ["Get", "List", "Update", "Create", "Import", "Delete", "Encrypt", "Decrypt"]
-
-  storage_permissions = []
-}
-
-
 ################
 ##   Secrets  ##
 ################

@@ -69,11 +69,3 @@ variable "enable_iac_pipeline" {
   description = "If true create the key vault policy to allow used by azure devops iac pipelines."
   default     = false
 }
-
-variable "azdevops_pipe_object_id" {
-  type        = string
-  description = "Azure DevOps pipeline Object ID, environment-specific."
-  default     = null
-}
-
-
