@@ -101,6 +101,10 @@ resource "terraform_data" "sha256_decoupler_activate_outbound" {
   input = sha256(file("./api_product/legacy/nodo_pagamenti_api/decoupler/decoupler-activate-outbound.xml"))
 }
 resource "azapi_resource" "decoupler_activate_outbound" {
+  depends_on = [
+    azurerm_api_management_named_value.decoupler_paymenttoken_ttl_duration,
+    azurerm_api_management_named_value.decoupler_default_paymenttoken_ttl_duration
+  ]
   type                    = "Microsoft.ApiManagement/service/policyFragments@2022-04-01-preview"
   name                    = "decoupler-activate-outbound"
   parent_id               = data.azurerm_api_management.apim.id
