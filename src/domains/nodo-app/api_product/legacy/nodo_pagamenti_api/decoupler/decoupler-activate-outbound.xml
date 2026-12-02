@@ -22,9 +22,16 @@
 			<choose>
 				<when condition="@(!((string)context.Variables["paymentToken"]).Equals("NONE"))">
 					<cache-store-value key="@((string)context.Variables["domain"]+"_"+(string)context.Variables["paymentToken"])" value="@{
-                            var requestData = JObject.Parse((string)context.Variables["dataToSet"]);
-                            return (string)requestData["nodeId"];
-                        }" duration="{{decoupler-paymenttoken-ttl-duration}}" caching-type="external" />
+						var requestData = JObject.Parse((string)context.Variables["dataToSet"]);
+						return (string)requestData["nodeId"];
+						}" duration="@{
+    						var nodeId = (string)JObject.Parse((string)context.Variables["dataToSet"])["nodeId"];
+							return string.Equals(nodeId, "{{default-nodo-id}}", StringComparison.OrdinalIgnoreCase)
+							? {{decoupler-default-paymenttoken-ttl-duration}}
+							: {{decoupler-paymenttoken-ttl-duration}};
+							}" caching-type="external"
+					/>
+					<!-- after default ttl duration expiration, the paymentToken will be removed from cache and the request will send however to default node service instance -->
 				</when>
 			</choose>
             <!--
