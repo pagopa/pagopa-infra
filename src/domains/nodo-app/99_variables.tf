@@ -429,8 +429,14 @@ variable "node_decoupler_primitives" {
 
 variable "decoupler_paymenttoken_ttl_duration" {
   type        = number
-  default     = 5184000
+  default     = 5184000 # 60 days
   description = "Set the TTL for the payment tokens cached by Decoupler"
+}
+
+variable "decoupler_default_paymenttoken_ttl_duration" {
+  type        = number
+  default     = 604800 # 7 days
+  description = "Set the TTL for the default payment tokens cached by Decoupler (DEFAULT NODE)"
 }
 
 variable "decoupler_fiscalCodeNoticeNumber_ttl_duration" {
