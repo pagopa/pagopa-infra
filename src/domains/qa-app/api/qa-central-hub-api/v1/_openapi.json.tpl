@@ -7220,6 +7220,52 @@
         }
       }
     },
+    "/api/v1/test-lifecycle/scopes/order": {
+      "put": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Reorder Scopes",
+        "description": "Order of the scope cards of an area, as left by drag & drop.",
+        "operationId": "reorder_scopes_api_v1_test_lifecycle_scopes_order_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlScopeOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TlScopeOut"
+                  },
+                  "type": "array",
+                  "title": "Response Reorder Scopes Api V1 Test Lifecycle Scopes Order Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/test-lifecycle/scopes/{scope_id}/free-feature-numbers": {
       "get": {
         "tags": [
@@ -22249,6 +22295,26 @@
         ],
         "title": "TlScopeCreate"
       },
+      "TlScopeOrder": {
+        "properties": {
+          "scope_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Scope Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope_ids"
+        ],
+        "title": "TlScopeOrder",
+        "description": "The scopes of an area in the order their cards are shown."
+      },
       "TlScopeOut": {
         "properties": {
           "id": {
@@ -22303,6 +22369,11 @@
           "next_feature_number": {
             "type": "integer",
             "title": "Next Feature Number"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer",
+            "nullable": true
           },
           "created_at": {
             "type": "string",
