@@ -8669,6 +8669,50 @@
         }
       }
     },
+    "/api/v1/test-lifecycle/jira/epics/{key}": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Verify Jira Epic",
+        "description": "Checks a QA Epic key before it is saved on a scope: 422 `jira_issue_not_found` or\n`jira_not_an_epic` when certain; `verified=false` when Jira cannot be reached.",
+        "operationId": "verify_jira_epic_api_v1_test_lifecycle_jira_epics__key__get",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlJiraLink"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/test-lifecycle/features/{feature_id}/jira/refresh": {
       "post": {
         "tags": [
@@ -22168,9 +22212,8 @@
             "title": "Name"
           },
           "area": {
-            "title": "Area",
             "type": "string",
-            "nullable": true
+            "title": "Area"
           },
           "repo_folder": {
             "title": "Repo Folder",
@@ -22201,7 +22244,8 @@
         "type": "object",
         "required": [
           "code",
-          "name"
+          "name",
+          "area"
         ],
         "title": "TlScopeCreate"
       },
