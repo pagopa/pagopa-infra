@@ -7220,6 +7220,50 @@
         }
       }
     },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/free-feature-numbers": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Scope Free Feature Numbers",
+        "description": "Numbers a new feature of the scope can take: the gaps left by deleted features and the\nnext one in sequence.",
+        "operationId": "scope_free_feature_numbers_api_v1_test_lifecycle_scopes__scope_id__free_feature_numbers_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFreeNumbers"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/test-lifecycle/scopes/{scope_id}/delete-preview": {
       "get": {
         "tags": [
@@ -7300,6 +7344,16 @@
               "title": "Owner Id",
               "type": "string",
               "format": "uuid",
+              "nullable": true
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Tags",
+              "type": "string",
               "nullable": true
             }
           }
@@ -7832,6 +7886,50 @@
                   },
                   "type": "array",
                   "title": "Response List Category Tags Api V1 Test Lifecycle Category Tags Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/free-scenario-numbers": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Feature Free Scenario Numbers",
+        "description": "Numbers a new scenario of the feature can take: the gaps left by scenarios removed from\nthe only draft they lived in and the next one in sequence.",
+        "operationId": "feature_free_scenario_numbers_api_v1_test_lifecycle_features__feature_id__free_scenario_numbers_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFreeNumbers"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -19283,6 +19381,12 @@
             ],
             "nullable": true
           },
+          "number": {
+            "title": "Number",
+            "type": "integer",
+            "minimum": 1.0,
+            "nullable": true
+          },
           "actor_email": {
             "type": "string",
             "title": "Actor Email"
@@ -19546,6 +19650,12 @@
             ],
             "nullable": true
           },
+          "number": {
+            "title": "Number",
+            "type": "integer",
+            "minimum": 1.0,
+            "nullable": true
+          },
           "actor_email": {
             "type": "string",
             "title": "Actor Email"
@@ -19772,6 +19882,28 @@
           "actor_email"
         ],
         "title": "TlFeatureUpdate"
+      },
+      "TlFreeNumbers": {
+        "properties": {
+          "free": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Free"
+          },
+          "next": {
+            "type": "integer",
+            "title": "Next"
+          }
+        },
+        "type": "object",
+        "required": [
+          "free",
+          "next"
+        ],
+        "title": "TlFreeNumbers",
+        "description": "Numbers that can be given to a new feature (of a scope) or scenario (of a feature)."
       },
       "TlGherkinValidateOut": {
         "properties": {
@@ -21810,6 +21942,12 @@
           "polarity": {
             "$ref": "#/components/schemas/TlPolarity",
             "default": "positivo"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer",
+            "minimum": 1.0,
+            "nullable": true
           }
         },
         "type": "object",
