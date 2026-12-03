@@ -17,7 +17,7 @@ nodo_observability_enabled = true
 
 ingress_haproxy_load_balancer_ip = "10.1.100.252"
 
-dns_zone_internal_prefix = "internal.dev.platform"
+dns_zone_internal_prefix = "internal.uat.platform"
 
 pgres_flex_params = {
   idh_resource_tier                      = "pgflex4"
