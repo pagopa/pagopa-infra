@@ -82,20 +82,6 @@
           "401": {
             "description": "Unauthorized"
           },
-          "404": {
-            "description": "No result found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemJson"
-                },
-                "example": {
-                  "status": 404,
-                  "detail": "Not Found"
-                }
-              }
-            }
-          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -106,6 +92,34 @@
                 "example": {
                   "status": 500,
                   "detail": "Internal server error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 502,
+                  "detail": "Bad Gateway"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 504,
+                  "detail": "Gateway timeout"
                 }
               }
             }
@@ -235,7 +249,7 @@
             "items": {
               "$ref": "#/components/schemas/PosTerminal"
             },
-            "minItems": 1
+            "minItems": 0
           }
         }
       },
