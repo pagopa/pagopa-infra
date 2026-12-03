@@ -20,7 +20,7 @@ ingress_haproxy_load_balancer_ip = "10.1.100.252"
 dns_zone_internal_prefix = "internal.uat.platform"
 
 pgres_flex_params = {
-  idh_resource_tier                      = "pgflex4"
+  idh_resource_tier                      = "pgflex2"
   pgres_flex_diagnostic_settings_enabled = false
   enable_private_dns_registration        = true
   geo_replication_enabled                = false
@@ -64,7 +64,7 @@ custom_metric_alerts = {
     aggregation      = "Average"
     metric_name      = "active_connections"
     operator         = "GreaterThan"
-    threshold        = 1000
+    threshold        = 500
     severity         = 2
   },
   connections_failed = {
