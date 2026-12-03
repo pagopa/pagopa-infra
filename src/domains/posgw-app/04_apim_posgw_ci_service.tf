@@ -28,7 +28,7 @@ locals {
     display_name          = "pagoPA posgw - CI service API"
     description           = "API exposed to creditor institutions to integrate with the POS gateway flow"
     path                  = "posgw/ci-service"
-    subscription_required = true
+    subscription_required = false # TODO: temporarily open, set to true once EC subs are handled by backoffice
     service_url           = null
   }
 }

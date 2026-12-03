@@ -83,7 +83,7 @@ resource "azurerm_api_management_subscription" "posgw_psp_service_subkey" {
 }
 
 resource "azurerm_key_vault_secret" "posgw_psp_service_subscription_key" {
-  name         = "psp-service-api-key"
+  name         = "psp-service-apim-subscription-key"
   value        = azurerm_api_management_subscription.posgw_psp_service_subkey.primary_key
   content_type = "text/plain"
   key_vault_id = data.azurerm_key_vault.key_vault.id
