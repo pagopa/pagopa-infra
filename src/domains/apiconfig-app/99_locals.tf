@@ -114,5 +114,7 @@ locals {
   apim_x_node_product_id = "apim_for_node"
   cfg_x_node_product_id  = "cfg-for-node"
 
+  nginx_hostname   = var.env == "prod" ? "weuprod.apiconfig.internal.platform.pagopa.it" : "weu${var.env}.apiconfig.internal.${var.env}.platform.pagopa.it"
+  haproxy_hostname = var.env == "prod" ? "haproxy.apiconfig.internal.platform.pagopa.it" : "haproxy.apiconfig.internal.${var.env}.platform.pagopa.it"
 }
 
