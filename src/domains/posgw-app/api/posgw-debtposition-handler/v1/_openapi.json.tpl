@@ -1,11 +1,8 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Pagopa Debt Position Handler API",
-    "description": "API's that will be used for pagoPA POS flow integration",
-    "contact": {
-      "name": "pagoPA - Touchpoints team"
-    },
+    "title": "pagoPA posgw - debt position handler API",
+    "description": "API to create and invalidate debt positions for the POS gateway flow",
     "version": "1.0.0"
   },
   "servers": [
@@ -464,10 +461,10 @@
       "InstallmentDetail": {
         "type": "object",
         "required": [
-          "iuv",
           "description",
           "dueDate",
-          "transferList"
+          "transferList",
+          "navGenerationDetails"
         ],
         "properties": {
           "transferList": {
@@ -478,9 +475,22 @@
               "$ref": "#/components/schemas/TransferItem"
             }
           },
-          "iuv": {
-            "type": "string",
-            "example": "020001000000123456"
+          "navGenerationDetails": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NavWithProvidedIuv"
+              },
+              {
+                "$ref": "#/components/schemas/NavWithoutProvidedIuv"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "TO_CREATE": "#/components/schemas/NavWithoutProvidedIuv",
+                "TO_CREATE_PROVIDED_IUV": "#/components/schemas/NavWithProvidedIuv"
+              }
+            }
           },
           "description": {
             "maxLength": 140,
@@ -499,6 +509,39 @@
             "example": {
               "channel": "POS"
             }
+          }
+        }
+      },
+      "NavWithoutProvidedIuv": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "discriminator field",
+            "pattern": "^TO_CREATE$"
+          }
+        }
+      },
+      "NavWithProvidedIuv": {
+        "type": "object",
+        "required": [
+          "type",
+          "iuv"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "discriminator field",
+            "pattern": "^TO_CREATE_PROVIDED_IUV$"
+          },
+          "iuv": {
+            "type": "string",
+            "description": "IUV field",
+            "pattern": "^\\d{17}$",
+            "example": "02000100000012345"
           }
         }
       },
@@ -521,7 +564,7 @@
           },
           "iuv": {
             "type": "string",
-            "example": "020001000000123456"
+            "example": "02000100000012345"
           },
           "iupd": {
             "type": "string",
