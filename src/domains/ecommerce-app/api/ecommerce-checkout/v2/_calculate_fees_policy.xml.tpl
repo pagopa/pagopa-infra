@@ -123,6 +123,7 @@
     </backend>
     <outbound>
         <base />
+        <include-fragment fragment-id="ecommerce-calculate-fees-disabled-psps-filter" />
     </outbound>
     <on-error>
         <base />

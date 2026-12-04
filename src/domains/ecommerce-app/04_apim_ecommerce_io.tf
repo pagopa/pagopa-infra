@@ -195,8 +195,8 @@ resource "azurerm_api_management_api_operation_policy" "io_calculate_fee_v2" {
 
   xml_content = templatefile("./api/ecommerce-io/v2/_calculate_fees_policy.xml.tpl",
     {
-      ecommerce-basepath = local.ecommerce_hostname
-      wallet-basepath    = local.wallet_hostname
+      ecommerce-basepath   = local.ecommerce_hostname
+      wallet-basepath      = local.wallet_hostname
     }
   )
 }
