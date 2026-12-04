@@ -1,6 +1,6 @@
 module "aks_middleware" {
   #source = "./.terraform/modules/__v4__/kubernetes_middleware"
-  source = "git::https://github.com/pagopa/terraform-azurerm-v4.git//kubernetes_middleware?ref=v10.46.0"
+  source = "git::https://github.com/pagopa/terraform-azurerm-v4.git//kubernetes_middleware?ref=v10.54.0"
 
   https_endpoint                                            = var.https_endpoint
   alert_name                                                = var.https_endpoint
@@ -18,4 +18,5 @@ module "aks_middleware" {
   workload_identity_service_account_name = var.workload_identity_service_account_name
   workload_identity_client_id            = var.workload_identity_client_id
 
+  certificates = var.certificates
 }
