@@ -43,7 +43,7 @@ module "reporting_fdr_function_snet" {
   address_prefixes                          = var.cidr_subnet_reporting_fdr
   resource_group_name                       = data.azurerm_resource_group.rg_vnet.name
   virtual_network_name                      = data.azurerm_virtual_network.vnet.name
-  private_endpoint_network_policies         = var.private_endpoint_network_policies_enabled ? "Enabled" : "Disabled"
+  private_endpoint_network_policies         = var.private_endpoint_network_policies_enabled
   service_endpoints                         = ["Microsoft.Storage"]
   delegation = {
     name = "default"

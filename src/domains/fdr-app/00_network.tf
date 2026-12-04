@@ -19,7 +19,7 @@ module "fdr_xml_to_json_function_snet" {
   address_prefixes                          = var.fdr_xml_to_json_function_subnet
   resource_group_name                       = local.vnet_resource_group_name
   virtual_network_name                      = data.azurerm_virtual_network.vnet.name
-  private_endpoint_network_policies         = var.fdr_xml_to_json_function_network_policies_enabled ? "Enabled" : "Disabled"
+  private_endpoint_network_policies         = var.fdr_xml_to_json_function_network_policies_enabled
 
   service_endpoints = [
     "Microsoft.Web",
