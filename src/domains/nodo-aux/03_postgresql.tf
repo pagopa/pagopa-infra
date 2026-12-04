@@ -63,10 +63,6 @@ module "nodo_aux_postgres_flexible_server" {
 
   geo_replication = {
     enabled                     = var.pgres_flex_params.geo_replication_enabled
-    name                        = "test-replica"
-    subnet_id                   = module.postgres_flexible_snet.id
-    location                    = var.location
-    private_dns_registration_ve = true
   }
 }
 

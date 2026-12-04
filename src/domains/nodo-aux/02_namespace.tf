@@ -1,6 +1,9 @@
 resource "kubernetes_namespace" "namespace" {
   metadata {
     name = "${var.domain}-aux"
+    labels = {
+      domain = "${var.domain}-aux" # Icinga Business Process domain (continuos-platform-monitoring-app)
+    }
   }
 }
 

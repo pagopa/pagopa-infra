@@ -23,7 +23,7 @@ pgres_flex_params = {
   idh_resource_tier                      = "pgflex2"
   pgres_flex_diagnostic_settings_enabled = false
   enable_private_dns_registration        = false
-  geo_replication_enabled                = true
+  geo_replication_enabled                = false
 }
 
 custom_metric_alerts = {
