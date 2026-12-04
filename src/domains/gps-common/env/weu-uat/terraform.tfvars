@@ -8,6 +8,7 @@ location_itn       = "italynorth"
 location_itn_short = "itn"
 instance           = "uat"
 
+gpd_lifecycle_management_schedule_activated = true
 
 ### External resources
 

@@ -241,6 +241,11 @@ variable "gpd_db_name" {
   default     = "apd"
 }
 
+variable "gpd_lifecycle_management_schedule_activated" {
+  type        = bool
+  description = "Whether the GPD lifecycle management schedule trigger is active."
+}
+
 variable "gpd_upload_status_ttl" {
   type        = number
   description = "The default time in seconds to live of SQL container. If present and the value is set to -1, it is equal to infinity, and items don’t expire by default. "
