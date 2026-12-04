@@ -1,35 +1,35 @@
 locals {
   biz_send_filter_stream_alerts = var.env_short == "p" ? {
     runtime-error = {
-      description = "Stream Analytics job ${local.project}-evh-stream-send-filter-job reported a runtime error"
+      description = "[BIZ-EVENT-TO-SEND] Stream Analytics job ${local.project}-evh-stream-send-filter-job reported a runtime error"
       metric_name = "Errors"
       aggregation = "Total"
       threshold   = 0
       jsm         = true
     }
     input-deserialization-error = {
-      description = "Stream Analytics job ${local.project}-evh-stream-send-filter-job reported an input deserialization error"
+      description = "[BIZ-EVENT-TO-SEND] Stream Analytics job ${local.project}-evh-stream-send-filter-job reported an input deserialization error"
       metric_name = "DeserializationError"
       aggregation = "Total"
       threshold   = 0
       jsm         = true
     }
     data-conversion-error = {
-      description = "Stream Analytics job ${local.project}-evh-stream-send-filter-job reported a data conversion error"
+      description = "[BIZ-EVENT-TO-SEND] Stream Analytics job ${local.project}-evh-stream-send-filter-job reported a data conversion error"
       metric_name = "ConversionErrors"
       aggregation = "Total"
       threshold   = 0
       jsm         = true
     }
     output-watermark-delay = {
-      description = "Stream Analytics job ${local.project}-evh-stream-send-filter-job output is delayed: events are not reaching the destination Event Hub"
+      description = "[BIZ-EVENT-TO-SEND] Stream Analytics job ${local.project}-evh-stream-send-filter-job output is delayed: events are not reaching the destination Event Hub"
       metric_name = "OutputWatermarkDelaySeconds"
       aggregation = "Maximum"
       threshold   = 300
       jsm         = false
     }
     backlogged-input-events = {
-      description = "Stream Analytics job ${local.project}-evh-stream-send-filter-job has backlogged input events: events are not being processed"
+      description = "[BIZ-EVENT-TO-SEND] Stream Analytics job ${local.project}-evh-stream-send-filter-job has backlogged input events: events are not being processed"
       metric_name = "InputEventsSourcesBacklogged"
       aggregation = "Maximum"
       threshold   = 500
@@ -76,12 +76,7 @@ resource "azurerm_monitor_metric_alert" "biz_send_filter_stream" {
     }
   }
 
-  tags = merge(
-    module.tag_config.tags,
-    {
-      workflow = "BIZ-EVENT-TO-SEND"
-    }
-  )
+  tags = module.tag_config.tags
 }
 
 resource "azurerm_monitor_activity_log_alert" "biz_send_filter_stream_stopped" {
@@ -89,7 +84,7 @@ resource "azurerm_monitor_activity_log_alert" "biz_send_filter_stream_stopped" {
   name                = "${local.project}-evh-stream-send-filter-job-stopped"
   resource_group_name = azurerm_resource_group.bizevents_rg.name
   scopes              = [azurerm_stream_analytics_job.biz_send_filter_stream[0].id]
-  description         = "Stream Analytics job ${local.project}-evh-stream-send-filter-job has been stopped"
+  description         = "[BIZ-EVENT-TO-SEND] Stream Analytics job ${local.project}-evh-stream-send-filter-job has been stopped"
 
   criteria {
     category       = "Administrative"
@@ -107,11 +102,6 @@ resource "azurerm_monitor_activity_log_alert" "biz_send_filter_stream_stopped" {
     action_group_id = data.azurerm_monitor_action_group.opsgenie[0].id
   }
 
-  tags     = merge(
-    module.tag_config.tags,
-    {
-      workflow = "BIZ-EVENT-TO-SEND"
-    }
-  )
+  tags     = module.tag_config.tags
   location = var.location
 }
