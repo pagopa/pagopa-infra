@@ -7,7 +7,7 @@ resource "azurerm_stream_analytics_job" "biz_send_filter_stream" {
   data_locale                              = "it-IT"
   events_out_of_order_policy               = "Adjust"
   events_out_of_order_max_delay_in_seconds = 5
-  output_error_policy                      = "Drop"
+  output_error_policy                      = "Stop"
   streaming_units                          = 1
 
   # Flat output: UDFs cannot return records and the query language cannot build nested ones
