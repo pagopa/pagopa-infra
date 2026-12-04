@@ -22,7 +22,7 @@ dns_zone_internal_prefix = "internal.platform"
 pgres_flex_params = {
   idh_resource_tier                      = "pgflex2"
   pgres_flex_diagnostic_settings_enabled = false
-  enable_private_dns_registration        = false
+  enable_private_dns_registration        = true
   geo_replication_enabled                = false
 }
 
