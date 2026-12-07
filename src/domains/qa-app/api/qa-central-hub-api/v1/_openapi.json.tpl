@@ -2734,6 +2734,132 @@
         }
       }
     },
+    "/api/v1/releases/applications/{application_id}/refresh": {
+      "post": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Refresh Application",
+        "operationId": "refresh_application_api_v1_releases_applications__application_id__refresh_post",
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManualSyncIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationRowOut"
+                  },
+                  "title": "Response Refresh Application Api V1 Releases Applications  Application Id  Refresh Post"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or hidden application or product"
+          },
+          "409": {
+            "description": "A full synchronization is in progress"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/products/{product_id}/refresh": {
+      "post": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Refresh Product",
+        "operationId": "refresh_product_api_v1_releases_products__product_id__refresh_post",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Product Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManualSyncIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationRowOut"
+                  },
+                  "title": "Response Refresh Product Api V1 Releases Products  Product Id  Refresh Post"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or hidden application or product"
+          },
+          "409": {
+            "description": "A full synchronization is in progress"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/releases/catalog/products": {
       "get": {
         "tags": [
