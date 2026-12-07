@@ -119,10 +119,9 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": "\nlet threshold = 0.99;\nAzureDiagnostics\n| where operationId_s == \"updateTransactionAuthorization\"\n| summarize\n  Total=count(),\n  Success=count(responseCode_d < 500) by bin(TimeGenerated, 15m)\n| extend availability=toreal(Success) / Total\n\n| project TimeGenerated, availability, watermark=threshold\n| render timechart with (xtitle = \"time\", ytitle= \"availability(%)\")\n\n",
-                  "PartTitle": "Availability (15m)",
-                  "PartSubTitle": "[transactions-service] - updateTransactionAuthorization",
                   "Dimensions": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
                     "xAxis": {
                       "name": "TimeGenerated",
                       "type": "datetime"
@@ -136,10 +135,11 @@
                         "name": "watermark",
                         "type": "real"
                       }
-                    ],
-                    "splitBy": [],
-                    "aggregation": "Sum"
-                  }
+                    ]
+                  },
+                  "PartSubTitle": "[transactions-service] - updateTransactionAuthorization",
+                  "PartTitle": "Availability (15m)",
+                  "Query": "\nlet threshold = 0.99;\nAzureDiagnostics\n| where operationId_s == \"updateTransactionAuthorization\"\n| summarize\n  Total=count(),\n  Success=count(responseCode_d < 500) by bin(TimeGenerated, 15m)\n| extend availability=toreal(Success) / Total\n\n| project TimeGenerated, availability, watermark=threshold\n| render timechart with (xtitle = \"time\", ytitle= \"availability(%)\")\n\n"
                 }
               }
             }
@@ -255,10 +255,6 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": "AzureDiagnostics\n| where operationId_s == \"updateTransactionAuthorization\"\n| extend HTTPStatus = tostring(toint(responseCode_d))\n| summarize count() by HTTPStatus, bin(TimeGenerated, 15m)\n| render areachart with (xtitle = \"time\", ytitle= \"count\")\n\n",
-                  "SpecificChart": "StackedArea",
-                  "PartTitle": "Response Codes (15m)",
-                  "PartSubTitle": "[transactions-service] - updateTransactionAuthorization",
                   "Dimensions": {
                     "aggregation": "Sum",
                     "splitBy": [
@@ -277,7 +273,11 @@
                         "type": "long"
                       }
                     ]
-                  }
+                  },
+                  "PartSubTitle": "[transactions-service] - updateTransactionAuthorization",
+                  "PartTitle": "Response Codes (15m)",
+                  "Query": "AzureDiagnostics\n| where operationId_s == \"updateTransactionAuthorization\"\n| extend HTTPStatus = tostring(toint(responseCode_d))\n| summarize count() by HTTPStatus, bin(TimeGenerated, 15m)\n| render areachart with (xtitle = \"time\", ytitle= \"count\")\n\n",
+                  "SpecificChart": "StackedArea"
                 }
               }
             }
@@ -393,11 +393,9 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": "let threshold = 500;\nAzureDiagnostics\n| where operationId_s == \"updateTransactionAuthorization\"\n| summarize\n    watermark=threshold,\n    duration_percentile_95=percentiles(DurationMs, 95) by bin(TimeGenerated, 15m)\n\n",
-                  "SpecificChart": "Line",
-                  "PartTitle": "Percentile Response Time (15m)",
-                  "PartSubTitle": "[transactions-service] - updateTransactionAuthorization",
                   "Dimensions": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
                     "xAxis": {
                       "name": "TimeGenerated",
                       "type": "datetime"
@@ -411,10 +409,12 @@
                         "name": "watermark",
                         "type": "long"
                       }
-                    ],
-                    "splitBy": [],
-                    "aggregation": "Sum"
-                  }
+                    ]
+                  },
+                  "PartSubTitle": "[transactions-service] - updateTransactionAuthorization",
+                  "PartTitle": "Percentile Response Time (15m)",
+                  "Query": "let threshold = 500;\nAzureDiagnostics\n| where operationId_s == \"updateTransactionAuthorization\"\n| summarize\n    watermark=threshold,\n    duration_percentile_95=percentiles(DurationMs, 95) by bin(TimeGenerated, 15m)\n\n",
+                  "SpecificChart": "Line"
                 }
               }
             }
@@ -534,10 +534,9 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": "let threshold = 0.99;\nAzureDiagnostics\n| where operationId_s == \"CallbackOutcome\"\n  and url_s startswith \"https://api.platform.pagopa.it/ecommerce/redirect/v1/redirections/\"\n| summarize\n  Total=count(),\n  Success=count(responseCode_d < 500) by bin(TimeGenerated, 15m)\n| extend availability=toreal(Success) / Total\n| project TimeGenerated, availability, watermark=threshold\n| render timechart with (xtitle = \"time\", ytitle= \"availability(%)\")\n\n",
-                  "PartTitle": "Availability (15m)",
-                  "PartSubTitle": "[redirect] - transaction outcome",
                   "Dimensions": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
                     "xAxis": {
                       "name": "TimeGenerated",
                       "type": "datetime"
@@ -551,10 +550,11 @@
                         "name": "watermark",
                         "type": "real"
                       }
-                    ],
-                    "splitBy": [],
-                    "aggregation": "Sum"
-                  }
+                    ]
+                  },
+                  "PartSubTitle": "[redirect] - transaction outcome",
+                  "PartTitle": "Availability (15m)",
+                  "Query": "let threshold = 0.99;\nAzureDiagnostics\n| where operationId_s == \"CallbackOutcome\"\n  and url_s startswith \"https://api.platform.pagopa.it/ecommerce/redirect/v1/redirections/\"\n| summarize\n  Total=count(),\n  Success=count(responseCode_d < 500) by bin(TimeGenerated, 15m)\n| extend availability=toreal(Success) / Total\n| project TimeGenerated, availability, watermark=threshold\n| render timechart with (xtitle = \"time\", ytitle= \"availability(%)\")\n\n"
                 }
               }
             }
@@ -670,10 +670,6 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": "AzureDiagnostics\n| where operationId_s == \"CallbackOutcome\"\n  and url_s startswith \"https://api.platform.pagopa.it/ecommerce/redirect/v1/redirections/\"\n| extend HTTPStatus = tostring(toint(responseCode_d))\n| summarize count() by HTTPStatus, bin(TimeGenerated, 15m)\n| render areachart with (xtitle = \"time\", ytitle= \"count\")\n",
-                  "SpecificChart": "StackedArea",
-                  "PartTitle": "Response Codes (15m)",
-                  "PartSubTitle": "[redirect] - transaction outcome",
                   "Dimensions": {
                     "aggregation": "Sum",
                     "splitBy": [
@@ -692,7 +688,11 @@
                         "type": "long"
                       }
                     ]
-                  }
+                  },
+                  "PartSubTitle": "[redirect] - transaction outcome",
+                  "PartTitle": "Response Codes (15m)",
+                  "Query": "AzureDiagnostics\n| where operationId_s == \"CallbackOutcome\"\n  and url_s startswith \"https://api.platform.pagopa.it/ecommerce/redirect/v1/redirections/\"\n| extend HTTPStatus = tostring(toint(responseCode_d))\n| summarize count() by HTTPStatus, bin(TimeGenerated, 15m)\n| render areachart with (xtitle = \"time\", ytitle= \"count\")\n",
+                  "SpecificChart": "StackedArea"
                 }
               }
             }
@@ -808,11 +808,9 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": "let threshold = 500;\nAzureDiagnostics\n| where operationId_s == \"CallbackOutcome\"\n  and url_s startswith \"https://api.platform.pagopa.it/ecommerce/redirect/v1/redirections/\"\n| summarize\n    watermark=threshold,\n    duration_percentile_95=percentiles(DurationMs, 95) by bin(TimeGenerated, 15m)\n\n",
-                  "SpecificChart": "Line",
-                  "PartTitle": "Percentile Response Time (15m)",
-                  "PartSubTitle": "[redirect] - transaction outcome",
                   "Dimensions": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
                     "xAxis": {
                       "name": "TimeGenerated",
                       "type": "datetime"
@@ -826,10 +824,12 @@
                         "name": "watermark",
                         "type": "long"
                       }
-                    ],
-                    "splitBy": [],
-                    "aggregation": "Sum"
-                  }
+                    ]
+                  },
+                  "PartSubTitle": "[redirect] - transaction outcome",
+                  "PartTitle": "Percentile Response Time (15m)",
+                  "Query": "let threshold = 500;\nAzureDiagnostics\n| where operationId_s == \"CallbackOutcome\"\n  and url_s startswith \"https://api.platform.pagopa.it/ecommerce/redirect/v1/redirections/\"\n| summarize\n    watermark=threshold,\n    duration_percentile_95=percentiles(DurationMs, 95) by bin(TimeGenerated, 15m)\n\n",
+                  "SpecificChart": "Line"
                 }
               }
             }
@@ -950,9 +950,11 @@
               "settings": {
                 "content": {
                   "Query": "\nlet threshold = 0.99;\nAzureDiagnostics\n| where operationId_s == \"npgNotify\"\n| summarize\n  Total=count(),\n  Success=count(responseCode_d < 500) by bin(TimeGenerated, 15m)\n| extend availability=toreal(Success) / Total\n\n| project TimeGenerated, availability, watermark=threshold\n| render timechart with (xtitle = \"time\", ytitle= \"availability(%)\")\n\n",
-                  "PartTitle": "Availability (15m) - NPG notifications",
+                  "PartTitle": "Availability (15m)",
                   "PartSubTitle": "[npg] - transaction outcome",
                   "Dimensions": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
                     "xAxis": {
                       "name": "TimeGenerated",
                       "type": "datetime"
@@ -966,9 +968,7 @@
                         "name": "watermark",
                         "type": "real"
                       }
-                    ],
-                    "splitBy": [],
-                    "aggregation": "Sum"
+                    ]
                   }
                 }
               }
@@ -1085,10 +1085,6 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": "AzureDiagnostics\n| where operationId_s == \"npgNotify\"\n| extend HTTPStatus = tostring(toint(responseCode_d))\n| summarize count() by HTTPStatus, bin(TimeGenerated, 15m)\n| render areachart with (xtitle = \"time\", ytitle= \"count\")\n\n",
-                  "SpecificChart": "StackedArea",
-                  "PartTitle": "Response Codes (15m) - NPG notifications",
-                  "PartSubTitle": "[npg] - transaction outcome",
                   "Dimensions": {
                     "aggregation": "Sum",
                     "splitBy": [
@@ -1107,7 +1103,11 @@
                         "type": "long"
                       }
                     ]
-                  }
+                  },
+                  "PartSubTitle": "[npg] - transaction outcome",
+                  "PartTitle": "Response Codes (15m) - NPG notifications",
+                  "Query": "AzureDiagnostics\n| where operationId_s == \"npgNotify\"\n| extend HTTPStatus = tostring(toint(responseCode_d))\n| summarize count() by HTTPStatus, bin(TimeGenerated, 15m)\n| render areachart with (xtitle = \"time\", ytitle= \"count\")\n\n",
+                  "SpecificChart": "StackedArea"
                 }
               }
             }
@@ -1223,7 +1223,7 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": "let threshold = 500;\nAzureDiagnostics\n| where operationId_s == \"npgNotify\"\n| summarize\n    watermark=threshold,\n    duration_percentile_95=percentiles(DurationMs, 95) by bin(TimeGenerated, 15m)\n\n",
+                  "Query": "let threshold = 500;\nAzureDiagnostics\n| where operationId_s == \"npgNotify\"\n| summarize\n    watermark=threshold,\n    duration_percentile_95=percentiles(DurationMs, 95) by bin(TimeGenerated, 15m)\n| render timechart \n",
                   "SpecificChart": "Line",
                   "PartTitle": "Percentile Response Time (15m)",
                   "PartSubTitle": "[npg] - transaction outcome",
@@ -1234,11 +1234,11 @@
                     },
                     "yAxis": [
                       {
-                        "name": "duration_percentile_95",
+                        "name": "watermark",
                         "type": "long"
                       },
                       {
-                        "name": "watermark",
+                        "name": "duration_percentile_95",
                         "type": "long"
                       }
                     ],
@@ -1253,6 +1253,421 @@
             "position": {
               "x": 0,
               "y": 12,
+              "colSpan": 6,
+              "rowSpan": 4
+            },
+            "metadata": {
+              "inputs": [
+                {
+                  "name": "resourceTypeMode",
+                  "isOptional": true
+                },
+                {
+                  "name": "ComponentId",
+                  "isOptional": true
+                },
+                {
+                  "name": "Scope",
+                  "value": {
+                    "resourceIds": [
+                      "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-api-rg/providers/Microsoft.ApiManagement/service/pagopa-p-apim"
+                    ]
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "PartId",
+                  "isOptional": true
+                },
+                {
+                  "name": "Version",
+                  "value": "2.0",
+                  "isOptional": true
+                },
+                {
+                  "name": "TimeRange",
+                  "value": "PT4H",
+                  "isOptional": true
+                },
+                {
+                  "name": "DashboardId",
+                  "isOptional": true
+                },
+                {
+                  "name": "DraftRequestParameters",
+                  "value": {
+                    "scope": "hierarchy"
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "Query",
+                  "value": "\nlet threshold = 0.99;\nAzureDiagnostics\n| where url_s matches regex \"/transactions-service/transactions\"\n| summarize\n  Total=count(),\n  Success=count(responseCode_d < 500) by bin(TimeGenerated, 5m)\n| extend availability=toreal(Success) / Total\n\n| project TimeGenerated, availability, watermark=threshold\n| render timechart with (xtitle = \"time\", ytitle= \"availability(%)\")\n\n",
+                  "isOptional": true
+                },
+                {
+                  "name": "ControlType",
+                  "value": "FrameControlChart",
+                  "isOptional": true
+                },
+                {
+                  "name": "SpecificChart",
+                  "value": "Line",
+                  "isOptional": true
+                },
+                {
+                  "name": "PartTitle",
+                  "value": "Availability (5m)",
+                  "isOptional": true
+                },
+                {
+                  "name": "PartSubTitle",
+                  "value": "/transactions-service/transactions",
+                  "isOptional": true
+                },
+                {
+                  "name": "Dimensions",
+                  "value": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
+                    "xAxis": {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    "yAxis": [
+                      {
+                        "name": "availability",
+                        "type": "real"
+                      },
+                      {
+                        "name": "watermark",
+                        "type": "real"
+                      }
+                    ]
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "LegendOptions",
+                  "value": {
+                    "isEnabled": true,
+                    "position": "Bottom"
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "IsQueryContainTimeRange",
+                  "value": false,
+                  "isOptional": true
+                }
+              ],
+              "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
+              "settings": {
+                "content": {
+                  "Query": "let threshold = 0.99;\nAzureDiagnostics\n| where operationId_s == \"notifyContextualOnboardingWallet\"\n| summarize\n  Total=count(),\n  Success=count(responseCode_d < 500) by bin(TimeGenerated, 15m)\n| extend availability=toreal(Success) / Total\n| project TimeGenerated, availability, watermark=threshold\n| render timechart with (xtitle = \"time\", ytitle= \"availability(%)\")\n\n",
+                  "PartTitle": "Availability (15m) ",
+                  "PartSubTitle": "[npg] - transaction outcome - contextual onboarding",
+                  "Dimensions": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
+                    "xAxis": {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    "yAxis": [
+                      {
+                        "name": "availability",
+                        "type": "real"
+                      },
+                      {
+                        "name": "watermark",
+                        "type": "real"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 6,
+              "y": 12,
+              "colSpan": 6,
+              "rowSpan": 4
+            },
+            "metadata": {
+              "inputs": [
+                {
+                  "name": "resourceTypeMode",
+                  "isOptional": true
+                },
+                {
+                  "name": "ComponentId",
+                  "isOptional": true
+                },
+                {
+                  "name": "Scope",
+                  "value": {
+                    "resourceIds": [
+                      "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-api-rg/providers/Microsoft.ApiManagement/service/pagopa-p-apim"
+                    ]
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "PartId",
+                  "isOptional": true
+                },
+                {
+                  "name": "Version",
+                  "value": "2.0",
+                  "isOptional": true
+                },
+                {
+                  "name": "TimeRange",
+                  "value": "PT4H",
+                  "isOptional": true
+                },
+                {
+                  "name": "DashboardId",
+                  "isOptional": true
+                },
+                {
+                  "name": "DraftRequestParameters",
+                  "value": {
+                    "scope": "hierarchy"
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "Query",
+                  "value": "\nlet api_url = \"/transactions-service/transactions\";\nAzureDiagnostics\n| where url_s matches regex api_url\n| extend HTTPStatus = case(\n  responseCode_d between (100 .. 199), \"1XX\",\n  responseCode_d between (200 .. 299), \"2XX\",\n  responseCode_d between (300 .. 399), \"3XX\",\n  responseCode_d between (400 .. 499), \"4XX\",\n  \"5XX\")\n| summarize count() by HTTPStatus, bin(TimeGenerated, 5m)\n| render areachart with (xtitle = \"time\", ytitle= \"count\")\n",
+                  "isOptional": true
+                },
+                {
+                  "name": "ControlType",
+                  "value": "FrameControlChart",
+                  "isOptional": true
+                },
+                {
+                  "name": "SpecificChart",
+                  "value": "Pie",
+                  "isOptional": true
+                },
+                {
+                  "name": "PartTitle",
+                  "value": "Response Codes (5m)",
+                  "isOptional": true
+                },
+                {
+                  "name": "PartSubTitle",
+                  "value": "/transactions-service/transactions",
+                  "isOptional": true
+                },
+                {
+                  "name": "Dimensions",
+                  "value": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
+                    "xAxis": {
+                      "name": "httpStatus_d",
+                      "type": "string"
+                    },
+                    "yAxis": [
+                      {
+                        "name": "count_",
+                        "type": "long"
+                      }
+                    ]
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "LegendOptions",
+                  "value": {
+                    "isEnabled": true,
+                    "position": "Bottom"
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "IsQueryContainTimeRange",
+                  "value": false,
+                  "isOptional": true
+                }
+              ],
+              "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
+              "settings": {
+                "content": {
+                  "Query": "AzureDiagnostics\n| where operationId_s == \"notifyContextualOnboardingWallet\"\n| extend HTTPStatus = tostring(toint(responseCode_d))\n| summarize count() by HTTPStatus, bin(TimeGenerated, 15m)\n| render areachart with (xtitle = \"time\", ytitle= \"count\")\n\n",
+                  "SpecificChart": "StackedArea",
+                  "PartTitle": "Response Codes (15m) - NPG notifications",
+                  "PartSubTitle": "[npg] - transaction outcome - contextual onboarding",
+                  "Dimensions": {
+                    "aggregation": "Sum",
+                    "splitBy": [
+                      {
+                        "name": "HTTPStatus",
+                        "type": "string"
+                      }
+                    ],
+                    "xAxis": {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    "yAxis": [
+                      {
+                        "name": "count_",
+                        "type": "long"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 12,
+              "y": 12,
+              "colSpan": 6,
+              "rowSpan": 4
+            },
+            "metadata": {
+              "inputs": [
+                {
+                  "name": "resourceTypeMode",
+                  "isOptional": true
+                },
+                {
+                  "name": "ComponentId",
+                  "isOptional": true
+                },
+                {
+                  "name": "Scope",
+                  "value": {
+                    "resourceIds": [
+                      "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-api-rg/providers/Microsoft.ApiManagement/service/pagopa-p-apim"
+                    ]
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "PartId",
+                  "isOptional": true
+                },
+                {
+                  "name": "Version",
+                  "value": "2.0",
+                  "isOptional": true
+                },
+                {
+                  "name": "TimeRange",
+                  "value": "PT4H",
+                  "isOptional": true
+                },
+                {
+                  "name": "DashboardId",
+                  "isOptional": true
+                },
+                {
+                  "name": "DraftRequestParameters",
+                  "value": {
+                    "scope": "hierarchy"
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "Query",
+                  "value": "\nlet threshold = 1;\nAzureDiagnostics\n| where url_s matches regex \"/transactions-service/transactions\"\n| summarize\n    watermark=threshold,\n    duration_percentile_95=percentiles(DurationMs, 95) by bin(TimeGenerated, 5m)\n\n| render timechart with (xtitle = \"time\", ytitle= \"response time(s)\")\n\n",
+                  "isOptional": true
+                },
+                {
+                  "name": "ControlType",
+                  "value": "FrameControlChart",
+                  "isOptional": true
+                },
+                {
+                  "name": "SpecificChart",
+                  "value": "StackedColumn",
+                  "isOptional": true
+                },
+                {
+                  "name": "PartTitle",
+                  "value": "Percentile Response Time (5m)",
+                  "isOptional": true
+                },
+                {
+                  "name": "PartSubTitle",
+                  "value": "/transactions-service/transactions",
+                  "isOptional": true
+                },
+                {
+                  "name": "Dimensions",
+                  "value": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
+                    "xAxis": {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    "yAxis": [
+                      {
+                        "name": "duration_percentile_95",
+                        "type": "real"
+                      }
+                    ]
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "LegendOptions",
+                  "value": {
+                    "isEnabled": true,
+                    "position": "Bottom"
+                  },
+                  "isOptional": true
+                },
+                {
+                  "name": "IsQueryContainTimeRange",
+                  "value": false,
+                  "isOptional": true
+                }
+              ],
+              "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
+              "settings": {
+                "content": {
+                  "Query": "let threshold = 500;\nAzureDiagnostics\n| where operationId_s == \"notifyContextualOnboardingWallet\"\n| summarize\n    watermark = threshold,\n    duration_percentile_95 = percentiles(DurationMs, 95)\n    by bin(TimeGenerated, 15m)\n| render timechart \n",
+                  "SpecificChart": "Line",
+                  "PartTitle": "Percentile Response Time (15m)",
+                  "PartSubTitle": "[npg] - transaction outcome - contextual onboarding",
+                  "Dimensions": {
+                    "xAxis": {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    "yAxis": [
+                      {
+                        "name": "watermark",
+                        "type": "long"
+                      },
+                      {
+                        "name": "duration_percentile_95",
+                        "type": "long"
+                      }
+                    ],
+                    "splitBy": [],
+                    "aggregation": "Sum"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 0,
+              "y": 16,
               "colSpan": 6,
               "rowSpan": 4
             },
@@ -1364,10 +1779,9 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": "\nlet threshold = 0.99;\nAzureDiagnostics\n| where operationId_s == \"addUserReceipt\" and url_s contains \"clientId=ecomm\"\n| summarize\n  Total=count(),\n  Success=count(responseCode_d < 500) by bin(TimeGenerated, 15m)\n| extend availability=toreal(Success) / Total\n\n| project TimeGenerated, availability, watermark=threshold\n| render timechart with (xtitle = \"time\", ytitle= \"availability(%)\")\n\n",
-                  "PartTitle": "Availability (15m)",
-                  "PartSubTitle": "[nodo] - addUserReceipt",
                   "Dimensions": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
                     "xAxis": {
                       "name": "TimeGenerated",
                       "type": "datetime"
@@ -1381,10 +1795,11 @@
                         "name": "watermark",
                         "type": "real"
                       }
-                    ],
-                    "splitBy": [],
-                    "aggregation": "Sum"
-                  }
+                    ]
+                  },
+                  "PartSubTitle": "[nodo] - addUserReceipt",
+                  "PartTitle": "Availability (15m)",
+                  "Query": "\nlet threshold = 0.99;\nAzureDiagnostics\n| where operationId_s == \"addUserReceipt\" and url_s contains \"clientId=ecomm\"\n| summarize\n  Total=count(),\n  Success=count(responseCode_d < 500) by bin(TimeGenerated, 15m)\n| extend availability=toreal(Success) / Total\n\n| project TimeGenerated, availability, watermark=threshold\n| render timechart with (xtitle = \"time\", ytitle= \"availability(%)\")\n\n"
                 }
               }
             }
@@ -1392,7 +1807,7 @@
           {
             "position": {
               "x": 6,
-              "y": 12,
+              "y": 16,
               "colSpan": 6,
               "rowSpan": 4
             },
@@ -1500,10 +1915,6 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": " AzureDiagnostics\n| where operationId_s == \"addUserReceipt\" and url_s contains \"clientId=ecomm\"\n| extend HTTPStatus = tostring(toint(responseCode_d))\n| summarize count() by HTTPStatus, bin(TimeGenerated, 15m)\n| render areachart with (xtitle = \"time\", ytitle= \"count\")\n\n",
-                  "SpecificChart": "StackedArea",
-                  "PartTitle": "Response Codes (15m)",
-                  "PartSubTitle": "[nodo] - addUserReceipt",
                   "Dimensions": {
                     "aggregation": "Sum",
                     "splitBy": [
@@ -1522,7 +1933,11 @@
                         "type": "long"
                       }
                     ]
-                  }
+                  },
+                  "PartSubTitle": "[nodo] - addUserReceipt",
+                  "PartTitle": "Response Codes (15m)",
+                  "Query": " AzureDiagnostics\n| where operationId_s == \"addUserReceipt\" and url_s contains \"clientId=ecomm\"\n| extend HTTPStatus = tostring(toint(responseCode_d))\n| summarize count() by HTTPStatus, bin(TimeGenerated, 15m)\n| render areachart with (xtitle = \"time\", ytitle= \"count\")\n\n",
+                  "SpecificChart": "StackedArea"
                 }
               }
             }
@@ -1530,7 +1945,7 @@
           {
             "position": {
               "x": 12,
-              "y": 12,
+              "y": 16,
               "colSpan": 6,
               "rowSpan": 4
             },
@@ -1638,11 +2053,9 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "Query": "\nlet threshold = 500;\nAzureDiagnostics\n| where operationId_s == \"addUserReceipt\" and url_s contains \"clientId=ecomm\"\n| summarize\n    watermark=threshold,\n    duration_percentile_95=percentiles(DurationMs, 95) by bin(TimeGenerated, 15m)\n\n| render timechart with (xtitle = \"time\", ytitle= \"response time(s)\")\n",
-                  "SpecificChart": "Line",
-                  "PartTitle": "Percentile Response Time (15m)",
-                  "PartSubTitle": "[nodo] - addUserReceipt",
                   "Dimensions": {
+                    "aggregation": "Sum",
+                    "splitBy": [],
                     "xAxis": {
                       "name": "TimeGenerated",
                       "type": "datetime"
@@ -1656,10 +2069,12 @@
                         "name": "duration_percentile_95",
                         "type": "long"
                       }
-                    ],
-                    "splitBy": [],
-                    "aggregation": "Sum"
-                  }
+                    ]
+                  },
+                  "PartSubTitle": "[nodo] - addUserReceipt",
+                  "PartTitle": "Percentile Response Time (15m)",
+                  "Query": "\nlet threshold = 500;\nAzureDiagnostics\n| where operationId_s == \"addUserReceipt\" and url_s contains \"clientId=ecomm\"\n| summarize\n    watermark=threshold,\n    duration_percentile_95=percentiles(DurationMs, 95) by bin(TimeGenerated, 15m)\n\n| render timechart with (xtitle = \"time\", ytitle= \"response time(s)\")\n",
+                  "SpecificChart": "Line"
                 }
               }
             }
@@ -1667,7 +2082,7 @@
           {
             "position": {
               "x": 0,
-              "y": 16,
+              "y": 20,
               "colSpan": 18,
               "rowSpan": 5
             },
@@ -1775,37 +2190,37 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
+                  "ControlType": "AnalyticsGrid",
+                  "Dimensions": {
+                    "aggregation": "Sum",
+                    "splitBy": [
+                      {
+                        "name": "HTTPStatus",
+                        "type": "string"
+                      }
+                    ],
+                    "xAxis": {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    "yAxis": [
+                      {
+                        "name": "count_",
+                        "type": "long"
+                      }
+                    ]
+                  },
                   "GridColumnsWidth": {
-                    "url_s": "913px",
                     "TimeGenerated": "173px",
-                    "responseCode_d": "320px",
                     "backendResponseCode_d": "231px",
-                    "base64TransactionId": "218px"
+                    "base64TransactionId": "218px",
+                    "responseCode_d": "320px",
+                    "url_s": "913px"
                   },
-                  "Query": "AzureDiagnostics\n| where ( operationId_s == \"updateTransactionAuthorization\") and responseCode_d != 200\n| project base64TransactionId = split(url_s,\"/\")[7], TimeGenerated, url_s,backendResponseCode_d,responseCode_d\n",
-                  "ControlType": "AnalyticsGrid",
-                  "SpecificChart": "StackedArea",
-                  "PartTitle": "request update error - updateTransactionAuthorization",
                   "PartSubTitle": "updateTransactionAuthorization",
-                  "Dimensions": {
-                    "aggregation": "Sum",
-                    "splitBy": [
-                      {
-                        "name": "HTTPStatus",
-                        "type": "string"
-                      }
-                    ],
-                    "xAxis": {
-                      "name": "TimeGenerated",
-                      "type": "datetime"
-                    },
-                    "yAxis": [
-                      {
-                        "name": "count_",
-                        "type": "long"
-                      }
-                    ]
-                  }
+                  "PartTitle": "request update error - updateTransactionAuthorization",
+                  "Query": "AzureDiagnostics\n| where ( operationId_s == \"updateTransactionAuthorization\") and responseCode_d != 200\n| project base64TransactionId = split(url_s,\"/\")[7], TimeGenerated, url_s,backendResponseCode_d,responseCode_d\n",
+                  "SpecificChart": "StackedArea"
                 }
               }
             }
@@ -1813,7 +2228,7 @@
           {
             "position": {
               "x": 0,
-              "y": 21,
+              "y": 25,
               "colSpan": 18,
               "rowSpan": 5
             },
@@ -1921,18 +2336,7 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
-                  "GridColumnsWidth": {
-                    "url_s": "1023px",
-                    "TimeGenerated": "193px",
-                    "responseCode_d": "322px",
-                    "backendResponseCode_d": "205px",
-                    "txId": "275px"
-                  },
-                  "Query": "AzureDiagnostics\n| where operationId_s == \"addUserReceipt\" and url_s contains \"clientId=ecomm\" and responseCode_d != 200\n| project txId = split(url_s,\"/\")[7], TimeGenerated, url_s,responseCode_d\n",
                   "ControlType": "AnalyticsGrid",
-                  "SpecificChart": "StackedArea",
-                  "PartTitle": "request update error - addUserReceipt",
-                  "PartSubTitle": "and updateTransactionAuthorization",
                   "Dimensions": {
                     "aggregation": "Sum",
                     "splitBy": [
@@ -1951,7 +2355,18 @@
                         "type": "long"
                       }
                     ]
-                  }
+                  },
+                  "GridColumnsWidth": {
+                    "TimeGenerated": "193px",
+                    "backendResponseCode_d": "205px",
+                    "responseCode_d": "322px",
+                    "txId": "275px",
+                    "url_s": "1023px"
+                  },
+                  "PartSubTitle": "and updateTransactionAuthorization",
+                  "PartTitle": "request update error - addUserReceipt",
+                  "Query": "AzureDiagnostics\n| where operationId_s == \"addUserReceipt\" and url_s contains \"clientId=ecomm\" and responseCode_d != 200\n| project txId = split(url_s,\"/\")[7], TimeGenerated, url_s,responseCode_d\n",
+                  "SpecificChart": "StackedArea"
                 }
               }
             }
@@ -1959,7 +2374,7 @@
           {
             "position": {
               "x": 0,
-              "y": 26,
+              "y": 30,
               "colSpan": 18,
               "rowSpan": 5
             },
@@ -2067,16 +2482,16 @@
               "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
               "settings": {
                 "content": {
+                  "ControlType": "AnalyticsGrid",
                   "GridColumnsWidth": {
                     "DurationMs": "410px",
-                    "responseCode_d": "548px",
+                    "TimeGenerated": "280px",
                     "base64TransactionId": "353px",
-                    "TimeGenerated": "280px"
+                    "responseCode_d": "548px"
                   },
-                  "Query": "AzureDiagnostics\n| where ( operationId_s == \"updateTransactionAuthorization\") and (responseCode_d == 0 or responseCode_d >= 500)\n| project base64TransactionId = split(url_s,\"/\")[7], TimeGenerated,responseCode_d, DurationMs\n",
-                  "ControlType": "AnalyticsGrid",
+                  "PartSubTitle": "updateTransactionAuthorization",
                   "PartTitle": "request update error to manually check (timeout & 5xx) - updateTransactionAuthorization",
-                  "PartSubTitle": "updateTransactionAuthorization"
+                  "Query": "AzureDiagnostics\n| where ( operationId_s == \"updateTransactionAuthorization\") and (responseCode_d == 0 or responseCode_d >= 500)\n| project base64TransactionId = split(url_s,\"/\")[7], TimeGenerated,responseCode_d, DurationMs\n"
                 }
               }
             }
@@ -2084,7 +2499,7 @@
           {
             "position": {
               "x": 0,
-              "y": 31,
+              "y": 35,
               "colSpan": 19,
               "rowSpan": 6
             },
@@ -2094,51 +2509,51 @@
                   "name": "options",
                   "value": {
                     "chart": {
-                      "metrics": [
-                        {
-                          "resourceMetadata": {
-                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-weu-ecommerce-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-weu-ecommerce-cosmos-account"
-                          },
-                          "name": "NormalizedRUConsumption",
-                          "aggregationType": 3,
-                          "namespace": "microsoft.documentdb/databaseaccounts",
-                          "metricVisualization": {
-                            "displayName": "Normalized RU Consumption",
-                            "color": null
-                          }
-                        }
-                      ],
-                      "title": "Highest RU Consuming Shard {DatabaseText} {ContainerText} ",
-                      "titleKind": 2,
-                      "visualization": {
-                        "chartType": 2,
-                        "legendVisualization": {
-                          "isVisible": true,
-                          "position": 2,
-                          "hideSubtitle": false
-                        },
-                        "axisVisualization": {
-                          "x": {
-                            "isVisible": true,
-                            "axisType": 2
-                          },
-                          "y": {
-                            "isVisible": true,
-                            "axisType": 1
-                          }
-                        }
-                      },
                       "grouping": {
                         "dimension": "Region",
                         "sort": 2,
                         "top": 10
                       },
+                      "metrics": [
+                        {
+                          "aggregationType": 3,
+                          "metricVisualization": {
+                            "color": null,
+                            "displayName": "Normalized RU Consumption"
+                          },
+                          "name": "NormalizedRUConsumption",
+                          "namespace": "microsoft.documentdb/databaseaccounts",
+                          "resourceMetadata": {
+                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-weu-ecommerce-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-weu-ecommerce-cosmos-account"
+                          }
+                        }
+                      ],
                       "timespan": {
+                        "grain": 1,
                         "relative": {
                           "duration": 14400000
                         },
-                        "showUTCTime": false,
-                        "grain": 1
+                        "showUTCTime": false
+                      },
+                      "title": "Highest RU Consuming Shard {DatabaseText} {ContainerText} ",
+                      "titleKind": 2,
+                      "visualization": {
+                        "axisVisualization": {
+                          "x": {
+                            "axisType": 2,
+                            "isVisible": true
+                          },
+                          "y": {
+                            "axisType": 1,
+                            "isVisible": true
+                          }
+                        },
+                        "chartType": 2,
+                        "legendVisualization": {
+                          "hideSubtitle": false,
+                          "isVisible": true,
+                          "position": 2
+                        }
                       }
                     }
                   },
@@ -2154,45 +2569,45 @@
                 "content": {
                   "options": {
                     "chart": {
+                      "grouping": {
+                        "dimension": "Region",
+                        "sort": 2,
+                        "top": 10
+                      },
                       "metrics": [
                         {
-                          "resourceMetadata": {
-                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-weu-ecommerce-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-weu-ecommerce-cosmos-account"
+                          "aggregationType": 3,
+                          "metricVisualization": {
+                            "color": null,
+                            "displayName": "Normalized RU Consumption"
                           },
                           "name": "NormalizedRUConsumption",
-                          "aggregationType": 3,
                           "namespace": "microsoft.documentdb/databaseaccounts",
-                          "metricVisualization": {
-                            "displayName": "Normalized RU Consumption",
-                            "color": null
+                          "resourceMetadata": {
+                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-weu-ecommerce-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-weu-ecommerce-cosmos-account"
                           }
                         }
                       ],
                       "title": "Highest RU Consuming Shard {DatabaseText} {ContainerText} ",
                       "titleKind": 2,
                       "visualization": {
-                        "chartType": 2,
-                        "legendVisualization": {
-                          "isVisible": true,
-                          "position": 2,
-                          "hideSubtitle": false
-                        },
                         "axisVisualization": {
                           "x": {
-                            "isVisible": true,
-                            "axisType": 2
+                            "axisType": 2,
+                            "isVisible": true
                           },
                           "y": {
-                            "isVisible": true,
-                            "axisType": 1
+                            "axisType": 1,
+                            "isVisible": true
                           }
                         },
-                        "disablePinning": true
-                      },
-                      "grouping": {
-                        "dimension": "Region",
-                        "sort": 2,
-                        "top": 10
+                        "chartType": 2,
+                        "disablePinning": true,
+                        "legendVisualization": {
+                          "hideSubtitle": false,
+                          "isVisible": true,
+                          "position": 2
+                        }
                       }
                     }
                   }
@@ -2239,22 +2654,25 @@
                 "value": "Past 12 hours"
               },
               "filteredPartIds": [
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f69341",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f69343",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f69345",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f69347",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f69349",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f6934b",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f6934d",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f6934f",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f69351",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f69353",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f69355",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f69357",
-                "StartboardPart-MonitorChartPart-61c60fdf-ea43-478d-aaf4-1bea04f6935b",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f694b7",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f6954a",
-                "StartboardPart-LogsDashboardPart-61c60fdf-ea43-478d-aaf4-1bea04f695e4"
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9c4",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9c6",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9d4",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9d6",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9d8",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9da",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9dc",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9de",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9e0",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9e2",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9c8",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9ca",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9cc",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9ce",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9d0",
+                "StartboardPart-MonitorChartPart-f0fd5aca-81dc-46b4-93aa-a35c43e7b9d2",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7bb20",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7bbcc",
+                "StartboardPart-LogsDashboardPart-f0fd5aca-81dc-46b4-93aa-a35c43e7bc81"
               ]
             }
           }
