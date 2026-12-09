@@ -47,7 +47,7 @@ cosmos_gps_db_params = {
   backup_continuous_enabled = false
 }
 
-gpd_upload_status_throughput = 20000
+gpd_upload_status_throughput = 10000
 gpd_upload_status_ttl        = 5184000 // 60 days
 
 gpd_reconciliation_runs_throughput    = 1000
