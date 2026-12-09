@@ -64,15 +64,12 @@ resource "azurerm_monitor_metric_alert" "biz_send_filter_stream" {
   action {
     action_group_id = data.azurerm_monitor_action_group.email.id
   }
-  action {
-    action_group_id = data.azurerm_monitor_action_group.slack.id
-  }
 
   dynamic "action" {
-    for_each = can(data.azurerm_monitor_action_group.opsgenie[0]) && each.value.jsm ? [1] : []
+    for_each = [each.value.jsm ? data.azurerm_monitor_action_group.opsgenie[0].id : data.azurerm_monitor_action_group.slack.id]
 
     content {
-      action_group_id = data.azurerm_monitor_action_group.opsgenie[0].id
+      action_group_id = action.value
     }
   }
 
@@ -94,9 +91,6 @@ resource "azurerm_monitor_activity_log_alert" "biz_send_filter_stream_stopped" {
 
   action {
     action_group_id = data.azurerm_monitor_action_group.email.id
-  }
-  action {
-    action_group_id = data.azurerm_monitor_action_group.slack.id
   }
   action {
     action_group_id = data.azurerm_monitor_action_group.opsgenie[0].id
