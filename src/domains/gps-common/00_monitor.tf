@@ -197,7 +197,7 @@ resource "azurerm_monitor_metric_alert" "pipeline_lifecycle_script_execution_mar
     metric_name      = "ActivityFailedRuns"
     aggregation      = "Total"
     operator         = "GreaterThanOrEqual"
-    threshold        = 1
+    threshold        = 5
 
     dimension {
       name     = "Name"
@@ -268,7 +268,7 @@ resource "azurerm_monitor_metric_alert" "pipeline_lifecycle_script_execution_del
     metric_name      = "ActivityFailedRuns"
     aggregation      = "Total"
     operator         = "GreaterThanOrEqual"
-    threshold        = 1
+    threshold        = 5
 
     dimension {
       name     = "Name"
