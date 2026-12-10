@@ -42,6 +42,8 @@ module "apim_node_for_ecommerce_api_v1" {
 
   source = "./.terraform/modules/__v3__/api_management_api"
 
+  depends_on = [azapi_resource.paymentStatus_caller]
+
   name                  = azurerm_api_management_api_version_set.node_for_ecommerce_api.name
   api_management_name   = data.azurerm_api_management.apim.name
   resource_group_name   = data.azurerm_api_management.apim.resource_group_name
@@ -103,5 +105,14 @@ resource "azurerm_api_management_api_operation_policy" "auth_close_payment_api_v
   api_management_name = data.azurerm_api_management.apim.name
   operation_id        = "closePaymentV2"
   xml_content         = file("./api/nodopagamenti_api/nodeForEcommerce/v2/wisp-closepayment.xml")
+}
+
+# paymentStatus api policy
+resource "azurerm_api_management_api_operation_policy" "auth_payment_status_api_v1_policy" {
+  api_name            = module.apim_node_for_ecommerce_api_v1.name
+  resource_group_name = data.azurerm_api_management.apim.resource_group_name
+  api_management_name = data.azurerm_api_management.apim.name
+  operation_id        = "paymentStatus"
+  xml_content         = file("./api/nodopagamenti_api/nodeForEcommerce/v1/paymentStatus_api_policy.xml")
 }
 
