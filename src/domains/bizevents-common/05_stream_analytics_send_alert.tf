@@ -43,7 +43,7 @@ resource "azurerm_monitor_metric_alert" "biz_send_filter_stream" {
 
   name                = "${local.project}-evh-stream-send-filter-job-${each.key}"
   resource_group_name = azurerm_resource_group.bizevents_rg.name
-  scopes              = [azurerm_stream_analytics_job.biz_send_filter_stream[0].id]
+  scopes              = [azurerm_stream_analytics_job.biz_send_filter_stream.id]
   description         = each.value.description
   severity            = 1
   frequency           = "PT5M"
@@ -80,7 +80,7 @@ resource "azurerm_monitor_activity_log_alert" "biz_send_filter_stream_stopped" {
   count               = var.env_short == "p" ? 1 : 0
   name                = "${local.project}-evh-stream-send-filter-job-stopped"
   resource_group_name = azurerm_resource_group.bizevents_rg.name
-  scopes              = [azurerm_stream_analytics_job.biz_send_filter_stream[0].id]
+  scopes              = [azurerm_stream_analytics_job.biz_send_filter_stream.id]
   description         = "[BIZ-EVENT-TO-SEND] Stream Analytics job ${local.project}-evh-stream-send-filter-job has been stopped"
 
   criteria {
