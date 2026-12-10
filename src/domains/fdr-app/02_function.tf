@@ -99,7 +99,6 @@ module "reporting_fdr_function_slot_staging" {
 
   function_app_id                          = module.reporting_fdr_function.id
   storage_account_name                     = module.reporting_fdr_function.storage_account_name
-  storage_account_access_key               = module.reporting_fdr_function.storage_account.primary_access_key
   name                                     = "staging"
   resource_group_name                      = azurerm_resource_group.reporting_fdr_rg.name
   location                                 = var.location
