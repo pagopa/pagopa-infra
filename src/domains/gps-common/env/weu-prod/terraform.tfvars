@@ -8,7 +8,6 @@ location_itn       = "italynorth"
 location_itn_short = "itn"
 instance           = "prod"
 
-
 ### External resources
 
 monitor_resource_group_name                 = "pagopa-p-monitor-rg"
@@ -50,7 +49,7 @@ cosmos_gps_db_params = {
   backup_continuous_enabled = true
 }
 
-gpd_upload_status_throughput = 10000
+gpd_upload_status_throughput = 20000
 gpd_upload_status_ttl        = 7776000 // 90 days
 
 gpd_reconciliation_runs_throughput    = 1000
@@ -239,3 +238,5 @@ pgflex_storico_params = {
   max_worker_processes                   = 16
   storage_mb                             = 1048576
 }
+
+gpd_lifecycle_management_schedule_activated = true
