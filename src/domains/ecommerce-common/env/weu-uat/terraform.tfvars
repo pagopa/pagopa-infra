@@ -15,7 +15,8 @@ log_analytics_workspace_resource_group_name = "pagopa-u-monitor-rg"
 
 ### Aks
 
-ingress_load_balancer_ip = "10.1.100.250"
+ingress_load_balancer_ip         = "10.1.100.250"
+ingress_haproxy_load_balancer_ip = "10.1.100.252" #HAProxy, host di test
 
 external_domain          = "pagopa.it"
 dns_zone_internal_prefix = "internal.uat.platform"

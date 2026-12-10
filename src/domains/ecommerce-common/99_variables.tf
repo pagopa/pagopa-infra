@@ -77,6 +77,11 @@ variable "ingress_load_balancer_ip" {
   type = string
 }
 
+variable "ingress_haproxy_load_balancer_ip" {
+  type        = string
+  description = "IP of the HAProxy ingress controller (temporary test host)"
+}
+
 variable "external_domain" {
   type        = string
   default     = null
