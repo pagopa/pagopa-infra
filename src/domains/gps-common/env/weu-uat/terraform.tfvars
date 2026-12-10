@@ -8,7 +8,6 @@ location_itn       = "italynorth"
 location_itn_short = "itn"
 instance           = "uat"
 
-
 ### External resources
 
 monitor_resource_group_name                 = "pagopa-u-monitor-rg"
@@ -226,3 +225,5 @@ pgflex_storico_params = {
   max_worker_processes                   = 16
   storage_mb                             = 524288
 }
+
+gpd_lifecycle_management_schedule_activated = true
