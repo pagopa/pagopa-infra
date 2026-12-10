@@ -250,6 +250,7 @@
 | <a name="input_gpd_cdc_enabled"></a> [gpd\_cdc\_enabled](#input\_gpd\_cdc\_enabled) | Enable CDC for GDP | `bool` | `false` | no |
 | <a name="input_gpd_db_name"></a> [gpd\_db\_name](#input\_gpd\_db\_name) | Name of the DB to connect to | `string` | `"apd"` | no |
 | <a name="input_gpd_db_storico_name"></a> [gpd\_db\_storico\_name](#input\_gpd\_db\_storico\_name) | GPD Storico DB name | `string` | `"apd"` | no |
+| <a name="input_gpd_lifecycle_management_schedule_activated"></a> [gpd\_lifecycle\_management\_schedule\_activated](#input\_gpd\_lifecycle\_management\_schedule\_activated) | Whether the GPD lifecycle management schedule trigger is active. | `bool` | n/a | yes |
 | <a name="input_gpd_reconciliation_reports_throughput"></a> [gpd\_reconciliation\_reports\_throughput](#input\_gpd\_reconciliation\_reports\_throughput) | Max throughput for GPD reconciliation reports Cosmos container | `number` | `1000` | no |
 | <a name="input_gpd_reconciliation_runs_throughput"></a> [gpd\_reconciliation\_runs\_throughput](#input\_gpd\_reconciliation\_runs\_throughput) | Max throughput for GPD reconciliation runs Cosmos container | `number` | `1000` | no |
 | <a name="input_gpd_sftp_cidr_subnet_gpd_storage_account"></a> [gpd\_sftp\_cidr\_subnet\_gpd\_storage\_account](#input\_gpd\_sftp\_cidr\_subnet\_gpd\_storage\_account) | Storage account network address space. | `list(string)` | n/a | yes |

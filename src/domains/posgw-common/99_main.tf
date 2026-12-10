@@ -30,7 +30,8 @@ data "azurerm_subscription" "current" {}
 
 data "azurerm_client_config" "current" {}
 
-# v10.53.0
+# v10.55.0
 module "__v4__" {
-  source = "git::https://github.com/pagopa/terraform-azurerm-v4?ref=b7b196017aa2236e8f3c1aa452c95b727f7325f1"
+  source = "git::https://github.com/pagopa/terraform-azurerm-v4?ref=bb5e4a3ab39d180d727ead6ae0cec90337be094c"
 }
+
