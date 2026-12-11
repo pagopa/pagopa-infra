@@ -834,329 +834,6 @@
         }
       }
     },
-    "/api/v1/e2e/suites": {
-      "get": {
-        "tags": [
-          "e2e"
-        ],
-        "summary": "List Suites",
-        "operationId": "list_suites_api_v1_e2e_suites_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/SuiteWithLatestRunOut"
-                  },
-                  "type": "array",
-                  "title": "Response List Suites Api V1 E2E Suites Get"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "e2e"
-        ],
-        "summary": "Create Suite",
-        "operationId": "create_suite_api_v1_e2e_suites_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SuiteCreate"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SuiteOut"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/e2e/suites/{suite_id}": {
-      "patch": {
-        "tags": [
-          "e2e"
-        ],
-        "summary": "Update Suite",
-        "operationId": "update_suite_api_v1_e2e_suites__suite_id__patch",
-        "parameters": [
-          {
-            "name": "suite_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Suite Id"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SuiteUpdate"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SuiteOut"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/e2e/runs": {
-      "get": {
-        "tags": [
-          "e2e"
-        ],
-        "summary": "List Runs",
-        "operationId": "list_runs_api_v1_e2e_runs_get",
-        "parameters": [
-          {
-            "name": "suite_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "title": "Suite Id",
-              "type": "string",
-              "format": "uuid",
-              "nullable": true
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "default": 1,
-              "title": "Page"
-            }
-          },
-          {
-            "name": "page_size",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 1,
-              "default": 50,
-              "title": "Page Size"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaginatedResponse_RunWithSuiteOut_"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "e2e"
-        ],
-        "summary": "Delete Runs Bulk",
-        "operationId": "delete_runs_bulk_api_v1_e2e_runs_delete",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BulkDeleteRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Delete Runs Bulk Api V1 E2E Runs Delete"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/e2e/runs/{run_id}": {
-      "get": {
-        "tags": [
-          "e2e"
-        ],
-        "summary": "Get Run",
-        "operationId": "get_run_api_v1_e2e_runs__run_id__get",
-        "parameters": [
-          {
-            "name": "run_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Run Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RunOut"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "e2e"
-        ],
-        "summary": "Delete Run",
-        "operationId": "delete_run_api_v1_e2e_runs__run_id__delete",
-        "parameters": [
-          {
-            "name": "run_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Run Id"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/e2e/sync": {
-      "post": {
-        "tags": [
-          "e2e"
-        ],
-        "summary": "Trigger Sync",
-        "operationId": "trigger_sync_api_v1_e2e_sync_post",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SyncResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/features": {
       "get": {
         "tags": [
@@ -1556,6 +1233,93 @@
         }
       }
     },
+    "/api/v1/ea/infra": {
+      "get": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Get Infra",
+        "description": "Infrastructure of one environment, from the Terraform of the platform.",
+        "operationId": "get_infra_api_v1_ea_infra_get",
+        "parameters": [
+          {
+            "name": "env",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(prod|uat|dev)$",
+              "default": "prod",
+              "title": "Env"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EaInfraViewOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ea/infra/resources/{resource_id}": {
+      "get": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Get Infra Resource",
+        "operationId": "get_infra_resource_api_v1_ea_infra_resources__resource_id__get",
+        "parameters": [
+          {
+            "name": "resource_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Resource Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EaInfraResourceDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/ea/nodes/{node_id}/impact": {
       "get": {
         "tags": [
@@ -1593,6 +1357,252 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EaImpactResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ea/live": {
+      "get": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Get Live",
+        "description": "Outcomes of the test runs of the last ``days`` in ``env``, on the map nodes.",
+        "operationId": "get_live_api_v1_ea_live_get",
+        "parameters": [
+          {
+            "name": "env",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(DEV|UAT|PROD)$",
+              "default": "DEV",
+              "title": "Env"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 30,
+              "minimum": 1,
+              "default": 7,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EaLiveOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ea/flows": {
+      "get": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "List Flows",
+        "description": "Curated payment flows (SANP), step by step, on the nodes of the map.",
+        "operationId": "list_flows_api_v1_ea_flows_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EaFlowOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Flows Api V1 Ea Flows Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ea/assistant/settings": {
+      "get": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Get Assistant Settings",
+        "operationId": "get_assistant_settings_api_v1_ea_assistant_settings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantSettingsOut"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Update Assistant Settings",
+        "operationId": "update_assistant_settings_api_v1_ea_assistant_settings_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistantConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantSettingsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ea/impact/rules": {
+      "get": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Release Impact Rules",
+        "operationId": "release_impact_rules_api_v1_ea_impact_rules_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EaImpactRulesOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ea/impact/release": {
+      "post": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Release Impact",
+        "operationId": "release_impact_api_v1_ea_impact_release_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EaReleaseImpactRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EaReleaseImpactOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ea/assistant/chat": {
+      "post": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Assistant Chat",
+        "operationId": "assistant_chat_api_v1_ea_assistant_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EaAssistantRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EaAssistantOut"
                 }
               }
             }
@@ -2463,6 +2473,877 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/JiraEstimateDrift"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jira/issue/{issue_key}": {
+      "get": {
+        "tags": [
+          "jira"
+        ],
+        "summary": "Get Issue",
+        "operationId": "get_issue_api_v1_jira_issue__issue_key__get",
+        "parameters": [
+          {
+            "name": "issue_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Issue Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Issue Api V1 Jira Issue  Issue Key  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/status": {
+      "get": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Get Status",
+        "operationId": "get_status_api_v1_releases_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/summary": {
+      "get": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Get Summary",
+        "operationId": "get_summary_api_v1_releases_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/applications/{application_id}": {
+      "get": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Get Application",
+        "operationId": "get_application_api_v1_releases_applications__application_id__get",
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/versions": {
+      "get": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Get Version",
+        "description": "Last known version of an application (by ``product_key``) in an environment.",
+        "operationId": "get_version_api_v1_releases_versions_get",
+        "parameters": [
+          {
+            "name": "product_key",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Product Key"
+            }
+          },
+          {
+            "name": "env",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "DEV",
+                "UAT",
+                "PROD"
+              ],
+              "type": "string",
+              "title": "Env"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Application or version not found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/sync-status": {
+      "get": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Get Sync Status",
+        "operationId": "get_sync_status_api_v1_releases_sync_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Sync Status Api V1 Releases Sync Status Get",
+                  "$ref": "#/components/schemas/SyncStatusOut",
+                  "nullable": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/sync": {
+      "post": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Trigger Sync",
+        "operationId": "trigger_sync_api_v1_releases_sync_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManualSyncIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncStatusOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/applications/{application_id}/refresh": {
+      "post": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Refresh Application",
+        "operationId": "refresh_application_api_v1_releases_applications__application_id__refresh_post",
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManualSyncIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationRowOut"
+                  },
+                  "title": "Response Refresh Application Api V1 Releases Applications  Application Id  Refresh Post"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or hidden application or product"
+          },
+          "409": {
+            "description": "A full synchronization is in progress"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/products/{product_id}/refresh": {
+      "post": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Refresh Product",
+        "operationId": "refresh_product_api_v1_releases_products__product_id__refresh_post",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Product Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManualSyncIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationRowOut"
+                  },
+                  "title": "Response Refresh Product Api V1 Releases Products  Product Id  Refresh Post"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or hidden application or product"
+          },
+          "409": {
+            "description": "A full synchronization is in progress"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/catalog/products": {
+      "get": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "List Products",
+        "operationId": "list_products_api_v1_releases_catalog_products_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProductOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Products Api V1 Releases Catalog Products Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Create Product",
+        "operationId": "create_product_api_v1_releases_catalog_products_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/catalog/products/{product_id}": {
+      "patch": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Update Product",
+        "operationId": "update_product_api_v1_releases_catalog_products__product_id__patch",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Product Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Delete Product",
+        "operationId": "delete_product_api_v1_releases_catalog_products__product_id__delete",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Product Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/catalog/applications": {
+      "get": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "List Applications",
+        "operationId": "list_applications_api_v1_releases_catalog_applications_get",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Product Id",
+              "type": "string",
+              "format": "uuid",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationOut"
+                  },
+                  "title": "Response List Applications Api V1 Releases Catalog Applications Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Create Application",
+        "operationId": "create_application_api_v1_releases_catalog_applications_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplicationIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/catalog/applications/check": {
+      "post": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Check Application",
+        "operationId": "check_application_api_v1_releases_catalog_applications_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/catalog/applications/{application_id}": {
+      "patch": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Update Application",
+        "operationId": "update_application_api_v1_releases_catalog_applications__application_id__patch",
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplicationPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "Delete Application",
+        "operationId": "delete_application_api_v1_releases_catalog_applications__application_id__delete",
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/catalog/test-objects": {
+      "get": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "List Test Objects",
+        "operationId": "list_test_objects_api_v1_releases_catalog_test_objects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response List Test Objects Api V1 Releases Catalog Test Objects Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases/catalog/ea-components": {
+      "get": {
+        "tags": [
+          "releases"
+        ],
+        "summary": "List Ea Components",
+        "operationId": "list_ea_components_api_v1_releases_catalog_ea_components_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Q",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EaComponentOut"
+                  },
+                  "title": "Response List Ea Components Api V1 Releases Catalog Ea Components Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -3684,6 +4565,289 @@
         }
       }
     },
+    "/api/v1/messaging/inbox": {
+      "get": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "List Inbox",
+        "operationId": "list_inbox_api_v1_messaging_inbox_get",
+        "parameters": [
+          {
+            "name": "unread_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Unread Only"
+            }
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Severity",
+              "enum": [
+                "info",
+                "warning",
+                "critical"
+              ],
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Type",
+              "type": "string",
+              "maxLength": 255,
+              "nullable": true
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Cursor",
+              "type": "string",
+              "maxLength": 500,
+              "nullable": true
+            }
+          },
+          {
+            "name": "x-user-email",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "title": "X-User-Email",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InboxPageOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messaging/inbox/summary": {
+      "get": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Inbox Summary",
+        "operationId": "inbox_summary_api_v1_messaging_inbox_summary_get",
+        "parameters": [
+          {
+            "name": "x-user-email",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "title": "X-User-Email",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InboxSummaryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messaging/inbox/read-all": {
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Read All",
+        "operationId": "read_all_api_v1_messaging_inbox_read_all_post",
+        "parameters": [
+          {
+            "name": "x-user-email",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "title": "X-User-Email",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkReadOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messaging/inbox/{inbox_id}/read": {
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Read One",
+        "operationId": "read_one_api_v1_messaging_inbox__inbox_id__read_post",
+        "parameters": [
+          {
+            "name": "inbox_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Inbox Id"
+            }
+          },
+          {
+            "name": "x-user-email",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "title": "X-User-Email",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkReadOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messaging/events": {
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Ingest Event",
+        "description": "Accept one CloudEvent (202), or report it as duplicate or suppressed (200).",
+        "operationId": "ingest_event_api_v1_messaging_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloudEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventIngestOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tm/resources": {
       "get": {
         "tags": [
@@ -4254,6 +5418,26 @@
               "type": "string",
               "title": "Test Object"
             }
+          },
+          {
+            "name": "test_object_version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Test Object Version",
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "test_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Test Type",
+              "type": "string",
+              "nullable": true
+            }
           }
         ],
         "responses": {
@@ -4370,21 +5554,5794 @@
         }
       }
     },
-    "/api/v1/metrics/guest-token": {
+    "/api/v1/test-metrics/nrts": {
       "get": {
         "tags": [
-          "metrics"
+          "test-metrics"
         ],
-        "summary": "Get Guest Token",
-        "operationId": "get_guest_token_api_v1_metrics_guest_token_get",
+        "summary": "Get Nrts",
+        "operationId": "get_nrts_api_v1_test_metrics_nrts_get",
+        "parameters": [
+          {
+            "name": "test_object",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Test Object",
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "origin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Origin",
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "revision_result",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Revision Result",
+              "$ref": "#/components/schemas/RevisionResultEnum",
+              "nullable": true
+            }
+          },
+          {
+            "name": "ticket_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Ticket Status",
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "with_tickets",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "With Tickets"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "string",
-                  "title": "Response Get Guest Token Api V1 Metrics Guest Token Get"
+                  "$ref": "#/components/schemas/PaginatedResponse_NrtListObject_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/nrt/{id}": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Get Nrt By Id",
+        "operationId": "get_nrt_by_id_api_v1_test_metrics_nrt__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TestExecutionOut"
+                  },
+                  "title": "Response Get Nrt By Id Api V1 Test Metrics Nrt  Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/nrts/ticket-status/refresh": {
+      "post": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Refresh Ticket Status",
+        "description": "Align the stored Jira status of the tickets linked to the listed runs with Jira.",
+        "operationId": "refresh_ticket_status_api_v1_test_metrics_nrts_ticket_status_refresh_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketStatusRefreshOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/nrts/update": {
+      "put": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Update Nrt",
+        "operationId": "update_nrt_api_v1_test_metrics_nrts_update_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateNrtsObject"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateNrtsObject"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/flaky-scenarios/save": {
+      "post": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Save Flaky Scenarios",
+        "operationId": "save_flaky_scenarios_api_v1_test_metrics_flaky_scenarios_save_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/FlakyScenarioIn"
+                },
+                "type": "array",
+                "title": "Flaky Scenarios"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FlakyScenarioOut"
+                  },
+                  "type": "array",
+                  "title": "Response Save Flaky Scenarios Api V1 Test Metrics Flaky Scenarios Save Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/flaky-scenarios": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Get Flaky Scenarios",
+        "operationId": "get_flaky_scenarios_api_v1_test_metrics_flaky_scenarios_get",
+        "parameters": [
+          {
+            "name": "test_object",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Test Object",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FlakyScenarioOut"
+                  },
+                  "title": "Response Get Flaky Scenarios Api V1 Test Metrics Flaky Scenarios Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/nrts-suites": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "List Suites",
+        "operationId": "list_suites_api_v1_test_metrics_nrts_suites_get",
+        "parameters": [
+          {
+            "name": "origin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Origin",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NrtWithLatestRunOut"
+                  },
+                  "title": "Response List Suites Api V1 Test Metrics Nrts Suites Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/pending-runs": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Pending Runs",
+        "operationId": "pending_runs_api_v1_test_metrics_pending_runs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PendingRunsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/avg-pass-rate": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Avg Pass Rate",
+        "operationId": "avg_pass_rate_api_v1_test_metrics_avg_pass_rate_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "title": "Response Avg Pass Rate Api V1 Test Metrics Avg Pass Rate Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/tas/test-runs/{run_id}": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Get Tas Run",
+        "operationId": "get_tas_run_api_v1_test_metrics_tas_test_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NrtListObject"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Delete Run",
+        "operationId": "delete_run_api_v1_test_metrics_tas_test_runs__run_id__delete",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/tas/test-runs/{run_id}/scenarios": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "List Tas Run Scenarios",
+        "operationId": "list_tas_run_scenarios_api_v1_test_metrics_tas_test_runs__run_id__scenarios_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QualityGateScenarioOut"
+                  },
+                  "title": "Response List Tas Run Scenarios Api V1 Test Metrics Tas Test Runs  Run Id  Scenarios Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/nrts/test-runs/{run_id}": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Get Nrt Run",
+        "operationId": "get_nrt_run_api_v1_test_metrics_nrts_test_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NrtListObject"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Delete Run",
+        "operationId": "delete_run_api_v1_test_metrics_nrts_test_runs__run_id__delete",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/nrts/test-runs/{run_id}/scenarios": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "List Nrt Run Scenarios",
+        "operationId": "list_nrt_run_scenarios_api_v1_test_metrics_nrts_test_runs__run_id__scenarios_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QualityGateScenarioOut"
+                  },
+                  "title": "Response List Nrt Run Scenarios Api V1 Test Metrics Nrts Test Runs  Run Id  Scenarios Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/tas/runs": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "List Runs",
+        "operationId": "list_runs_api_v1_test_metrics_tas_runs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QualityGateRunStatus"
+                  },
+                  "type": "array",
+                  "title": "Response List Runs Api V1 Test Metrics Tas Runs Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Launch Tas Run",
+        "operationId": "launch_tas_run_api_v1_test_metrics_tas_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QualityGateRunCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityGateRunOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/tas/runs/{correlation_id}": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Get Run Status",
+        "operationId": "get_run_status_api_v1_test_metrics_tas_runs__correlation_id__get",
+        "parameters": [
+          {
+            "name": "correlation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Correlation Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityGateRunStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/nrts/runs": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "List Runs",
+        "operationId": "list_runs_api_v1_test_metrics_nrts_runs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QualityGateRunStatus"
+                  },
+                  "type": "array",
+                  "title": "Response List Runs Api V1 Test Metrics Nrts Runs Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Launch Nrt Run",
+        "operationId": "launch_nrt_run_api_v1_test_metrics_nrts_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NrtRunCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityGateRunOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/nrts/runs/{correlation_id}": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Get Run Status",
+        "operationId": "get_run_status_api_v1_test_metrics_nrts_runs__correlation_id__get",
+        "parameters": [
+          {
+            "name": "correlation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Correlation Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityGateRunStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-metrics/nrts/launch-options": {
+      "get": {
+        "tags": [
+          "test-metrics"
+        ],
+        "summary": "Get Nrt Launch Options",
+        "operationId": "get_nrt_launch_options_api_v1_test_metrics_nrts_launch_options_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NrtLaunchOptionsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/suites/all": {
+      "get": {
+        "tags": [
+          "suites"
+        ],
+        "summary": "Get Suites",
+        "operationId": "get_suites_api_v1_suites_all_get",
+        "parameters": [
+          {
+            "name": "origin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Origin",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response Get Suites Api V1 Suites All Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quality-gate/runs": {
+      "get": {
+        "tags": [
+          "quality-gate"
+        ],
+        "summary": "List Runs",
+        "operationId": "list_runs_api_v1_quality_gate_runs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QualityGateRunStatus"
+                  },
+                  "type": "array",
+                  "title": "Response List Runs Api V1 Quality Gate Runs Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "quality-gate"
+        ],
+        "summary": "Launch Run",
+        "operationId": "launch_run_api_v1_quality_gate_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QualityGateRunCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityGateRunOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quality-gate/suites": {
+      "get": {
+        "tags": [
+          "quality-gate"
+        ],
+        "summary": "List Suites",
+        "operationId": "list_suites_api_v1_quality_gate_suites_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityGateSuitesOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quality-gate/runs/{correlation_id}": {
+      "get": {
+        "tags": [
+          "quality-gate"
+        ],
+        "summary": "Get Run Status",
+        "operationId": "get_run_status_api_v1_quality_gate_runs__correlation_id__get",
+        "parameters": [
+          {
+            "name": "correlation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^qg-[0-9a-f]{32}$",
+              "title": "Correlation Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityGateRunStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quality-gate/test-runs/{run_id}": {
+      "delete": {
+        "tags": [
+          "quality-gate"
+        ],
+        "summary": "Delete Run",
+        "operationId": "delete_run_api_v1_quality_gate_test_runs__run_id__delete",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "quality-gate"
+        ],
+        "summary": "Get Run",
+        "operationId": "get_run_api_v1_quality_gate_test_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NrtListObject"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quality-gate/test-runs/{run_id}/scenarios": {
+      "get": {
+        "tags": [
+          "quality-gate"
+        ],
+        "summary": "List Run Scenarios",
+        "operationId": "list_run_scenarios_api_v1_quality_gate_test_runs__run_id__scenarios_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QualityGateScenarioOut"
+                  },
+                  "title": "Response List Run Scenarios Api V1 Quality Gate Test Runs  Run Id  Scenarios Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/flaky/scenarios": {
+      "get": {
+        "tags": [
+          "flaky"
+        ],
+        "summary": "List Scenarios",
+        "operationId": "list_scenarios_api_v1_flaky_scenarios_get",
+        "parameters": [
+          {
+            "name": "env",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/EnvEnum",
+              "default": "UAT"
+            }
+          },
+          {
+            "name": "test_object",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Test Object",
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          {
+            "name": "flag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "flagged",
+                "unflagged"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Flag"
+            }
+          },
+          {
+            "name": "min_level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Min Level",
+              "type": "integer",
+              "maximum": 5,
+              "minimum": 1,
+              "nullable": true
+            }
+          },
+          {
+            "name": "hint",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Hint",
+              "enum": [
+                "to_mark",
+                "to_unmark",
+                "broken"
+              ],
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Q",
+              "type": "string",
+              "maxLength": 200,
+              "nullable": true
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "scenario_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Scenario Name",
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResponse_FlakyScenarioRowOut_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/flaky/summary": {
+      "get": {
+        "tags": [
+          "flaky"
+        ],
+        "summary": "Get Summary",
+        "operationId": "get_summary_api_v1_flaky_summary_get",
+        "parameters": [
+          {
+            "name": "env",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/EnvEnum",
+              "default": "UAT"
+            }
+          },
+          {
+            "name": "test_object",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Test Object",
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          {
+            "name": "flag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "flagged",
+                "unflagged"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Flag"
+            }
+          },
+          {
+            "name": "min_level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Min Level",
+              "type": "integer",
+              "maximum": 5,
+              "minimum": 1,
+              "nullable": true
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Q",
+              "type": "string",
+              "maxLength": 200,
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlakySummaryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/flaky/scenarios/history": {
+      "get": {
+        "tags": [
+          "flaky"
+        ],
+        "summary": "Get History",
+        "operationId": "get_history_api_v1_flaky_scenarios_history_get",
+        "parameters": [
+          {
+            "name": "env",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/EnvEnum"
+            }
+          },
+          {
+            "name": "test_object",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Test Object"
+            }
+          },
+          {
+            "name": "test_type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Test Type"
+            }
+          },
+          {
+            "name": "scenario_name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Scenario Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FlakyHistoryItemOut"
+                  },
+                  "title": "Response Get History Api V1 Flaky Scenarios History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/flaky/scenarios/flag": {
+      "put": {
+        "tags": [
+          "flaky"
+        ],
+        "summary": "Set Flag",
+        "operationId": "set_flag_api_v1_flaky_scenarios_flag_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlakyFlagIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlakyFlagOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/flaky/recompute": {
+      "post": {
+        "tags": [
+          "flaky"
+        ],
+        "summary": "Recompute",
+        "operationId": "recompute_api_v1_flaky_recompute_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlakyRecomputeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlakyRecomputeStatusOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/flaky/recompute/status": {
+      "get": {
+        "tags": [
+          "flaky"
+        ],
+        "summary": "Get Recompute Status",
+        "operationId": "get_recompute_status_api_v1_flaky_recompute_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Recompute Status Api V1 Flaky Recompute Status Get",
+                  "$ref": "#/components/schemas/FlakyRecomputeStatusOut",
+                  "nullable": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta/openapi": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Get Openapi Spec",
+        "description": "The OpenAPI specification of this API, for the portal's API documentation page.\n\nThe built-in `/api/v1/openapi.json` is not part of the specification imported into Azure\nAPIM, so it is not reachable through the gateway: this regular endpoint is.",
+        "operationId": "get_openapi_spec_api_v1_meta_openapi_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Openapi Spec Api V1 Meta Openapi Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Scopes",
+        "operationId": "list_scopes_api_v1_test_lifecycle_scopes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TlScopeOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Scopes Api V1 Test Lifecycle Scopes Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Create Scope",
+        "operationId": "create_scope_api_v1_test_lifecycle_scopes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlScopeCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlScopeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes/{scope_id}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Update Scope",
+        "operationId": "update_scope_api_v1_test_lifecycle_scopes__scope_id__patch",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlScopeUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlScopeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Delete Scope",
+        "operationId": "delete_scope_api_v1_test_lifecycle_scopes__scope_id__delete",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlDeleteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlDeleteResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes/order": {
+      "put": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Reorder Scopes",
+        "description": "Order of the scope cards of an area, as left by drag & drop.",
+        "operationId": "reorder_scopes_api_v1_test_lifecycle_scopes_order_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlScopeOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TlScopeOut"
+                  },
+                  "type": "array",
+                  "title": "Response Reorder Scopes Api V1 Test Lifecycle Scopes Order Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/free-feature-numbers": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Scope Free Feature Numbers",
+        "description": "Numbers a new feature of the scope can take: the gaps left by deleted features and the\nnext one in sequence.",
+        "operationId": "scope_free_feature_numbers_api_v1_test_lifecycle_scopes__scope_id__free_feature_numbers_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFreeNumbers"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/delete-preview": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Scope Delete Preview",
+        "operationId": "scope_delete_preview_api_v1_test_lifecycle_scopes__scope_id__delete_preview_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlDeletePreview"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Features",
+        "operationId": "list_features_api_v1_test_lifecycle_features_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Scope Id",
+              "type": "string",
+              "format": "uuid",
+              "nullable": true
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Status",
+              "$ref": "#/components/schemas/TlFeatureStatus",
+              "nullable": true
+            }
+          },
+          {
+            "name": "owner_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Owner Id",
+              "type": "string",
+              "format": "uuid",
+              "nullable": true
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Tags",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlFeatureListItem"
+                  },
+                  "title": "Response List Features Api V1 Test Lifecycle Features Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Create Feature",
+        "operationId": "create_feature_api_v1_test_lifecycle_features_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlFeatureCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/move": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Move Features",
+        "description": "Sposta feature in un altro ambito, tutto o niente. Le feature prendono codice, numero e\ntag dell'ambito di arrivo (solo se non sono già sul repo con i codici dell'hub: 409\n`adapt_blocked` con l'elenco).",
+        "operationId": "move_features_api_v1_test_lifecycle_features_move_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlMoveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlMoveResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/import-preview": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Feature Import Preview",
+        "description": "What creating a feature from this file would import. Writes nothing.",
+        "operationId": "feature_import_preview_api_v1_test_lifecycle_features_import_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlImportPreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlImportPreview"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/import": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Create Feature From File",
+        "description": "Creates a feature with its draft filled from a feature file (uploaded or on Git).",
+        "operationId": "create_feature_from_file_api_v1_test_lifecycle_features_import_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlFeatureImportCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlImportGitResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/delete-preview": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Feature Delete Preview",
+        "operationId": "feature_delete_preview_api_v1_test_lifecycle_features__feature_id__delete_preview_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlDeletePreview"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}": {
+      "delete": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Delete Feature",
+        "operationId": "delete_feature_api_v1_test_lifecycle_features__feature_id__delete",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlDeleteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlDeleteResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Get Feature",
+        "operationId": "get_feature_api_v1_test_lifecycle_features__feature_id__get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "actor_email",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Actor Email",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Update Feature",
+        "operationId": "update_feature_api_v1_test_lifecycle_features__feature_id__patch",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlFeatureUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/import-git": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Import Git",
+        "description": "Sostituisce gli scenari della bozza con quelli di un feature file su Git (ogni branch).",
+        "operationId": "import_git_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__import_git_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlImportGitRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlImportGitResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/path-check": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Feature Path Check",
+        "description": "Whether a file already exists at `path` on the base branch (a warning, never a block).",
+        "operationId": "feature_path_check_api_v1_test_lifecycle_features__feature_id__path_check_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 500,
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlPathCheck"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/category-tags": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Category Tags",
+        "description": "Tag suggeriti per gli scenari (catalogo, tag base e tag in uso).",
+        "operationId": "list_category_tags_api_v1_test_lifecycle_category_tags_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response List Category Tags Api V1 Test Lifecycle Category Tags Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/free-scenario-numbers": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Feature Free Scenario Numbers",
+        "description": "Numbers a new scenario of the feature can take: the gaps left by scenarios removed from\nthe only draft they lived in and the next one in sequence.",
+        "operationId": "feature_free_scenario_numbers_api_v1_test_lifecycle_features__feature_id__free_scenario_numbers_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFreeNumbers"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/nrt": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Get Feature Nrt",
+        "description": "Esiti NRT per scenario: ultimo per ambiente, pass rate, flaky.",
+        "operationId": "get_feature_nrt_api_v1_test_lifecycle_features__feature_id__nrt_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureNrt"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/nrt/runs/{run_id}/links": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Get Run Links",
+        "description": "Esecuzioni di una run NRT collegate a feature dell'hub.",
+        "operationId": "get_run_links_api_v1_test_lifecycle_nrt_runs__run_id__links_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlNrtRunLink"
+                  },
+                  "title": "Response Get Run Links Api V1 Test Lifecycle Nrt Runs  Run Id  Links Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Update Revision",
+        "operationId": "update_revision_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__patch",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlRevisionUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRevisionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/scenarios": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Add Scenario",
+        "operationId": "add_scenario_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__scenarios_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlScenarioCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlScenarioOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/scenarios/{scenario_id}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Update Scenario",
+        "operationId": "update_scenario_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__scenarios__scenario_id__patch",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scenario Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlScenarioUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlScenarioOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Remove Scenario",
+        "description": "Toglie lo scenario dalla revisione; il numero resta consumato. Ritorna la revisione.",
+        "operationId": "remove_scenario_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__scenarios__scenario_id__delete",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          },
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scenario Id"
+            }
+          },
+          {
+            "name": "actor_email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Actor Email"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRevisionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/tag-cleanup": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Get Tag Cleanup",
+        "description": "Scenari che portano tag di test-type (@e2e, @integration, @api) e cosa si propone.",
+        "operationId": "get_tag_cleanup_api_v1_test_lifecycle_features__feature_id__tag_cleanup_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlTagCleanup"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Apply Tag Cleanup",
+        "description": "Toglie i tag di test-type dagli scenari della bozza e imposta quello del file.",
+        "operationId": "apply_tag_cleanup_api_v1_test_lifecycle_features__feature_id__tag_cleanup_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlTagCleanupApply"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/transitions": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Transition Revision",
+        "description": "Transizione di workflow. Bloccata -> 409 con `reasons`.\n\nAttore non abilitato -> 403: `not_reviewer` (approva, richiedi modifiche, riporta in review)\noppure `not_owner` (ritira in bozza). `withdraw_approval` è 409 se la PR è già mergiata o se\nla pubblicazione della PR è in corso.\n\n`request_changes` senza nota è bloccata con 409 `transition_not_allowed` (nessuna\nvalidazione di schema: la nota è obbligatoria solo per quell'azione). Una nota oltre\n5000 caratteri (come i commenti) è rifiutata con 422 dallo schema.",
+        "operationId": "transition_revision_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__transitions_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlTransitionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/jira/design-task": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Create Jira Design Task",
+        "description": "Crea (o ritrova) il task Jira di progettazione: revisione in bozza, chiave vuota.",
+        "operationId": "create_jira_design_task_api_v1_test_lifecycle_features__feature_id__jira_design_task_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlJiraActorRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/jira/impl-task": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Create Jira Impl Task",
+        "description": "Crea (o ritrova) il task Jira di implementazione: feature approvata, chiave vuota.",
+        "operationId": "create_jira_impl_task_api_v1_test_lifecycle_features__feature_id__jira_impl_task_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlJiraActorRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/jira/epic": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Create Scope Jira Epic",
+        "description": "Crea (o ritrova per titolo) l'Epic QA dell'ambito su Jira e la collega.",
+        "operationId": "create_scope_jira_epic_api_v1_test_lifecycle_scopes__scope_id__jira_epic_post",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlJiraActorRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlScopeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/jira/epics": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Search Jira Epics",
+        "description": "Epic del progetto QA per il selettore dell'ambito (testo vuoto: le più recenti).",
+        "operationId": "search_jira_epics_api_v1_test_lifecycle_jira_epics_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlJiraLink"
+                  },
+                  "title": "Response Search Jira Epics Api V1 Test Lifecycle Jira Epics Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/jira/epics/{key}": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Verify Jira Epic",
+        "description": "Checks a QA Epic key before it is saved on a scope: 422 `jira_issue_not_found` or\n`jira_not_an_epic` when certain; `verified=false` when Jira cannot be reached.",
+        "operationId": "verify_jira_epic_api_v1_test_lifecycle_jira_epics__key__get",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlJiraLink"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/jira/refresh": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Refresh Jira",
+        "description": "Rilegge da Jira lo stato dei task collegati (Jira non configurato -> 503).",
+        "operationId": "refresh_jira_api_v1_test_lifecycle_features__feature_id__jira_refresh_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlJiraActorRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/rebase": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Get Rebase",
+        "description": "Confronto a tre vie (base / Git / bozza) per metadati e scenari.",
+        "operationId": "get_rebase_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__rebase_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRebaseView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Apply Rebase",
+        "description": "Riallinea la bozza alla versione pubblicata. Conflitti senza scelta -> 409\n`rebase_required` con l'elenco; bozza non superata -> 409 `rebase_not_needed`.",
+        "operationId": "apply_rebase_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__rebase_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlRebaseApply"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/pr": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Publish Revision Pr",
+        "description": "(Ri)prova la creazione di branch, feature file e PR (permesso UI manage:tl_git o\nedit:tl_feature). Senza token 503; errore GitHub 502 (salvato anche in `pr_error`).",
+        "operationId": "publish_revision_pr_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__pr_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlPrRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/git-sync": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Get Branch Sync",
+        "description": "Confronto della bozza con il suo branch di lavoro. Non scrive mai; un guasto di Git è\nuno stato (`unreachable`, `not_configured`), mai un errore.",
+        "operationId": "get_branch_sync_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__git_sync_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlBranchSync"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/git-sync/push": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Push Branch Sync",
+        "description": "\"Salva tutti\": un commit del feature file sul branch di lavoro (solo bozze). Se il file\nsul branch è cambiato: 409 `repo_changed`, salvo `overwrite`. Senza token 503.",
+        "operationId": "push_branch_sync_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__git_sync_push_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlBranchPush"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlBranchSync"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/git-sync/pull": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Pull Branch Sync",
+        "description": "\"Accetta dal repo\": sostituisce il contenuto della bozza con il file del branch (solo\nbozze). File non leggibile 422 `import_parse_error`; file assente 404.",
+        "operationId": "pull_branch_sync_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__git_sync_pull_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlBranchPull"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlFeatureDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/git/sync": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Git Sync",
+        "description": "Sincronizza ora (permesso UI manage:tl_git). 409 se già in corso, 503 senza token,\n502 per errori GitHub (salvato anche in `last_error`).",
+        "operationId": "git_sync_api_v1_test_lifecycle_git_sync_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlPrRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlGitSyncSummaryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/git/status": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Git Status",
+        "operationId": "git_status_api_v1_test_lifecycle_git_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlGitStatusOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/history": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Feature History",
+        "operationId": "feature_history_api_v1_test_lifecycle_features__feature_id__history_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlHistoryItem"
+                  },
+                  "title": "Response Feature History Api V1 Test Lifecycle Features  Feature Id  History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/versions/{version_id}": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Get Version",
+        "operationId": "get_version_api_v1_test_lifecycle_features__feature_id__versions__version_id__get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Version Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlVersionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/comments": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Comments",
+        "operationId": "list_comments_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__comments_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlCommentOut"
+                  },
+                  "title": "Response List Comments Api V1 Test Lifecycle Features  Feature Id  Revisions  Revision Id  Comments Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Add Comment",
+        "operationId": "add_comment_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__comments_post",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlCommentCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlCommentOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/comments/{comment_id}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Resolve Comment",
+        "operationId": "resolve_comment_api_v1_test_lifecycle_comments__comment_id__patch",
+        "parameters": [
+          {
+            "name": "comment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Comment Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlCommentResolve"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlCommentOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/features/{feature_id}/revisions/{revision_id}/preview": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Preview Revision",
+        "operationId": "preview_revision_api_v1_test_lifecycle_features__feature_id__revisions__revision_id__preview_get",
+        "parameters": [
+          {
+            "name": "feature_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "revision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Revision Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlPreviewOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/gherkin/validate": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Validate Gherkin",
+        "description": "Validazione live di un blocco di step: pura, nessuna dipendenza dal DB.",
+        "operationId": "validate_gherkin_api_v1_test_lifecycle_gherkin_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlGherkinValidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlGherkinValidateOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/issues": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Issues",
+        "operationId": "list_issues_api_v1_test_lifecycle_issues_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Status",
+              "$ref": "#/components/schemas/TlIssueStatus",
+              "nullable": true
+            }
+          },
+          {
+            "name": "feature_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Feature Id",
+              "type": "string",
+              "format": "uuid",
+              "nullable": true
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Kind",
+              "$ref": "#/components/schemas/TlIssueKind",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlIssueOut"
+                  },
+                  "title": "Response List Issues Api V1 Test Lifecycle Issues Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/issues/{issue_id}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Update Issue",
+        "operationId": "update_issue_api_v1_test_lifecycle_issues__issue_id__patch",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Issue Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlIssueUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlIssueOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/issues/{issue_id}/import": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Import Issue File",
+        "description": "Imports the feature file of an `unmanaged_file` / `unknown_feature_code` issue into the\nhub; a file without the hub's header gets an alignment pull request.",
+        "operationId": "import_issue_file_api_v1_test_lifecycle_issues__issue_id__import_post",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Issue Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlAdoptRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlAdoptOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/issues/{issue_id}/restore-header": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Restore Issue Header",
+        "description": "Opens the pull request that gives a managed file its `# qa-hub:` header back.",
+        "operationId": "restore_issue_header_api_v1_test_lifecycle_issues__issue_id__restore_header_post",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Issue Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlIssueActor"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRestoreHeaderOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/steps": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Search Steps",
+        "description": "Autocompletamento step: prefisso, poi sottostringa; a parità implementati e più usati.",
+        "operationId": "search_steps_api_v1_test_lifecycle_steps_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Keyword",
+              "enum": [
+                "given",
+                "when",
+                "then"
+              ],
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlStepPhraseOut"
+                  },
+                  "title": "Response Search Steps Api V1 Test Lifecycle Steps Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/migration": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Get Migration",
+        "operationId": "get_migration_api_v1_test_lifecycle_migration_get",
+        "parameters": [
+          {
+            "name": "actor_email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Actor Email"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlMigrationSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/migration/analyze": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Analyze",
+        "description": "Legge pagine FEAT e feature file e ricostruisce le proposte (nessuna scrittura esterna).",
+        "operationId": "analyze_api_v1_test_lifecycle_migration_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlMigrationActor"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlMigrationSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/migration/items": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Items",
+        "operationId": "list_items_api_v1_test_lifecycle_migration_items_get",
+        "parameters": [
+          {
+            "name": "actor_email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Actor Email"
+            }
+          },
+          {
+            "name": "scope_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Scope Code",
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "decision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Decision",
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "problem",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Problem",
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlMigrationItemOut"
+                  },
+                  "title": "Response List Items Api V1 Test Lifecycle Migration Items Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/migration/items/{item_id}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Patch Item",
+        "operationId": "patch_item_api_v1_test_lifecycle_migration_items__item_id__patch",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlMigrationItemPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlMigrationItemOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/migration/tags/{name}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Patch Tag",
+        "operationId": "patch_tag_api_v1_test_lifecycle_migration_tags__name__patch",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlMigrationTagPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlMigrationSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/migration/scopes/{scope_code}/execute": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Execute",
+        "description": "Crea le feature confermate dell'ambito, aggiorna Confluence (se abilitato), apre la PR.",
+        "operationId": "execute_api_v1_test_lifecycle_migration_scopes__scope_code__execute_post",
+        "parameters": [
+          {
+            "name": "scope_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scope Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlMigrationActor"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlMigrationScopeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/migration/scopes/{scope_code}/retry-pr": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Retry Pr",
+        "operationId": "retry_pr_api_v1_test_lifecycle_migration_scopes__scope_code__retry_pr_post",
+        "parameters": [
+          {
+            "name": "scope_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scope Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlMigrationActor"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlMigrationScopeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/migration/scopes/{scope_code}/retry-confluence": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Retry Confluence",
+        "operationId": "retry_confluence_api_v1_test_lifecycle_migration_scopes__scope_code__retry_confluence_post",
+        "parameters": [
+          {
+            "name": "scope_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scope Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlMigrationActor"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlMigrationScopeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/test-objects": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Test Objects",
+        "operationId": "list_test_objects_api_v1_test_lifecycle_test_objects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TlTestObjectOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Test Objects Api V1 Test Lifecycle Test Objects Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/test-objects/{test_object_id}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Patch Test Object",
+        "operationId": "patch_test_object_api_v1_test_lifecycle_test_objects__test_object_id__patch",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlTestObjectPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlTestObjectOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/test-objects/{test_object_id}/requirements": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Requirements",
+        "operationId": "list_requirements_api_v1_test_lifecycle_test_objects__test_object_id__requirements_get",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlRequirementOut"
+                  },
+                  "title": "Response List Requirements Api V1 Test Lifecycle Test Objects  Test Object Id  Requirements Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Create Requirement",
+        "operationId": "create_requirement_api_v1_test_lifecycle_test_objects__test_object_id__requirements_post",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlRequirementCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/requirements": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Scope Requirements",
+        "description": "Requirements the scenarios of a scope can carry (those of its test object).",
+        "operationId": "list_scope_requirements_api_v1_test_lifecycle_scopes__scope_id__requirements_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlRequirementOut"
+                  },
+                  "title": "Response List Scope Requirements Api V1 Test Lifecycle Scopes  Scope Id  Requirements Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/requirements/{requirement_id}": {
+      "patch": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Update Requirement",
+        "operationId": "update_requirement_api_v1_test_lifecycle_requirements__requirement_id__patch",
+        "parameters": [
+          {
+            "name": "requirement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Requirement Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlRequirementUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Delete Requirement",
+        "operationId": "delete_requirement_api_v1_test_lifecycle_requirements__requirement_id__delete",
+        "parameters": [
+          {
+            "name": "requirement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Requirement Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/requirements/{requirement_id}/links": {
+      "put": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Set Requirement Links",
+        "operationId": "set_requirement_links_api_v1_test_lifecycle_requirements__requirement_id__links_put",
+        "parameters": [
+          {
+            "name": "requirement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Requirement Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlRequirementLinkSet"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/requirements/{requirement_id}/waive": {
+      "put": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Waive Requirement",
+        "operationId": "waive_requirement_api_v1_test_lifecycle_requirements__requirement_id__waive_put",
+        "parameters": [
+          {
+            "name": "requirement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Requirement Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlWaive"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/requirements/{requirement_id}/acknowledge": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Acknowledge Requirement",
+        "operationId": "acknowledge_requirement_api_v1_test_lifecycle_requirements__requirement_id__acknowledge_post",
+        "parameters": [
+          {
+            "name": "requirement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Requirement Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlRequirementOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/test-objects/{test_object_id}/documents": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Documents",
+        "operationId": "list_documents_api_v1_test_lifecycle_test_objects__test_object_id__documents_get",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlDocumentOut"
+                  },
+                  "title": "Response List Documents Api V1 Test Lifecycle Test Objects  Test Object Id  Documents Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Add Document",
+        "operationId": "add_document_api_v1_test_lifecycle_test_objects__test_object_id__documents_post",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlDocumentCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlDocumentOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/documents/{document_id}/sync": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Sync Document",
+        "operationId": "sync_document_api_v1_test_lifecycle_documents__document_id__sync_post",
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlSyncRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlSyncOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/documents/{document_id}": {
+      "delete": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Delete Document",
+        "operationId": "delete_document_api_v1_test_lifecycle_documents__document_id__delete",
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/test-objects/{test_object_id}/syncs": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Syncs",
+        "operationId": "list_syncs_api_v1_test_lifecycle_test_objects__test_object_id__syncs_get",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlSyncOut"
+                  },
+                  "title": "Response List Syncs Api V1 Test Lifecycle Test Objects  Test Object Id  Syncs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/syncs/{sync_id}/acknowledge": {
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Acknowledge Sync",
+        "operationId": "acknowledge_sync_api_v1_test_lifecycle_syncs__sync_id__acknowledge_post",
+        "parameters": [
+          {
+            "name": "sync_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Sync Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlSyncOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/test-objects/{test_object_id}/link-suggestions": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Link Suggestions",
+        "operationId": "link_suggestions_api_v1_test_lifecycle_test_objects__test_object_id__link_suggestions_get",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TlLinkSuggestion"
+                  },
+                  "title": "Response Link Suggestions Api V1 Test Lifecycle Test Objects  Test Object Id  Link Suggestions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/traceability": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Traceability Cards",
+        "operationId": "traceability_cards_api_v1_test_lifecycle_traceability_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TlTraceCard"
+                  },
+                  "type": "array",
+                  "title": "Response Traceability Cards Api V1 Test Lifecycle Traceability Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/traceability/{test_object_id}": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Traceability Detail",
+        "operationId": "traceability_detail_api_v1_test_lifecycle_traceability__test_object_id__get",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlTraceDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/traceability/{test_object_id}/csv": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Traceability Csv",
+        "operationId": "traceability_csv_api_v1_test_lifecycle_traceability__test_object_id__csv_get",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -4418,6 +11375,566 @@
         ],
         "title": "ActionCatalogEntry"
       },
+      "ApplicationDetailOut": {
+        "properties": {
+          "application": {
+            "$ref": "#/components/schemas/ApplicationRowOut"
+          },
+          "product_name": {
+            "type": "string",
+            "title": "Product Name"
+          },
+          "history": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/DeployEventOut"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "enum": [
+                "REPO",
+                "DEV",
+                "UAT",
+                "PROD"
+              ]
+            },
+            "type": "object",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "application",
+          "product_name",
+          "history"
+        ],
+        "title": "ApplicationDetailOut"
+      },
+      "ApplicationIn": {
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Product Id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Name"
+          },
+          "product_key": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Product Key"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._-]+$",
+            "title": "Repository"
+          },
+          "pipeline_url": {
+            "title": "Pipeline Url",
+            "type": "string",
+            "minLength": 1,
+            "nullable": true
+          },
+          "runtime": {
+            "type": "string",
+            "enum": [
+              "AKS",
+              "AZ"
+            ],
+            "title": "Runtime"
+          },
+          "ci": {
+            "type": "string",
+            "enum": [
+              "GHA",
+              "AZDO"
+            ],
+            "title": "Ci"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "backend",
+              "frontend"
+            ],
+            "title": "Kind",
+            "default": "backend"
+          },
+          "test_object": {
+            "title": "Test Object",
+            "type": "string",
+            "minLength": 1,
+            "nullable": true
+          },
+          "ea_node_id": {
+            "title": "Ea Node Id",
+            "type": "string",
+            "minLength": 1,
+            "nullable": true
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden",
+            "default": false
+          },
+          "version_source": {
+            "type": "string",
+            "enum": [
+              "AUTO",
+              "MANUAL"
+            ],
+            "title": "Version Source",
+            "default": "AUTO"
+          },
+          "manual_versions": {
+            "$ref": "#/components/schemas/ManualVersionsIn",
+            "nullable": true
+          },
+          "user": {
+            "type": "string",
+            "minLength": 1,
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "product_id",
+          "name",
+          "product_key",
+          "repository",
+          "runtime",
+          "ci",
+          "user"
+        ],
+        "title": "ApplicationIn"
+      },
+      "ApplicationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Product Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "product_key": {
+            "type": "string",
+            "title": "Product Key"
+          },
+          "repository": {
+            "type": "string",
+            "title": "Repository"
+          },
+          "pipeline_url": {
+            "title": "Pipeline Url",
+            "type": "string",
+            "nullable": true
+          },
+          "runtime": {
+            "type": "string",
+            "title": "Runtime"
+          },
+          "ci": {
+            "type": "string",
+            "title": "Ci"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "test_object": {
+            "title": "Test Object",
+            "type": "string",
+            "nullable": true
+          },
+          "ea_node_id": {
+            "title": "Ea Node Id",
+            "type": "string",
+            "nullable": true
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden"
+          },
+          "version_source": {
+            "type": "string",
+            "title": "Version Source"
+          },
+          "manual_versions": {
+            "title": "Manual Versions",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "propertyNames": {
+              "enum": [
+                "DEV",
+                "UAT",
+                "PROD"
+              ]
+            },
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "product_id",
+          "name",
+          "product_key",
+          "repository",
+          "pipeline_url",
+          "runtime",
+          "ci",
+          "kind",
+          "test_object",
+          "ea_node_id",
+          "hidden",
+          "version_source"
+        ],
+        "title": "ApplicationOut"
+      },
+      "ApplicationPatch": {
+        "properties": {
+          "product_id": {
+            "title": "Product Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "minLength": 1,
+            "nullable": true
+          },
+          "product_key": {
+            "title": "Product Key",
+            "type": "string",
+            "minLength": 1,
+            "nullable": true
+          },
+          "repository": {
+            "title": "Repository",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._-]+$",
+            "nullable": true
+          },
+          "pipeline_url": {
+            "title": "Pipeline Url",
+            "type": "string",
+            "minLength": 1,
+            "nullable": true
+          },
+          "runtime": {
+            "title": "Runtime",
+            "type": "string",
+            "enum": [
+              "AKS",
+              "AZ"
+            ],
+            "nullable": true
+          },
+          "ci": {
+            "title": "Ci",
+            "type": "string",
+            "enum": [
+              "GHA",
+              "AZDO"
+            ],
+            "nullable": true
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string",
+            "enum": [
+              "backend",
+              "frontend"
+            ],
+            "nullable": true
+          },
+          "test_object": {
+            "title": "Test Object",
+            "type": "string",
+            "minLength": 1,
+            "nullable": true
+          },
+          "ea_node_id": {
+            "title": "Ea Node Id",
+            "type": "string",
+            "minLength": 1,
+            "nullable": true
+          },
+          "hidden": {
+            "title": "Hidden",
+            "type": "boolean",
+            "nullable": true
+          },
+          "version_source": {
+            "title": "Version Source",
+            "type": "string",
+            "enum": [
+              "AUTO",
+              "MANUAL"
+            ],
+            "nullable": true
+          },
+          "manual_versions": {
+            "$ref": "#/components/schemas/ManualVersionsIn",
+            "nullable": true
+          },
+          "user": {
+            "type": "string",
+            "minLength": 1,
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user"
+        ],
+        "title": "ApplicationPatch",
+        "description": "Partial update: only the fields actually sent are changed (nullable ones may be cleared)."
+      },
+      "ApplicationRowOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Product Id"
+          },
+          "product_key": {
+            "type": "string",
+            "title": "Product Key"
+          },
+          "repository": {
+            "type": "string",
+            "title": "Repository"
+          },
+          "pipeline_url": {
+            "title": "Pipeline Url",
+            "type": "string",
+            "nullable": true
+          },
+          "runtime": {
+            "type": "string",
+            "title": "Runtime"
+          },
+          "ci": {
+            "type": "string",
+            "title": "Ci"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "test_object": {
+            "title": "Test Object",
+            "type": "string",
+            "nullable": true
+          },
+          "ea_node_id": {
+            "title": "Ea Node Id",
+            "type": "string",
+            "nullable": true
+          },
+          "version_source": {
+            "type": "string",
+            "title": "Version Source"
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden"
+          },
+          "repo": {
+            "$ref": "#/components/schemas/CellOut",
+            "nullable": true
+          },
+          "envs": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CellOut",
+              "nullable": true
+            },
+            "propertyNames": {
+              "enum": [
+                "DEV",
+                "UAT",
+                "PROD"
+              ]
+            },
+            "type": "object",
+            "title": "Envs"
+          },
+          "flags": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "ALIGNED",
+                "DRIFT",
+                "UNREACHABLE",
+                "UNTESTED",
+                "UNDER_QA"
+              ]
+            },
+            "type": "array",
+            "title": "Flags"
+          },
+          "stack": {
+            "$ref": "#/components/schemas/StackOut",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "product_id",
+          "product_key",
+          "repository",
+          "pipeline_url",
+          "runtime",
+          "ci",
+          "kind",
+          "test_object",
+          "ea_node_id",
+          "version_source",
+          "hidden",
+          "repo",
+          "envs",
+          "flags"
+        ],
+        "title": "ApplicationRowOut"
+      },
+      "AreaGroupOut": {
+        "properties": {
+          "area": {
+            "type": "string",
+            "title": "Area"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/ProductGroupOut"
+            },
+            "type": "array",
+            "title": "Products"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area",
+          "products"
+        ],
+        "title": "AreaGroupOut"
+      },
+      "AssistantConfig": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "gemini",
+              "groq"
+            ],
+            "title": "Provider",
+            "default": "gemini"
+          },
+          "gemini_model": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Gemini Model",
+            "default": "gemini-3.8-flash"
+          },
+          "groq_model": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Groq Model",
+            "default": "openai/gpt-oss-120b"
+          },
+          "fallback_enabled": {
+            "type": "boolean",
+            "title": "Fallback Enabled",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AssistantConfig"
+      },
+      "AssistantSettingsOut": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "gemini",
+              "groq"
+            ],
+            "title": "Provider",
+            "default": "gemini"
+          },
+          "gemini_model": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Gemini Model",
+            "default": "gemini-3.8-flash"
+          },
+          "groq_model": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Groq Model",
+            "default": "openai/gpt-oss-120b"
+          },
+          "fallback_enabled": {
+            "type": "boolean",
+            "title": "Fallback Enabled",
+            "default": false
+          },
+          "configured": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "propertyNames": {
+              "enum": [
+                "gemini",
+                "groq"
+              ]
+            },
+            "type": "object",
+            "title": "Configured"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "configured"
+        ],
+        "title": "AssistantSettingsOut"
+      },
       "Body_parse_file_api_v1_bdd_parse_file_post": {
         "properties": {
           "source_type": {
@@ -4437,22 +11954,295 @@
         ],
         "title": "Body_parse_file_api_v1_bdd_parse_file_post"
       },
-      "BulkDeleteRequest": {
+      "CellOut": {
         "properties": {
-          "ids": {
+          "version": {
+            "title": "Version",
+            "type": "string",
+            "nullable": true
+          },
+          "read_status": {
+            "type": "string",
+            "title": "Read Status"
+          },
+          "error_detail": {
+            "title": "Error Detail",
+            "type": "string",
+            "nullable": true
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Checked At"
+          },
+          "last_ok_at": {
+            "title": "Last Ok At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "version_since": {
+            "title": "Version Since",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "drift": {
+            "$ref": "#/components/schemas/Drift",
+            "nullable": true
+          },
+          "tests": {
             "items": {
-              "type": "string",
-              "format": "uuid"
+              "$ref": "#/components/schemas/RunRefOut"
             },
             "type": "array",
-            "title": "Ids"
+            "title": "Tests",
+            "default": []
           }
         },
         "type": "object",
         "required": [
-          "ids"
+          "version",
+          "read_status",
+          "error_detail",
+          "checked_at",
+          "last_ok_at",
+          "version_since"
         ],
-        "title": "BulkDeleteRequest"
+        "title": "CellOut"
+      },
+      "ChangeItemOut": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "author": {
+            "title": "Author",
+            "type": "string",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "number",
+          "title",
+          "author",
+          "url"
+        ],
+        "title": "ChangeItemOut"
+      },
+      "ChangeSummaryOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "UNAVAILABLE",
+              "ERROR",
+              "PENDING"
+            ],
+            "title": "Status"
+          },
+          "direction": {
+            "title": "Direction",
+            "type": "string",
+            "nullable": true
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeItemOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total_commits": {
+            "type": "integer",
+            "title": "Total Commits"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          },
+          "compare_url": {
+            "title": "Compare Url",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "direction",
+          "items",
+          "total_commits",
+          "truncated",
+          "compare_url"
+        ],
+        "title": "ChangeSummaryOut"
+      },
+      "CheckIn": {
+        "properties": {
+          "product_key": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Product Key"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._-]+$",
+            "title": "Repository"
+          },
+          "repo_only": {
+            "type": "boolean",
+            "title": "Repo Only",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "product_key",
+          "repository"
+        ],
+        "title": "CheckIn"
+      },
+      "CheckOut": {
+        "properties": {
+          "repo": {
+            "$ref": "#/components/schemas/CheckTargetOut"
+          },
+          "envs": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CheckTargetOut"
+            },
+            "type": "object",
+            "title": "Envs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "repo",
+          "envs"
+        ],
+        "title": "CheckOut"
+      },
+      "CheckTargetOut": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string",
+            "nullable": true
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok",
+          "version",
+          "detail"
+        ],
+        "title": "CheckTargetOut"
+      },
+      "CloudEvent": {
+        "properties": {
+          "specversion": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Specversion",
+            "default": "1.0"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string",
+            "nullable": true
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Time"
+          },
+          "datacontenttype": {
+            "type": "string",
+            "const": "application/json",
+            "title": "Datacontenttype",
+            "default": "application/json"
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "critical"
+            ],
+            "title": "Severity"
+          },
+          "product": {
+            "title": "Product",
+            "type": "string",
+            "nullable": true
+          },
+          "environment": {
+            "title": "Environment",
+            "type": "string",
+            "enum": [
+              "dev",
+              "uat",
+              "prod"
+            ],
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "type",
+          "data",
+          "severity"
+        ],
+        "title": "CloudEvent",
+        "description": "A CloudEvents 1.0 event in JSON structured mode, plus the hub's extension attributes."
       },
       "CostReport": {
         "properties": {
@@ -4556,6 +12346,80 @@
           "absence_date"
         ],
         "title": "CsvAbsenceRow"
+      },
+      "DeleteIn": {
+        "properties": {
+          "user": {
+            "type": "string",
+            "minLength": 1,
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user"
+        ],
+        "title": "DeleteIn"
+      },
+      "DeployEventOut": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "previous_version": {
+            "title": "Previous Version",
+            "type": "string",
+            "nullable": true
+          },
+          "detected_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Detected At"
+          },
+          "previous_seen_at": {
+            "title": "Previous Seen At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "is_baseline": {
+            "type": "boolean",
+            "title": "Is Baseline"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "upgrade",
+              "rollback",
+              "unknown",
+              "baseline"
+            ],
+            "title": "Direction"
+          },
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/RunRefOut"
+            },
+            "type": "array",
+            "title": "Runs",
+            "default": []
+          },
+          "changes": {
+            "$ref": "#/components/schemas/ChangeSummaryOut",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "previous_version",
+          "detected_at",
+          "previous_seen_at",
+          "is_baseline",
+          "direction"
+        ],
+        "title": "DeployEventOut"
       },
       "DocItemCreate": {
         "properties": {
@@ -5245,6 +13109,95 @@
         "type": "object",
         "title": "DqDomainUpdate"
       },
+      "Drift": {
+        "type": "string",
+        "enum": [
+          "EQUAL",
+          "BEHIND",
+          "AHEAD",
+          "UNKNOWN"
+        ],
+        "title": "Drift"
+      },
+      "EaAssistantOut": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "highlight": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Highlight"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Labels"
+          },
+          "steps": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "fallback_used": {
+            "type": "boolean",
+            "title": "Fallback Used"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answer",
+          "highlight",
+          "labels",
+          "steps",
+          "provider",
+          "model",
+          "fallback_used"
+        ],
+        "title": "EaAssistantOut"
+      },
+      "EaAssistantRequest": {
+        "properties": {
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/EaChatMessage"
+            },
+            "type": "array",
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Messages"
+          },
+          "context": {
+            "title": "Context",
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "messages"
+        ],
+        "title": "EaAssistantRequest"
+      },
       "EaChangeBulk": {
         "properties": {
           "actor": {
@@ -5392,6 +13345,45 @@
           "created_at"
         ],
         "title": "EaChangeOut"
+      },
+      "EaChatMessage": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "pattern": "^(user|assistant)$",
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "EaChatMessage"
+      },
+      "EaComponentOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "EaComponentOut"
       },
       "EaEdgeCreate": {
         "properties": {
@@ -5547,6 +13539,92 @@
         "type": "object",
         "title": "EaEdgeUpdate"
       },
+      "EaFlowOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "subtitle": {
+            "type": "string",
+            "title": "Subtitle"
+          },
+          "process": {
+            "type": "string",
+            "title": "Process"
+          },
+          "process_name": {
+            "type": "string",
+            "title": "Process Name"
+          },
+          "services": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Services"
+          },
+          "lanes": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Lanes"
+          },
+          "steps": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing"
+          },
+          "validated": {
+            "type": "boolean",
+            "title": "Validated"
+          },
+          "sanp_url": {
+            "title": "Sanp Url",
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "subtitle",
+          "process",
+          "process_name",
+          "services",
+          "lanes",
+          "steps",
+          "missing",
+          "validated",
+          "source"
+        ],
+        "title": "EaFlowOut",
+        "description": "A curated payment flow, step by step, tied to the map nodes (draft until validated)."
+      },
       "EaHistoryItem": {
         "properties": {
           "action": {
@@ -5652,6 +13730,546 @@
         ],
         "title": "EaImpactResponse"
       },
+      "EaImpactRulesOut": {
+        "properties": {
+          "categories": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "change_risk": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Change Risk"
+          },
+          "promotion": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Promotion"
+          },
+          "depth": {
+            "type": "integer",
+            "title": "Depth"
+          }
+        },
+        "type": "object",
+        "required": [
+          "categories",
+          "change_risk",
+          "promotion",
+          "depth"
+        ],
+        "title": "EaImpactRulesOut",
+        "description": "How the risk of a release is rated, straight from the rules the analysis applies."
+      },
+      "EaInfraActionGroupOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "channels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Channels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "channels"
+        ],
+        "title": "EaInfraActionGroupOut"
+      },
+      "EaInfraAlertOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Severity"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string",
+            "nullable": true
+          },
+          "targets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Targets"
+          },
+          "action_groups": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Action Groups"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "severity",
+          "kind",
+          "targets",
+          "action_groups"
+        ],
+        "title": "EaInfraAlertOut"
+      },
+      "EaInfraDashboardOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "EaInfraDashboardOut"
+      },
+      "EaInfraLinkOut": {
+        "properties": {
+          "from": {
+            "type": "string",
+            "title": "From"
+          },
+          "to": {
+            "type": "string",
+            "title": "To"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "evidence": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "kind",
+          "origin",
+          "evidence"
+        ],
+        "title": "EaInfraLinkOut"
+      },
+      "EaInfraLinkSide": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "ltype": {
+            "type": "string",
+            "title": "Ltype"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "envs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Envs"
+          },
+          "evidence": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "ltype",
+          "kind",
+          "origin",
+          "envs",
+          "evidence"
+        ],
+        "title": "EaInfraLinkSide"
+      },
+      "EaInfraMonitoringOut": {
+        "properties": {
+          "alerts": {
+            "items": {
+              "$ref": "#/components/schemas/EaInfraAlertOut"
+            },
+            "type": "array",
+            "title": "Alerts"
+          },
+          "action_groups": {
+            "items": {
+              "$ref": "#/components/schemas/EaInfraActionGroupOut"
+            },
+            "type": "array",
+            "title": "Action Groups"
+          },
+          "dashboards": {
+            "items": {
+              "$ref": "#/components/schemas/EaInfraDashboardOut"
+            },
+            "type": "array",
+            "title": "Dashboards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alerts",
+          "action_groups",
+          "dashboards"
+        ],
+        "title": "EaInfraMonitoringOut"
+      },
+      "EaInfraResourceDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "ltype": {
+            "type": "string",
+            "title": "Ltype"
+          },
+          "vendor": {
+            "type": "string",
+            "title": "Vendor"
+          },
+          "tf_type": {
+            "type": "string",
+            "title": "Tf Type"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "stack": {
+            "type": "string",
+            "title": "Stack"
+          },
+          "file_url": {
+            "title": "File Url",
+            "type": "string",
+            "nullable": true
+          },
+          "parent": {
+            "title": "Parent",
+            "type": "string",
+            "nullable": true
+          },
+          "blueprint": {
+            "title": "Blueprint",
+            "type": "string",
+            "nullable": true
+          },
+          "node": {
+            "title": "Node",
+            "type": "string",
+            "nullable": true
+          },
+          "external": {
+            "type": "boolean",
+            "title": "External"
+          },
+          "envs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Envs"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string",
+            "nullable": true
+          },
+          "attrs": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Attrs"
+          },
+          "names": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Names"
+          },
+          "locations": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Locations"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "node_name": {
+            "title": "Node Name",
+            "type": "string",
+            "nullable": true
+          },
+          "children": {
+            "type": "integer",
+            "title": "Children"
+          },
+          "out": {
+            "items": {
+              "$ref": "#/components/schemas/EaInfraLinkSide"
+            },
+            "type": "array",
+            "title": "Out"
+          },
+          "in": {
+            "items": {
+              "$ref": "#/components/schemas/EaInfraLinkSide"
+            },
+            "type": "array",
+            "title": "In"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "ltype",
+          "vendor",
+          "tf_type",
+          "address",
+          "repo",
+          "stack",
+          "file_url",
+          "parent",
+          "blueprint",
+          "node",
+          "external",
+          "envs",
+          "location",
+          "attrs",
+          "names",
+          "locations",
+          "status",
+          "node_name",
+          "children",
+          "out",
+          "in"
+        ],
+        "title": "EaInfraResourceDetail"
+      },
+      "EaInfraResourceOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "ltype": {
+            "type": "string",
+            "title": "Ltype"
+          },
+          "vendor": {
+            "type": "string",
+            "title": "Vendor"
+          },
+          "tf_type": {
+            "type": "string",
+            "title": "Tf Type"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "stack": {
+            "type": "string",
+            "title": "Stack"
+          },
+          "file_url": {
+            "title": "File Url",
+            "type": "string",
+            "nullable": true
+          },
+          "parent": {
+            "title": "Parent",
+            "type": "string",
+            "nullable": true
+          },
+          "blueprint": {
+            "title": "Blueprint",
+            "type": "string",
+            "nullable": true
+          },
+          "node": {
+            "title": "Node",
+            "type": "string",
+            "nullable": true
+          },
+          "external": {
+            "type": "boolean",
+            "title": "External"
+          },
+          "envs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Envs"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string",
+            "nullable": true
+          },
+          "attrs": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Attrs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "ltype",
+          "vendor",
+          "tf_type",
+          "address",
+          "repo",
+          "stack",
+          "file_url",
+          "parent",
+          "blueprint",
+          "node",
+          "external",
+          "envs",
+          "location",
+          "attrs"
+        ],
+        "title": "EaInfraResourceOut"
+      },
+      "EaInfraViewOut": {
+        "properties": {
+          "env": {
+            "type": "string",
+            "title": "Env"
+          },
+          "envs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Envs"
+          },
+          "synced_at": {
+            "title": "Synced At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/EaInfraResourceOut"
+            },
+            "type": "array",
+            "title": "Resources"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/EaInfraLinkOut"
+            },
+            "type": "array",
+            "title": "Links"
+          },
+          "monitoring": {
+            "$ref": "#/components/schemas/EaInfraMonitoringOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "env",
+          "envs",
+          "synced_at",
+          "resources",
+          "links",
+          "monitoring"
+        ],
+        "title": "EaInfraViewOut"
+      },
       "EaKbResponse": {
         "properties": {
           "meta": {
@@ -5690,6 +14308,73 @@
         ],
         "title": "EaKbResponse",
         "description": "Knowledge base in the shape used by the map views (kept loose on purpose)."
+      },
+      "EaLiveOut": {
+        "properties": {
+          "env": {
+            "type": "string",
+            "title": "Env"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "objects": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Objects"
+          },
+          "nodes": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Nodes"
+          },
+          "unmapped": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unmapped"
+          },
+          "feed": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Feed"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Counts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "env",
+          "days",
+          "generated_at",
+          "objects",
+          "nodes",
+          "unmapped",
+          "feed",
+          "counts"
+        ],
+        "title": "EaLiveOut",
+        "description": "Recent outcomes of the automated test runs, tied to the map nodes."
       },
       "EaNodeCreate": {
         "properties": {
@@ -5814,6 +14499,21 @@
             },
             "type": "array",
             "title": "In"
+          },
+          "dq": {
+            "title": "Dq",
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
+          },
+          "infra": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Infra",
+            "default": []
           }
         },
         "type": "object",
@@ -5913,6 +14613,21 @@
             "title": "Ctype",
             "type": "string",
             "nullable": true
+          },
+          "layer": {
+            "title": "Layer",
+            "type": "string",
+            "nullable": true
+          },
+          "doc_url": {
+            "title": "Doc Url",
+            "type": "string",
+            "nullable": true
+          },
+          "slack_url": {
+            "title": "Slack Url",
+            "type": "string",
+            "nullable": true
           }
         },
         "type": "object",
@@ -5998,6 +14713,121 @@
         },
         "type": "object",
         "title": "EaQaUpdate"
+      },
+      "EaReleaseImpactOut": {
+        "properties": {
+          "change": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Change"
+          },
+          "component": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Component"
+          },
+          "risk": {
+            "type": "string",
+            "title": "Risk"
+          },
+          "risk_explain": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Risk Explain"
+          },
+          "categories": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "impacted": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Impacted"
+          },
+          "suites": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Suites"
+          },
+          "gaps": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Gaps"
+          },
+          "processes": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Processes"
+          },
+          "highlight": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Highlight"
+          }
+        },
+        "type": "object",
+        "required": [
+          "change",
+          "component",
+          "risk",
+          "risk_explain",
+          "categories",
+          "impacted",
+          "suites",
+          "gaps",
+          "processes",
+          "highlight"
+        ],
+        "title": "EaReleaseImpactOut"
+      },
+      "EaReleaseImpactRequest": {
+        "properties": {
+          "url": {
+            "title": "Url",
+            "type": "string",
+            "maxLength": 500,
+            "nullable": true
+          },
+          "repo": {
+            "title": "Repo",
+            "type": "string",
+            "maxLength": 200,
+            "nullable": true
+          },
+          "base": {
+            "title": "Base",
+            "type": "string",
+            "maxLength": 200,
+            "nullable": true
+          },
+          "head": {
+            "title": "Head",
+            "type": "string",
+            "maxLength": 200,
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "EaReleaseImpactRequest",
+        "description": "A GitHub pull request or comparison link, or repository + base + head."
       },
       "EaSyncRequest": {
         "properties": {
@@ -6179,6 +15009,29 @@
           "drift_pct"
         ],
         "title": "EstimateDriftItem"
+      },
+      "EventIngestOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "duplicate",
+              "suppressed"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "title": "EventIngestOut"
       },
       "ExternalResourceCreate": {
         "properties": {
@@ -6480,6 +15333,499 @@
         ],
         "title": "FeatureVisibilityUpdateResponse"
       },
+      "FlakyFlagIn": {
+        "properties": {
+          "test_object": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Test Object"
+          },
+          "test_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Test Type"
+          },
+          "scenario_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scenario Name"
+          },
+          "is_flaky": {
+            "type": "boolean",
+            "title": "Is Flaky"
+          },
+          "user": {
+            "type": "string",
+            "minLength": 1,
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_object",
+          "test_type",
+          "scenario_name",
+          "is_flaky",
+          "user"
+        ],
+        "title": "FlakyFlagIn"
+      },
+      "FlakyFlagOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "test_object": {
+            "type": "string",
+            "title": "Test Object"
+          },
+          "test_type": {
+            "type": "string",
+            "title": "Test Type"
+          },
+          "scenario_name": {
+            "type": "string",
+            "title": "Scenario Name"
+          },
+          "is_flaky": {
+            "type": "boolean",
+            "title": "Is Flaky"
+          },
+          "flagged_by": {
+            "title": "Flagged By",
+            "type": "string",
+            "nullable": true
+          },
+          "flagged_at": {
+            "title": "Flagged At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updated_by": {
+            "title": "Updated By",
+            "type": "string",
+            "nullable": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "test_object",
+          "test_type",
+          "scenario_name",
+          "is_flaky",
+          "flagged_by",
+          "flagged_at",
+          "updated_by",
+          "updated_at"
+        ],
+        "title": "FlakyFlagOut"
+      },
+      "FlakyHistoryItemOut": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ts"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "P",
+              "R",
+              "F"
+            ],
+            "title": "Outcome"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "retries": {
+            "title": "Retries",
+            "type": "integer",
+            "nullable": true
+          },
+          "error_message": {
+            "title": "Error Message",
+            "type": "string",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
+            "nullable": true
+          },
+          "test_version": {
+            "title": "Test Version",
+            "type": "string",
+            "nullable": true
+          },
+          "test_object_version": {
+            "type": "string",
+            "title": "Test Object Version"
+          },
+          "test_origin": {
+            "title": "Test Origin",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "ts",
+          "outcome",
+          "status",
+          "retries",
+          "error_message",
+          "allure_url",
+          "test_version",
+          "test_object_version",
+          "test_origin"
+        ],
+        "title": "FlakyHistoryItemOut"
+      },
+      "FlakyRecomputeIn": {
+        "properties": {
+          "user": {
+            "type": "string",
+            "minLength": 1,
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user"
+        ],
+        "title": "FlakyRecomputeIn"
+      },
+      "FlakyRecomputeStatusOut": {
+        "properties": {
+          "last_attempt_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Attempt At"
+          },
+          "last_success_at": {
+            "title": "Last Success At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "last_error": {
+            "title": "Last Error",
+            "type": "string",
+            "nullable": true
+          },
+          "last_trigger": {
+            "title": "Last Trigger",
+            "type": "string",
+            "nullable": true
+          },
+          "last_requested_by": {
+            "title": "Last Requested By",
+            "type": "string",
+            "nullable": true
+          },
+          "scored_count": {
+            "type": "integer",
+            "title": "Scored Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "last_attempt_at",
+          "last_success_at",
+          "last_error",
+          "last_trigger",
+          "last_requested_by",
+          "scored_count"
+        ],
+        "title": "FlakyRecomputeStatusOut"
+      },
+      "FlakyScenarioIn": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "suite_id": {
+            "title": "Suite Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "test_object": {
+            "type": "string",
+            "title": "Test Object"
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "nullable": true
+          },
+          "scenario_name": {
+            "type": "string",
+            "title": "Scenario Name"
+          },
+          "test_object_version": {
+            "title": "Test Object Version",
+            "type": "string",
+            "nullable": true
+          },
+          "test_version": {
+            "title": "Test Version",
+            "type": "string",
+            "nullable": true
+          },
+          "inserted_at": {
+            "title": "Inserted At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "is_flaky": {
+            "type": "boolean",
+            "title": "Is Flaky",
+            "default": true
+          },
+          "user": {
+            "title": "User",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_object",
+          "scenario_name"
+        ],
+        "title": "FlakyScenarioIn",
+        "description": "Flag sent by the NRT/TAS/QG report panels.\n\nFlags belong to the scenario (test_object + test_type + scenario_name): version fields are\naccepted for compatibility, and test_type is resolved from suite_id when missing."
+      },
+      "FlakyScenarioOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "suite_id": {
+            "title": "Suite Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "test_object": {
+            "type": "string",
+            "title": "Test Object"
+          },
+          "test_type": {
+            "type": "string",
+            "title": "Test Type"
+          },
+          "scenario_name": {
+            "type": "string",
+            "title": "Scenario Name"
+          },
+          "test_object_version": {
+            "title": "Test Object Version",
+            "type": "string",
+            "nullable": true
+          },
+          "test_version": {
+            "title": "Test Version",
+            "type": "string",
+            "nullable": true
+          },
+          "inserted_at": {
+            "title": "Inserted At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "is_flaky": {
+            "type": "boolean",
+            "title": "Is Flaky"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_object",
+          "test_type",
+          "scenario_name",
+          "is_flaky"
+        ],
+        "title": "FlakyScenarioOut"
+      },
+      "FlakyScenarioRowOut": {
+        "properties": {
+          "test_object": {
+            "type": "string",
+            "title": "Test Object"
+          },
+          "test_type": {
+            "type": "string",
+            "title": "Test Type"
+          },
+          "scenario_name": {
+            "type": "string",
+            "title": "Scenario Name"
+          },
+          "env": {
+            "type": "string",
+            "title": "Env"
+          },
+          "score": {
+            "title": "Score",
+            "type": "integer",
+            "nullable": true
+          },
+          "level": {
+            "title": "Level",
+            "type": "integer",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "INSUFFICIENT_DATA",
+              "BROKEN"
+            ],
+            "title": "State"
+          },
+          "flip_rate": {
+            "title": "Flip Rate",
+            "type": "number",
+            "nullable": true
+          },
+          "retry_pass_rate": {
+            "title": "Retry Pass Rate",
+            "type": "number",
+            "nullable": true
+          },
+          "runs_analyzed": {
+            "type": "integer",
+            "title": "Runs Analyzed"
+          },
+          "last_failure_at": {
+            "title": "Last Failure At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "recent_outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/OutcomePointOut"
+            },
+            "type": "array",
+            "title": "Recent Outcomes"
+          },
+          "last_suite_id": {
+            "title": "Last Suite Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "is_flaky": {
+            "type": "boolean",
+            "title": "Is Flaky"
+          },
+          "flagged_by": {
+            "title": "Flagged By",
+            "type": "string",
+            "nullable": true
+          },
+          "flagged_at": {
+            "title": "Flagged At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "hint": {
+            "title": "Hint",
+            "type": "string",
+            "enum": [
+              "to_mark",
+              "to_unmark",
+              "broken"
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_object",
+          "test_type",
+          "scenario_name",
+          "env",
+          "score",
+          "level",
+          "state",
+          "flip_rate",
+          "retry_pass_rate",
+          "runs_analyzed",
+          "last_failure_at",
+          "recent_outcomes",
+          "last_suite_id",
+          "is_flaky",
+          "flagged_by",
+          "flagged_at",
+          "hint"
+        ],
+        "title": "FlakyScenarioRowOut"
+      },
+      "FlakySummaryOut": {
+        "properties": {
+          "to_mark": {
+            "type": "integer",
+            "title": "To Mark"
+          },
+          "to_unmark": {
+            "type": "integer",
+            "title": "To Unmark"
+          },
+          "broken": {
+            "type": "integer",
+            "title": "Broken"
+          },
+          "flagged": {
+            "type": "integer",
+            "title": "Flagged"
+          },
+          "analyzed": {
+            "type": "integer",
+            "title": "Analyzed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "to_mark",
+          "to_unmark",
+          "broken",
+          "flagged",
+          "analyzed"
+        ],
+        "title": "FlakySummaryOut"
+      },
       "GenerateRequest": {
         "properties": {
           "requirement": {
@@ -6634,6 +15980,120 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "InboxItemOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "link": {
+            "title": "Link",
+            "type": "string",
+            "nullable": true
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "critical"
+            ],
+            "title": "Severity"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "read_at": {
+            "title": "Read At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "auto_read": {
+            "type": "boolean",
+            "title": "Auto Read"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "body",
+          "link",
+          "severity",
+          "type",
+          "created_at",
+          "read_at",
+          "auto_read"
+        ],
+        "title": "InboxItemOut"
+      },
+      "InboxPageOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InboxItemOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "title": "Next Cursor",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "title": "InboxPageOut"
+      },
+      "InboxSummaryOut": {
+        "properties": {
+          "unread": {
+            "type": "integer",
+            "title": "Unread"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "max_unread_severity": {
+            "title": "Max Unread Severity",
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "critical"
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "unread",
+          "total",
+          "max_unread_severity"
+        ],
+        "title": "InboxSummaryOut"
       },
       "JiraAlert": {
         "properties": {
@@ -6816,6 +16276,58 @@
         ],
         "title": "JiraTrend"
       },
+      "ManualSyncIn": {
+        "properties": {
+          "user": {
+            "type": "string",
+            "minLength": 1,
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user"
+        ],
+        "title": "ManualSyncIn"
+      },
+      "ManualVersionsIn": {
+        "properties": {
+          "DEV": {
+            "title": "Dev",
+            "type": "string",
+            "maxLength": 100,
+            "nullable": true
+          },
+          "UAT": {
+            "title": "Uat",
+            "type": "string",
+            "maxLength": 100,
+            "nullable": true
+          },
+          "PROD": {
+            "title": "Prod",
+            "type": "string",
+            "maxLength": 100,
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "ManualVersionsIn",
+        "description": "Manually entered versions; only the keys actually sent are applied (null/empty clears)."
+      },
+      "MarkReadOut": {
+        "properties": {
+          "updated": {
+            "type": "integer",
+            "title": "Updated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "updated"
+        ],
+        "title": "MarkReadOut"
+      },
       "NameCount": {
         "properties": {
           "name": {
@@ -6833,6 +16345,126 @@
           "count"
         ],
         "title": "NameCount"
+      },
+      "NrtLaunchOptionsOut": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "suites": {
+            "items": {
+              "$ref": "#/components/schemas/NrtSuiteOut"
+            },
+            "type": "array",
+            "title": "Suites"
+          }
+        },
+        "type": "object",
+        "required": [
+          "available",
+          "suites"
+        ],
+        "title": "NrtLaunchOptionsOut",
+        "description": "Suites the NRT workflow can run, with the environments each one supports.\n\n`available` is false when the registry could not be read: the client must then not\nrestrict the choice, because the launch does not validate in that case either."
+      },
+      "NrtListObject": {
+        "properties": {
+          "test_run": {
+            "$ref": "#/components/schemas/TestRunOut",
+            "nullable": true
+          },
+          "test_suite": {
+            "$ref": "#/components/schemas/TestSuiteOut",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "NrtListObject"
+      },
+      "NrtRunCreate": {
+        "properties": {
+          "suites": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "all"
+              },
+              {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Suites",
+            "default": "all"
+          },
+          "target_env": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "uat"
+            ],
+            "title": "Target Env",
+            "default": "uat"
+          }
+        },
+        "type": "object",
+        "title": "NrtRunCreate",
+        "description": "Launch of the NRT workflow: every suite configured for the environment, or a selection."
+      },
+      "NrtSuiteOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "envs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Envs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "envs"
+        ],
+        "title": "NrtSuiteOut"
+      },
+      "NrtWithLatestRunOut": {
+        "properties": {
+          "suite": {
+            "$ref": "#/components/schemas/TestSuiteOut"
+          },
+          "latest_run": {
+            "$ref": "#/components/schemas/TestRunOut",
+            "nullable": true
+          },
+          "trend": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Trend"
+          }
+        },
+        "type": "object",
+        "required": [
+          "suite",
+          "latest_run",
+          "trend"
+        ],
+        "title": "NrtWithLatestRunOut"
       },
       "OllamaStatusOut": {
         "properties": {
@@ -6852,11 +16484,41 @@
         ],
         "title": "OllamaStatusOut"
       },
-      "PaginatedResponse_RunWithSuiteOut_": {
+      "OutcomePointOut": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ts"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "P",
+              "R",
+              "F"
+            ],
+            "title": "Outcome"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "ts",
+          "outcome"
+        ],
+        "title": "OutcomePointOut"
+      },
+      "PaginatedResponse_FlakyScenarioRowOut_": {
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/RunWithSuiteOut"
+              "$ref": "#/components/schemas/FlakyScenarioRowOut"
             },
             "type": "array",
             "title": "Items"
@@ -6881,7 +16543,38 @@
           "page",
           "page_size"
         ],
-        "title": "PaginatedResponse[RunWithSuiteOut]"
+        "title": "PaginatedResponse[FlakyScenarioRowOut]"
+      },
+      "PaginatedResponse_NrtListObject_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NrtListObject"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "PaginatedResponse[NrtListObject]"
       },
       "PaginatedResponse_ScenarioOut_": {
         "properties": {
@@ -6954,6 +16647,159 @@
           "text"
         ],
         "title": "ParseResponse"
+      },
+      "PendingRunsOut": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "nrt": {
+            "type": "integer",
+            "title": "Nrt"
+          },
+          "qg": {
+            "type": "integer",
+            "title": "Qg"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "nrt",
+          "qg"
+        ],
+        "title": "PendingRunsOut",
+        "description": "Runs waiting for review (revision result PENDING) that reviewers can act on in the portal."
+      },
+      "ProductGroupOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "applications": {
+            "items": {
+              "$ref": "#/components/schemas/ApplicationRowOut"
+            },
+            "type": "array",
+            "title": "Applications"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "applications"
+        ],
+        "title": "ProductGroupOut"
+      },
+      "ProductIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Name"
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "CORE",
+              "TOUCHPOINT"
+            ],
+            "title": "Area"
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden",
+            "default": false
+          },
+          "user": {
+            "type": "string",
+            "minLength": 1,
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "area",
+          "user"
+        ],
+        "title": "ProductIn"
+      },
+      "ProductOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "area": {
+            "type": "string",
+            "title": "Area"
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden"
+          },
+          "application_count": {
+            "type": "integer",
+            "title": "Application Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "area",
+          "hidden",
+          "application_count"
+        ],
+        "title": "ProductOut"
+      },
+      "ProductPatch": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "minLength": 1,
+            "nullable": true
+          },
+          "area": {
+            "title": "Area",
+            "type": "string",
+            "enum": [
+              "CORE",
+              "TOUCHPOINT"
+            ],
+            "nullable": true
+          },
+          "hidden": {
+            "title": "Hidden",
+            "type": "boolean",
+            "nullable": true
+          },
+          "user": {
+            "type": "string",
+            "minLength": 1,
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user"
+        ],
+        "title": "ProductPatch"
       },
       "ProjectCreate": {
         "properties": {
@@ -7228,6 +17074,193 @@
         ],
         "title": "PspFeeSyncStatusOut"
       },
+      "QualityGateRunCreate": {
+        "properties": {
+          "test_suite": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+            "title": "Test Suite"
+          },
+          "test_type": {
+            "type": "string",
+            "enum": [
+              "integration",
+              "e2e",
+              "api"
+            ],
+            "title": "Test Type",
+            "default": "integration"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "uat"
+            ],
+            "title": "Environment",
+            "default": "uat"
+          },
+          "tags": {
+            "type": "string",
+            "pattern": "^[@A-Za-z0-9_,.~-]{0,200}$",
+            "title": "Tags",
+            "default": "@runnable"
+          },
+          "allure": {
+            "type": "boolean",
+            "title": "Allure",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_suite"
+        ],
+        "title": "QualityGateRunCreate"
+      },
+      "QualityGateRunOut": {
+        "properties": {
+          "correlation_id": {
+            "type": "string",
+            "title": "Correlation Id"
+          },
+          "run_name": {
+            "type": "string",
+            "title": "Run Name"
+          },
+          "actions_url": {
+            "type": "string",
+            "title": "Actions Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "correlation_id",
+          "run_name",
+          "actions_url"
+        ],
+        "title": "QualityGateRunOut"
+      },
+      "QualityGateRunStatus": {
+        "properties": {
+          "correlation_id": {
+            "type": "string",
+            "title": "Correlation Id"
+          },
+          "run_name": {
+            "type": "string",
+            "title": "Run Name"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "queued",
+              "in_progress",
+              "completed"
+            ],
+            "title": "State"
+          },
+          "conclusion": {
+            "title": "Conclusion",
+            "type": "string",
+            "nullable": true
+          },
+          "html_url": {
+            "title": "Html Url",
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string",
+            "nullable": true
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "correlation_id",
+          "run_name",
+          "state"
+        ],
+        "title": "QualityGateRunStatus",
+        "description": "Live state of a launched run, read from GitHub Actions.\n\n``pending`` means GitHub has not listed the run yet (dispatch is asynchronous).\n``conclusion`` is only set once ``state`` is ``completed``."
+      },
+      "QualityGateScenarioOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "scenario_name": {
+            "title": "Scenario Name",
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "title": "Status",
+            "type": "string",
+            "nullable": true
+          },
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": "integer",
+            "nullable": true
+          },
+          "retries": {
+            "title": "Retries",
+            "type": "integer",
+            "nullable": true
+          },
+          "error_message": {
+            "title": "Error Message",
+            "type": "string",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "QualityGateScenarioOut",
+        "description": "A scenario of a Quality Gate run, without the (large) raw Allure payload."
+      },
+      "QualityGateSuitesOut": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "suites": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Suites"
+          }
+        },
+        "type": "object",
+        "required": [
+          "available",
+          "suites"
+        ],
+        "title": "QualityGateSuitesOut",
+        "description": "Suites that can be launched and the test types each one has in the TAS repository.\n\n`available` is false when the repository could not be read: the client must then not\nrestrict the choice, because the launch itself does not validate in that case either."
+      },
       "ResourceAbsenceCreate": {
         "properties": {
           "resource_id": {
@@ -7366,6 +17399,15 @@
         ],
         "title": "ResourceCostRow"
       },
+      "RevisionResultEnum": {
+        "type": "string",
+        "enum": [
+          "OK",
+          "KO",
+          "PENDING"
+        ],
+        "title": "RevisionResultEnum"
+      },
       "RoleMatrixResponse": {
         "properties": {
           "roles": {
@@ -7440,139 +17482,86 @@
         ],
         "title": "RolePermissionUpdate"
       },
-      "RunOut": {
+      "RunRefOut": {
         "properties": {
-          "id": {
+          "run_id": {
             "type": "string",
             "format": "uuid",
-            "title": "Id"
+            "title": "Run Id"
           },
-          "suite_id": {
+          "kind": {
             "type": "string",
-            "format": "uuid",
-            "title": "Suite Id"
+            "enum": [
+              "NRT",
+              "QG",
+              "TAS"
+            ],
+            "title": "Kind"
           },
-          "run_at": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "NEUTRAL"
+            ],
+            "title": "Outcome"
+          },
+          "needs_review": {
+            "type": "boolean",
+            "title": "Needs Review"
+          },
+          "trigger_type": {
+            "title": "Trigger Type",
+            "type": "string",
+            "nullable": true
+          },
+          "timestamp_start": {
+            "title": "Timestamp Start",
             "type": "string",
             "format": "date-time",
-            "title": "Run At"
+            "nullable": true
           },
           "passed": {
+            "title": "Passed",
             "type": "integer",
-            "title": "Passed"
+            "nullable": true
           },
           "failed": {
+            "title": "Failed",
             "type": "integer",
-            "title": "Failed"
-          },
-          "skipped": {
-            "type": "integer",
-            "title": "Skipped"
-          },
-          "duration_ms": {
-            "type": "integer",
-            "title": "Duration Ms"
+            "nullable": true
           },
           "allure_url": {
+            "title": "Allure Url",
             "type": "string",
-            "title": "Allure Url"
+            "nullable": true
           },
-          "status": {
+          "gha_run_url": {
+            "title": "Gha Run Url",
             "type": "string",
-            "title": "Status"
+            "nullable": true
           },
-          "synced_at": {
+          "hub_url": {
             "type": "string",
-            "format": "date-time",
-            "title": "Synced At"
+            "title": "Hub Url"
           }
         },
         "type": "object",
         "required": [
-          "id",
-          "suite_id",
-          "run_at",
+          "run_id",
+          "kind",
+          "outcome",
+          "needs_review",
+          "trigger_type",
+          "timestamp_start",
           "passed",
           "failed",
-          "skipped",
-          "duration_ms",
           "allure_url",
-          "status",
-          "synced_at"
+          "gha_run_url",
+          "hub_url"
         ],
-        "title": "RunOut"
-      },
-      "RunWithSuiteOut": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "suite_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Suite Id"
-          },
-          "run_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Run At"
-          },
-          "passed": {
-            "type": "integer",
-            "title": "Passed"
-          },
-          "failed": {
-            "type": "integer",
-            "title": "Failed"
-          },
-          "skipped": {
-            "type": "integer",
-            "title": "Skipped"
-          },
-          "duration_ms": {
-            "type": "integer",
-            "title": "Duration Ms"
-          },
-          "allure_url": {
-            "type": "string",
-            "title": "Allure Url"
-          },
-          "status": {
-            "type": "string",
-            "title": "Status"
-          },
-          "synced_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Synced At"
-          },
-          "suite_name": {
-            "type": "string",
-            "title": "Suite Name"
-          },
-          "suite_display_name": {
-            "type": "string",
-            "title": "Suite Display Name"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "suite_id",
-          "run_at",
-          "passed",
-          "failed",
-          "skipped",
-          "duration_ms",
-          "allure_url",
-          "status",
-          "synced_at",
-          "suite_name",
-          "suite_display_name"
-        ],
-        "title": "RunWithSuiteOut"
+        "title": "RunRefOut"
       },
       "SanpEnvironment": {
         "type": "string",
@@ -8287,78 +18276,86 @@
         "type": "object",
         "title": "SettingsUpdate"
       },
-      "SuiteCreate": {
+      "StackOut": {
         "properties": {
-          "name": {
+          "language": {
             "type": "string",
-            "title": "Name"
+            "title": "Language"
           },
-          "display_name": {
+          "version": {
+            "title": "Version",
             "type": "string",
-            "title": "Display Name"
+            "nullable": true
           },
-          "suite_path": {
+          "source": {
+            "title": "Source",
             "type": "string",
-            "title": "Suite Path"
+            "nullable": true
           },
-          "github_repo": {
+          "ref": {
+            "title": "Ref",
             "type": "string",
-            "title": "Github Repo",
-            "default": "pagopa/pagopa-platform-integration-test"
-          },
-          "enabled": {
-            "type": "boolean",
-            "title": "Enabled",
-            "default": true
-          },
-          "sync_lookback_days": {
-            "title": "Sync Lookback Days",
-            "type": "integer",
             "nullable": true
           }
         },
         "type": "object",
         "required": [
-          "name",
-          "display_name",
-          "suite_path"
+          "language",
+          "version",
+          "source",
+          "ref"
         ],
-        "title": "SuiteCreate"
+        "title": "StackOut"
       },
-      "SuiteOut": {
+      "StatusOut": {
         "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "display_name": {
-            "type": "string",
-            "title": "Display Name"
-          },
-          "suite_path": {
-            "type": "string",
-            "title": "Suite Path"
-          },
-          "github_repo": {
-            "type": "string",
-            "title": "Github Repo"
-          },
-          "enabled": {
-            "type": "boolean",
-            "title": "Enabled"
-          },
-          "sync_lookback_days": {
-            "title": "Sync Lookback Days",
-            "type": "integer",
+          "sync": {
+            "$ref": "#/components/schemas/SyncStatusOut",
             "nullable": true
           },
-          "last_synced_at": {
-            "title": "Last Synced At",
+          "areas": {
+            "items": {
+              "$ref": "#/components/schemas/AreaGroupOut"
+            },
+            "type": "array",
+            "title": "Areas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sync",
+          "areas"
+        ],
+        "title": "StatusOut"
+      },
+      "SummaryOut": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "aligned": {
+            "type": "integer",
+            "title": "Aligned"
+          },
+          "drift": {
+            "type": "integer",
+            "title": "Drift"
+          },
+          "unreachable": {
+            "type": "integer",
+            "title": "Unreachable"
+          },
+          "untested": {
+            "type": "integer",
+            "title": "Untested"
+          },
+          "under_qa": {
+            "type": "integer",
+            "title": "Under Qa"
+          },
+          "last_success_at": {
+            "title": "Last Success At",
             "type": "string",
             "format": "date-time",
             "nullable": true
@@ -8366,72 +18363,15 @@
         },
         "type": "object",
         "required": [
-          "id",
-          "name",
-          "display_name",
-          "suite_path",
-          "github_repo",
-          "enabled",
-          "sync_lookback_days",
-          "last_synced_at"
+          "total",
+          "aligned",
+          "drift",
+          "unreachable",
+          "untested",
+          "under_qa",
+          "last_success_at"
         ],
-        "title": "SuiteOut"
-      },
-      "SuiteUpdate": {
-        "properties": {
-          "display_name": {
-            "title": "Display Name",
-            "type": "string",
-            "nullable": true
-          },
-          "suite_path": {
-            "title": "Suite Path",
-            "type": "string",
-            "nullable": true
-          },
-          "github_repo": {
-            "title": "Github Repo",
-            "type": "string",
-            "nullable": true
-          },
-          "enabled": {
-            "title": "Enabled",
-            "type": "boolean",
-            "nullable": true
-          },
-          "sync_lookback_days": {
-            "title": "Sync Lookback Days",
-            "type": "integer",
-            "nullable": true
-          }
-        },
-        "type": "object",
-        "title": "SuiteUpdate"
-      },
-      "SuiteWithLatestRunOut": {
-        "properties": {
-          "suite": {
-            "$ref": "#/components/schemas/SuiteOut"
-          },
-          "latest_run": {
-            "$ref": "#/components/schemas/RunOut",
-            "nullable": true
-          },
-          "trend": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array",
-            "title": "Trend"
-          }
-        },
-        "type": "object",
-        "required": [
-          "suite",
-          "latest_run",
-          "trend"
-        ],
-        "title": "SuiteWithLatestRunOut"
+        "title": "SummaryOut"
       },
       "SyncLoginRequest": {
         "properties": {
@@ -8474,24 +18414,6 @@
         ],
         "title": "SyncLoginResponse"
       },
-      "SyncResponse": {
-        "properties": {
-          "status": {
-            "type": "string",
-            "title": "Status"
-          },
-          "message": {
-            "type": "string",
-            "title": "Message"
-          }
-        },
-        "type": "object",
-        "required": [
-          "status",
-          "message"
-        ],
-        "title": "SyncResponse"
-      },
       "SyncResult": {
         "properties": {
           "synced": {
@@ -8522,6 +18444,81 @@
           "errors"
         ],
         "title": "SyncResult"
+      },
+      "SyncStatusOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "trigger": {
+            "type": "string",
+            "title": "Trigger"
+          },
+          "requested_by": {
+            "title": "Requested By",
+            "type": "string",
+            "nullable": true
+          },
+          "queued_at": {
+            "title": "Queued At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "started_at": {
+            "title": "Started At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "finished_at": {
+            "title": "Finished At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "last_success_at": {
+            "title": "Last Success At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "applications_checked": {
+            "type": "integer",
+            "title": "Applications Checked"
+          },
+          "reads_failed": {
+            "type": "integer",
+            "title": "Reads Failed"
+          },
+          "errors": {
+            "items": {},
+            "type": "array",
+            "title": "Errors"
+          },
+          "in_progress": {
+            "type": "boolean",
+            "title": "In Progress",
+            "description": "QUEUED or RUNNING and not stale (QUEUED > 10 min, RUNNING > 30 min).",
+            "readOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "trigger",
+          "requested_by",
+          "queued_at",
+          "started_at",
+          "finished_at",
+          "last_success_at",
+          "applications_checked",
+          "reads_failed",
+          "errors",
+          "in_progress"
+        ],
+        "title": "SyncStatusOut"
       },
       "TestExecutionCreate": {
         "properties": {
@@ -8564,6 +18561,16 @@
           "retries": {
             "title": "Retries",
             "type": "integer",
+            "nullable": true
+          },
+          "revision_note": {
+            "title": "Revision Note",
+            "type": "string",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
             "nullable": true
           }
         },
@@ -8618,6 +18625,16 @@
           "retries": {
             "title": "Retries",
             "type": "integer",
+            "nullable": true
+          },
+          "revision_note": {
+            "title": "Revision Note",
+            "type": "string",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
             "nullable": true
           }
         },
@@ -8693,6 +18710,62 @@
           },
           "test_origin": {
             "title": "Test Origin",
+            "type": "string",
+            "nullable": true
+          },
+          "revisioned": {
+            "title": "Revisioned",
+            "default": false,
+            "type": "boolean",
+            "nullable": true
+          },
+          "revision_date": {
+            "title": "Revision Date",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "revisioned_by": {
+            "title": "Revisioned By",
+            "type": "string",
+            "nullable": true
+          },
+          "revision_result": {
+            "$ref": "#/components/schemas/RevisionResultEnum",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
+            "nullable": true
+          },
+          "product_issue": {
+            "title": "Product Issue",
+            "type": "string",
+            "nullable": true
+          },
+          "product_issue_status": {
+            "title": "Product Issue Status",
+            "type": "string",
+            "nullable": true
+          },
+          "qa_issue": {
+            "title": "Qa Issue",
+            "type": "string",
+            "nullable": true
+          },
+          "qa_issue_status": {
+            "title": "Qa Issue Status",
+            "type": "string",
+            "nullable": true
+          },
+          "gha_run_url": {
+            "title": "Gha Run Url",
+            "type": "string",
+            "nullable": true
+          },
+          "note": {
+            "title": "Note",
             "type": "string",
             "nullable": true
           }
@@ -8774,6 +18847,62 @@
             "title": "Test Origin",
             "type": "string",
             "nullable": true
+          },
+          "revisioned": {
+            "title": "Revisioned",
+            "default": false,
+            "type": "boolean",
+            "nullable": true
+          },
+          "revision_date": {
+            "title": "Revision Date",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "revisioned_by": {
+            "title": "Revisioned By",
+            "type": "string",
+            "nullable": true
+          },
+          "revision_result": {
+            "$ref": "#/components/schemas/RevisionResultEnum",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
+            "nullable": true
+          },
+          "product_issue": {
+            "title": "Product Issue",
+            "type": "string",
+            "nullable": true
+          },
+          "product_issue_status": {
+            "title": "Product Issue Status",
+            "type": "string",
+            "nullable": true
+          },
+          "qa_issue": {
+            "title": "Qa Issue",
+            "type": "string",
+            "nullable": true
+          },
+          "qa_issue_status": {
+            "title": "Qa Issue Status",
+            "type": "string",
+            "nullable": true
+          },
+          "gha_run_url": {
+            "title": "Gha Run Url",
+            "type": "string",
+            "nullable": true
+          },
+          "note": {
+            "title": "Note",
+            "type": "string",
+            "nullable": true
           }
         },
         "type": "object",
@@ -8793,9 +18922,9 @@
             "type": "string",
             "title": "Test Type"
           },
-          "suite_version": {
+          "test_object_version": {
             "type": "string",
-            "title": "Suite Version"
+            "title": "Test Object Version"
           },
           "owner_team": {
             "title": "Owner Team",
@@ -8807,7 +18936,7 @@
         "required": [
           "test_object",
           "test_type",
-          "suite_version"
+          "test_object_version"
         ],
         "title": "TestSuiteCreate"
       },
@@ -8826,9 +18955,9 @@
             "type": "string",
             "title": "Test Type"
           },
-          "suite_version": {
+          "test_object_version": {
             "type": "string",
-            "title": "Suite Version"
+            "title": "Test Object Version"
           },
           "owner_team": {
             "title": "Owner Team",
@@ -8841,9 +18970,4604 @@
           "id",
           "test_object",
           "test_type",
-          "suite_version"
+          "test_object_version"
         ],
         "title": "TestSuiteOut"
+      },
+      "TicketStatusRefreshOut": {
+        "properties": {
+          "checked": {
+            "type": "integer",
+            "title": "Checked"
+          },
+          "updated": {
+            "type": "integer",
+            "title": "Updated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checked",
+          "updated"
+        ],
+        "title": "TicketStatusRefreshOut"
+      },
+      "TlAdoptOut": {
+        "properties": {
+          "feature_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Feature Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "alignment_pending": {
+            "type": "boolean",
+            "title": "Alignment Pending"
+          },
+          "pr_url": {
+            "title": "Pr Url",
+            "type": "string",
+            "nullable": true
+          },
+          "pr_error": {
+            "title": "Pr Error",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature_id",
+          "code",
+          "alignment_pending"
+        ],
+        "title": "TlAdoptOut"
+      },
+      "TlAdoptRequest": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "scope_code": {
+            "title": "Scope Code",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlAdoptRequest"
+      },
+      "TlBranchPull": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlBranchPull"
+      },
+      "TlBranchPush": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "overwrite": {
+            "type": "boolean",
+            "title": "Overwrite",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlBranchPush"
+      },
+      "TlBranchSync": {
+        "properties": {
+          "branch": {
+            "title": "Branch",
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "no_branch",
+              "branch_missing",
+              "file_missing",
+              "in_sync",
+              "hub_ahead",
+              "repo_ahead",
+              "diverged",
+              "unreachable",
+              "not_configured"
+            ],
+            "title": "State"
+          },
+          "hub_unsynced": {
+            "type": "boolean",
+            "title": "Hub Unsynced",
+            "default": false
+          },
+          "repo_changed": {
+            "type": "boolean",
+            "title": "Repo Changed",
+            "default": false
+          },
+          "compare_url": {
+            "title": "Compare Url",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "TlBranchSync",
+        "description": "Comparison of a draft with its working branch in the central repository."
+      },
+      "TlCommentCreate": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email",
+          "body"
+        ],
+        "title": "TlCommentCreate"
+      },
+      "TlCommentOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "revision_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Revision Id"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "scenario_tag": {
+            "title": "Scenario Tag",
+            "type": "string",
+            "nullable": true
+          },
+          "author": {
+            "type": "string",
+            "title": "Author"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "resolved": {
+            "type": "boolean",
+            "title": "Resolved"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "revision_id",
+          "author",
+          "body",
+          "resolved",
+          "created_at"
+        ],
+        "title": "TlCommentOut"
+      },
+      "TlCommentResolve": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "resolved": {
+            "type": "boolean",
+            "title": "Resolved"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email",
+          "resolved"
+        ],
+        "title": "TlCommentResolve"
+      },
+      "TlContributingScope": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name"
+        ],
+        "title": "TlContributingScope"
+      },
+      "TlDeleteAffectedFeature": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code"
+        ],
+        "title": "TlDeleteAffectedFeature"
+      },
+      "TlDeleteBlocker": {
+        "properties": {
+          "feature_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Feature Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "published",
+              "pr_open"
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature_id",
+          "code",
+          "reason"
+        ],
+        "title": "TlDeleteBlocker"
+      },
+      "TlDeleteJiraIssue": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "design",
+              "impl",
+              "qa_epic"
+            ],
+            "title": "Role"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "title": "Status",
+            "type": "string",
+            "nullable": true
+          },
+          "url": {
+            "title": "Url",
+            "type": "string",
+            "nullable": true
+          },
+          "feature_code": {
+            "title": "Feature Code",
+            "type": "string",
+            "nullable": true
+          },
+          "default_selected": {
+            "type": "boolean",
+            "title": "Default Selected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "role",
+          "default_selected"
+        ],
+        "title": "TlDeleteJiraIssue"
+      },
+      "TlDeletePreview": {
+        "properties": {
+          "deletable": {
+            "type": "boolean",
+            "title": "Deletable"
+          },
+          "blockers": {
+            "items": {
+              "$ref": "#/components/schemas/TlDeleteBlocker"
+            },
+            "type": "array",
+            "title": "Blockers"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/TlDeleteAffectedFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "scenario_count": {
+            "type": "integer",
+            "title": "Scenario Count"
+          },
+          "jira_issues": {
+            "items": {
+              "$ref": "#/components/schemas/TlDeleteJiraIssue"
+            },
+            "type": "array",
+            "title": "Jira Issues"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deletable",
+          "blockers",
+          "features",
+          "scenario_count",
+          "jira_issues"
+        ],
+        "title": "TlDeletePreview"
+      },
+      "TlDeleteRequest": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "delete_jira_keys": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Delete Jira Keys",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlDeleteRequest"
+      },
+      "TlDeleteResult": {
+        "properties": {
+          "deleted_features": {
+            "type": "integer",
+            "title": "Deleted Features"
+          },
+          "jira_results": {
+            "items": {
+              "$ref": "#/components/schemas/TlJiraDeleteResult"
+            },
+            "type": "array",
+            "title": "Jira Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deleted_features",
+          "jira_results"
+        ],
+        "title": "TlDeleteResult"
+      },
+      "TlDocumentCreate": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brd",
+              "srs"
+            ],
+            "title": "Kind"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "actor_email": {
+            "title": "Actor Email",
+            "type": "string",
+            "nullable": true
+          },
+          "initiative": {
+            "title": "Initiative",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "url"
+        ],
+        "title": "TlDocumentCreate"
+      },
+      "TlDocumentOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "test_object_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Test Object Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brd",
+              "srs"
+            ],
+            "title": "Kind"
+          },
+          "initiative": {
+            "title": "Initiative",
+            "type": "string",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "confluence_page_id": {
+            "title": "Confluence Page Id",
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "nullable": true
+          },
+          "doc_version": {
+            "title": "Doc Version",
+            "type": "integer",
+            "nullable": true
+          },
+          "last_synced_at": {
+            "title": "Last Synced At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "last_synced_by": {
+            "title": "Last Synced By",
+            "type": "string",
+            "nullable": true
+          },
+          "requirement_count": {
+            "type": "integer",
+            "title": "Requirement Count",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "test_object_id",
+          "kind",
+          "url"
+        ],
+        "title": "TlDocumentOut"
+      },
+      "TlExamples": {
+        "properties": {
+          "headers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Headers"
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Rows",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "headers"
+        ],
+        "title": "TlExamples"
+      },
+      "TlExistingFeatureRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code"
+        ],
+        "title": "TlExistingFeatureRef"
+      },
+      "TlFeatureCreate": {
+        "properties": {
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "design_owner_id": {
+            "title": "Design Owner Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "enum": [
+              "integration",
+              "e2e",
+              "api"
+            ],
+            "nullable": true
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer",
+            "minimum": 1.0,
+            "nullable": true
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope_id",
+          "title",
+          "actor_email"
+        ],
+        "title": "TlFeatureCreate"
+      },
+      "TlFeatureDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TlFeatureStatus"
+          },
+          "display_status": {
+            "$ref": "#/components/schemas/TlFeatureStatus"
+          },
+          "is_running": {
+            "type": "boolean",
+            "title": "Is Running",
+            "default": false
+          },
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "scope_code": {
+            "type": "string",
+            "title": "Scope Code"
+          },
+          "scope_name": {
+            "title": "Scope Name",
+            "type": "string",
+            "nullable": true
+          },
+          "design_owner_id": {
+            "title": "Design Owner Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "reviewer_id": {
+            "title": "Reviewer Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "impl_owner_id": {
+            "title": "Impl Owner Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_design_key": {
+            "title": "Jira Design Key",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_impl_key": {
+            "title": "Jira Impl Key",
+            "type": "string",
+            "nullable": true
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "working_revision": {
+            "$ref": "#/components/schemas/TlRevisionOut",
+            "nullable": true
+          },
+          "published_revision": {
+            "$ref": "#/components/schemas/TlRevisionOut",
+            "nullable": true
+          },
+          "transitions": {
+            "items": {
+              "$ref": "#/components/schemas/TlTransitionOut"
+            },
+            "type": "array",
+            "title": "Transitions",
+            "default": []
+          },
+          "git_path": {
+            "title": "Git Path",
+            "type": "string",
+            "nullable": true
+          },
+          "target_path": {
+            "title": "Target Path",
+            "type": "string",
+            "nullable": true
+          },
+          "file_path": {
+            "title": "File Path",
+            "type": "string",
+            "nullable": true
+          },
+          "open_issues": {
+            "type": "integer",
+            "title": "Open Issues",
+            "default": 0
+          },
+          "jira": {
+            "items": {
+              "$ref": "#/components/schemas/TlJiraLink"
+            },
+            "type": "array",
+            "title": "Jira",
+            "default": []
+          },
+          "jira_history": {
+            "items": {
+              "$ref": "#/components/schemas/TlJiraHistoryRow"
+            },
+            "type": "array",
+            "title": "Jira History",
+            "default": []
+          },
+          "jira_error": {
+            "title": "Jira Error",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_qa_epic_key": {
+            "title": "Jira Qa Epic Key",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_qa_epic_effective": {
+            "title": "Jira Qa Epic Effective",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_warning": {
+            "title": "Jira Warning",
+            "type": "string",
+            "nullable": true
+          },
+          "migration_note": {
+            "title": "Migration Note",
+            "type": "string",
+            "nullable": true
+          },
+          "migrated_from": {
+            "title": "Migrated From",
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
+          },
+          "alignment_pending": {
+            "type": "boolean",
+            "title": "Alignment Pending",
+            "default": false
+          },
+          "import_source": {
+            "title": "Import Source",
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "number",
+          "status",
+          "display_status",
+          "scope_id",
+          "scope_code",
+          "created_by",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "TlFeatureDetail"
+      },
+      "TlFeatureImportCreate": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "upload",
+              "git"
+            ],
+            "title": "Source"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string",
+            "maxLength": 255,
+            "nullable": true
+          },
+          "content": {
+            "title": "Content",
+            "type": "string",
+            "maxLength": 1048576,
+            "nullable": true
+          },
+          "url": {
+            "title": "Url",
+            "type": "string",
+            "maxLength": 2000,
+            "nullable": true
+          },
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "design_owner_id": {
+            "title": "Design Owner Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "enum": [
+              "integration",
+              "e2e",
+              "api"
+            ],
+            "nullable": true
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer",
+            "minimum": 1.0,
+            "nullable": true
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "target_path": {
+            "title": "Target Path",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "scope_id",
+          "title",
+          "actor_email"
+        ],
+        "title": "TlFeatureImportCreate"
+      },
+      "TlFeatureListItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/TlFeatureStatus"
+          },
+          "display_status": {
+            "$ref": "#/components/schemas/TlFeatureStatus"
+          },
+          "is_running": {
+            "type": "boolean",
+            "title": "Is Running",
+            "default": false
+          },
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "scope_code": {
+            "type": "string",
+            "title": "Scope Code"
+          },
+          "scope_name": {
+            "title": "Scope Name",
+            "type": "string",
+            "nullable": true
+          },
+          "design_owner_id": {
+            "title": "Design Owner Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "reviewer_id": {
+            "title": "Reviewer Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "impl_owner_id": {
+            "title": "Impl Owner Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "nullable": true
+          },
+          "scenario_count": {
+            "type": "integer",
+            "title": "Scenario Count",
+            "default": 0
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "deletable": {
+            "type": "boolean",
+            "title": "Deletable",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "number",
+          "status",
+          "display_status",
+          "scope_id",
+          "scope_code",
+          "updated_at"
+        ],
+        "title": "TlFeatureListItem"
+      },
+      "TlFeatureNrt": {
+        "properties": {
+          "feature_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Feature Id"
+          },
+          "last_run_at": {
+            "title": "Last Run At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "pass_rate": {
+            "title": "Pass Rate",
+            "type": "number",
+            "nullable": true
+          },
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/TlScenarioNrt"
+            },
+            "type": "array",
+            "title": "Scenarios",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature_id"
+        ],
+        "title": "TlFeatureNrt"
+      },
+      "TlFeatureStatus": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "in_review",
+          "designed",
+          "implemented",
+          "running"
+        ],
+        "title": "TlFeatureStatus"
+      },
+      "TlFeatureUpdate": {
+        "properties": {
+          "design_owner_id": {
+            "title": "Design Owner Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "reviewer_id": {
+            "title": "Reviewer Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "impl_owner_id": {
+            "title": "Impl Owner Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "jira_design_key": {
+            "title": "Jira Design Key",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_impl_key": {
+            "title": "Jira Impl Key",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_qa_epic_key": {
+            "title": "Jira Qa Epic Key",
+            "type": "string",
+            "nullable": true
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "enum": [
+              "integration",
+              "e2e",
+              "api"
+            ],
+            "nullable": true
+          },
+          "migration_note": {
+            "title": "Migration Note",
+            "type": "string",
+            "maxLength": 20000,
+            "nullable": true
+          },
+          "target_path": {
+            "title": "Target Path",
+            "type": "string",
+            "nullable": true
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlFeatureUpdate"
+      },
+      "TlFreeNumbers": {
+        "properties": {
+          "free": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Free"
+          },
+          "next": {
+            "type": "integer",
+            "title": "Next"
+          }
+        },
+        "type": "object",
+        "required": [
+          "free",
+          "next"
+        ],
+        "title": "TlFreeNumbers",
+        "description": "Numbers that can be given to a new feature (of a scope) or scenario (of a feature)."
+      },
+      "TlGherkinValidateOut": {
+        "properties": {
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/TlLineError"
+            },
+            "type": "array",
+            "title": "Errors",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "TlGherkinValidateOut"
+      },
+      "TlGherkinValidateRequest": {
+        "properties": {
+          "steps": {
+            "type": "string",
+            "title": "Steps"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TlScenarioKind",
+            "default": "scenario"
+          },
+          "examples": {
+            "$ref": "#/components/schemas/TlExamples",
+            "nullable": true
+          },
+          "background": {
+            "type": "boolean",
+            "title": "Background",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "steps"
+        ],
+        "title": "TlGherkinValidateRequest"
+      },
+      "TlGitStatusOut": {
+        "properties": {
+          "configured": {
+            "type": "boolean",
+            "title": "Configured"
+          },
+          "last_main_sha": {
+            "title": "Last Main Sha",
+            "type": "string",
+            "nullable": true
+          },
+          "last_run_at": {
+            "title": "Last Run At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "last_error": {
+            "title": "Last Error",
+            "type": "string",
+            "nullable": true
+          },
+          "last_summary": {
+            "title": "Last Summary",
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "configured"
+        ],
+        "title": "TlGitStatusOut"
+      },
+      "TlGitSyncSummaryOut": {
+        "properties": {
+          "prs_merged": {
+            "type": "integer",
+            "title": "Prs Merged"
+          },
+          "prs_closed": {
+            "type": "integer",
+            "title": "Prs Closed"
+          },
+          "files_imported": {
+            "type": "integer",
+            "title": "Files Imported"
+          },
+          "issues_opened": {
+            "type": "integer",
+            "title": "Issues Opened"
+          },
+          "steps_indexed": {
+            "type": "boolean",
+            "title": "Steps Indexed"
+          },
+          "head_sha": {
+            "type": "string",
+            "title": "Head Sha"
+          },
+          "full_resync": {
+            "type": "boolean",
+            "title": "Full Resync",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "prs_merged",
+          "prs_closed",
+          "files_imported",
+          "issues_opened",
+          "steps_indexed",
+          "head_sha"
+        ],
+        "title": "TlGitSyncSummaryOut"
+      },
+      "TlHistoryItem": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "event",
+              "version"
+            ],
+            "title": "Kind"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "actor": {
+            "title": "Actor",
+            "type": "string",
+            "nullable": true
+          },
+          "action": {
+            "title": "Action",
+            "type": "string",
+            "nullable": true
+          },
+          "detail": {
+            "title": "Detail",
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
+          },
+          "version_id": {
+            "title": "Version Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "at"
+        ],
+        "title": "TlHistoryItem"
+      },
+      "TlImportGitRequest": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "lock_version": {
+            "type": "integer",
+            "title": "Lock Version"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email",
+          "lock_version",
+          "url"
+        ],
+        "title": "TlImportGitRequest"
+      },
+      "TlImportGitResult": {
+        "properties": {
+          "feature": {
+            "$ref": "#/components/schemas/TlFeatureDetail"
+          },
+          "ignored_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ignored Tags",
+            "default": []
+          },
+          "replaced": {
+            "type": "integer",
+            "title": "Replaced",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature"
+        ],
+        "title": "TlImportGitResult"
+      },
+      "TlImportPreview": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "nullable": true
+          },
+          "scenarios": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Scenarios",
+            "default": []
+          },
+          "ignored_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ignored Tags",
+            "default": []
+          },
+          "has_header": {
+            "type": "boolean",
+            "title": "Has Header",
+            "default": false
+          },
+          "source_path": {
+            "title": "Source Path",
+            "type": "string",
+            "nullable": true
+          },
+          "existing_feature": {
+            "$ref": "#/components/schemas/TlExistingFeatureRef",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "TlImportPreview"
+      },
+      "TlImportPreviewRequest": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "upload",
+              "git"
+            ],
+            "title": "Source"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string",
+            "maxLength": 255,
+            "nullable": true
+          },
+          "content": {
+            "title": "Content",
+            "type": "string",
+            "maxLength": 1048576,
+            "nullable": true
+          },
+          "url": {
+            "title": "Url",
+            "type": "string",
+            "maxLength": 2000,
+            "nullable": true
+          },
+          "scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scope Id"
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "scope_id",
+          "actor_email"
+        ],
+        "title": "TlImportPreviewRequest"
+      },
+      "TlImportanceCount": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "default": 0
+          },
+          "covered_green": {
+            "type": "integer",
+            "title": "Covered Green",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "TlImportanceCount"
+      },
+      "TlInitiativeSummary": {
+        "properties": {
+          "initiative": {
+            "type": "string",
+            "title": "Initiative"
+          },
+          "brd_count": {
+            "type": "integer",
+            "title": "Brd Count"
+          },
+          "srs_count": {
+            "type": "integer",
+            "title": "Srs Count"
+          },
+          "readiness": {
+            "title": "Readiness",
+            "type": "number",
+            "nullable": true
+          },
+          "covered": {
+            "type": "integer",
+            "title": "Covered",
+            "default": 0
+          },
+          "must_total": {
+            "type": "integer",
+            "title": "Must Total",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "initiative",
+          "brd_count",
+          "srs_count"
+        ],
+        "title": "TlInitiativeSummary"
+      },
+      "TlIssueActor": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlIssueActor"
+      },
+      "TlIssueKind": {
+        "type": "string",
+        "enum": [
+          "structural_change",
+          "new_scenario_from_git",
+          "file_deleted",
+          "unknown_feature_code",
+          "unmanaged_file",
+          "missing_header",
+          "parse_error",
+          "pr_closed_unmerged",
+          "pr_creation_failed",
+          "jira_creation_failed"
+        ],
+        "title": "TlIssueKind"
+      },
+      "TlIssueOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "feature_id": {
+            "title": "Feature Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "revision_id": {
+            "title": "Revision Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TlIssueKind"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TlIssueStatus"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string",
+            "nullable": true
+          },
+          "commit_sha": {
+            "title": "Commit Sha",
+            "type": "string",
+            "nullable": true
+          },
+          "detail": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Detail",
+            "default": {}
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_by": {
+            "title": "Updated By",
+            "type": "string",
+            "nullable": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "feature_code": {
+            "title": "Feature Code",
+            "type": "string",
+            "nullable": true
+          },
+          "feature_title": {
+            "title": "Feature Title",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "TlIssueOut"
+      },
+      "TlIssueStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "acknowledged",
+          "resolved"
+        ],
+        "title": "TlIssueStatus"
+      },
+      "TlIssueUpdate": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "acknowledged",
+              "resolved"
+            ],
+            "title": "Status"
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "actor_email"
+        ],
+        "title": "TlIssueUpdate"
+      },
+      "TlJiraActorRequest": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "epic_key": {
+            "title": "Epic Key",
+            "type": "string",
+            "maxLength": 32,
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlJiraActorRequest"
+      },
+      "TlJiraDeleteResult": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "deleted",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "status"
+        ],
+        "title": "TlJiraDeleteResult"
+      },
+      "TlJiraHistoryRow": {
+        "properties": {
+          "revision_number": {
+            "type": "integer",
+            "title": "Revision Number"
+          },
+          "revision_status": {
+            "$ref": "#/components/schemas/TlRevisionStatus"
+          },
+          "is_current": {
+            "type": "boolean",
+            "title": "Is Current"
+          },
+          "design": {
+            "$ref": "#/components/schemas/TlJiraLink",
+            "nullable": true
+          },
+          "impl": {
+            "$ref": "#/components/schemas/TlJiraLink",
+            "nullable": true
+          },
+          "qa_epic": {
+            "$ref": "#/components/schemas/TlJiraLink",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision_number",
+          "revision_status",
+          "is_current"
+        ],
+        "title": "TlJiraHistoryRow",
+        "description": "Jira tasks and epic used by one revision of a feature."
+      },
+      "TlJiraLink": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "design",
+              "impl",
+              "qa_epic",
+              "product"
+            ],
+            "title": "Role"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "title": "Status",
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "title": "Category",
+            "type": "string",
+            "enum": [
+              "new",
+              "indeterminate",
+              "done"
+            ],
+            "nullable": true
+          },
+          "url": {
+            "title": "Url",
+            "type": "string",
+            "nullable": true
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "key"
+        ],
+        "title": "TlJiraLink"
+      },
+      "TlLineError": {
+        "properties": {
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line",
+          "message"
+        ],
+        "title": "TlLineError"
+      },
+      "TlLinkSuggestion": {
+        "properties": {
+          "srs_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Srs Id"
+          },
+          "srs_code": {
+            "type": "string",
+            "title": "Srs Code"
+          },
+          "brd_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Brd Id"
+          },
+          "brd_code": {
+            "type": "string",
+            "title": "Brd Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "srs_id",
+          "srs_code",
+          "brd_id",
+          "brd_code"
+        ],
+        "title": "TlLinkSuggestion"
+      },
+      "TlMigrationActor": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlMigrationActor"
+      },
+      "TlMigrationItemOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "page_id": {
+            "title": "Page Id",
+            "type": "string",
+            "nullable": true
+          },
+          "page_title": {
+            "title": "Page Title",
+            "type": "string",
+            "nullable": true
+          },
+          "page_url": {
+            "title": "Page Url",
+            "type": "string",
+            "nullable": true
+          },
+          "file_path": {
+            "title": "File Path",
+            "type": "string",
+            "nullable": true
+          },
+          "scope_code": {
+            "type": "string",
+            "title": "Scope Code"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TlFeatureStatus"
+          },
+          "decision": {
+            "type": "string",
+            "title": "Decision"
+          },
+          "problems": {
+            "items": {
+              "$ref": "#/components/schemas/TlMigrationProblem"
+            },
+            "type": "array",
+            "title": "Problems",
+            "default": []
+          },
+          "proposal": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Proposal",
+            "default": {}
+          },
+          "overrides": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Overrides",
+            "default": {}
+          },
+          "effective": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Effective",
+            "default": {}
+          },
+          "feature_id": {
+            "title": "Feature Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "executed_at": {
+            "title": "Executed At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "scope_code",
+          "title",
+          "status",
+          "decision"
+        ],
+        "title": "TlMigrationItemOut"
+      },
+      "TlMigrationItemPatch": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "decision": {
+            "title": "Decision",
+            "type": "string",
+            "enum": [
+              "pending",
+              "confirmed",
+              "excluded"
+            ],
+            "nullable": true
+          },
+          "overrides": {
+            "title": "Overrides",
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlMigrationItemPatch"
+      },
+      "TlMigrationProblem": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "TlMigrationProblem"
+      },
+      "TlMigrationScopeOut": {
+        "properties": {
+          "scope_code": {
+            "type": "string",
+            "title": "Scope Code"
+          },
+          "items": {
+            "type": "integer",
+            "title": "Items",
+            "default": 0
+          },
+          "pending": {
+            "type": "integer",
+            "title": "Pending",
+            "default": 0
+          },
+          "confirmed": {
+            "type": "integer",
+            "title": "Confirmed",
+            "default": 0
+          },
+          "excluded": {
+            "type": "integer",
+            "title": "Excluded",
+            "default": 0
+          },
+          "executed": {
+            "type": "integer",
+            "title": "Executed",
+            "default": 0
+          },
+          "with_problems": {
+            "type": "integer",
+            "title": "With Problems",
+            "default": 0
+          },
+          "executed_at": {
+            "title": "Executed At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "pr_number": {
+            "title": "Pr Number",
+            "type": "integer",
+            "nullable": true
+          },
+          "pr_url": {
+            "title": "Pr Url",
+            "type": "string",
+            "nullable": true
+          },
+          "pr_state": {
+            "title": "Pr State",
+            "type": "string",
+            "nullable": true
+          },
+          "pr_error": {
+            "title": "Pr Error",
+            "type": "string",
+            "nullable": true
+          },
+          "confluence_errors": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Confluence Errors",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope_code"
+        ],
+        "title": "TlMigrationScopeOut"
+      },
+      "TlMigrationSummary": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "analyzed_at": {
+            "title": "Analyzed At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "error": {
+            "title": "Error",
+            "type": "string",
+            "nullable": true
+          },
+          "confluence_write": {
+            "type": "boolean",
+            "title": "Confluence Write",
+            "default": false
+          },
+          "scopes": {
+            "items": {
+              "$ref": "#/components/schemas/TlMigrationScopeOut"
+            },
+            "type": "array",
+            "title": "Scopes",
+            "default": []
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TlMigrationTagOut"
+            },
+            "type": "array",
+            "title": "Tags",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "TlMigrationSummary"
+      },
+      "TlMigrationTagOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "occurrences": {
+            "type": "integer",
+            "title": "Occurrences"
+          },
+          "decision": {
+            "type": "string",
+            "title": "Decision"
+          },
+          "category": {
+            "type": "boolean",
+            "title": "Category",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "occurrences",
+          "decision"
+        ],
+        "title": "TlMigrationTagOut"
+      },
+      "TlMigrationTagPatch": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "drop"
+            ],
+            "title": "Decision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email",
+          "decision"
+        ],
+        "title": "TlMigrationTagPatch"
+      },
+      "TlMoveItem": {
+        "properties": {
+          "feature_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Feature Id"
+          },
+          "old_code": {
+            "type": "string",
+            "title": "Old Code"
+          },
+          "new_code": {
+            "type": "string",
+            "title": "New Code"
+          },
+          "old_scope_code": {
+            "type": "string",
+            "title": "Old Scope Code"
+          },
+          "new_scope_code": {
+            "type": "string",
+            "title": "New Scope Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature_id",
+          "old_code",
+          "new_code",
+          "old_scope_code",
+          "new_scope_code"
+        ],
+        "title": "TlMoveItem"
+      },
+      "TlMoveRequest": {
+        "properties": {
+          "feature_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Feature Ids"
+          },
+          "target_scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Target Scope Id"
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature_ids",
+          "target_scope_id",
+          "actor_email"
+        ],
+        "title": "TlMoveRequest",
+        "description": "Move features to another scope; they take its code, number and scenario tags."
+      },
+      "TlMoveResult": {
+        "properties": {
+          "moved": {
+            "items": {
+              "$ref": "#/components/schemas/TlMoveItem"
+            },
+            "type": "array",
+            "title": "Moved",
+            "default": []
+          },
+          "skipped": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Skipped",
+            "default": []
+          },
+          "alignment_error": {
+            "title": "Alignment Error",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "TlMoveResult"
+      },
+      "TlNrtEnvResult": {
+        "properties": {
+          "env": {
+            "type": "string",
+            "title": "Env"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "run_at": {
+            "title": "Run At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
+            "nullable": true
+          },
+          "origin": {
+            "title": "Origin",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "env",
+          "status",
+          "run_id"
+        ],
+        "title": "TlNrtEnvResult"
+      },
+      "TlNrtRunLink": {
+        "properties": {
+          "execution_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Execution Id"
+          },
+          "feature_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Feature Id"
+          },
+          "feature_code": {
+            "type": "string",
+            "title": "Feature Code"
+          },
+          "scenario_tag": {
+            "type": "string",
+            "title": "Scenario Tag"
+          }
+        },
+        "type": "object",
+        "required": [
+          "execution_id",
+          "feature_id",
+          "feature_code",
+          "scenario_tag"
+        ],
+        "title": "TlNrtRunLink"
+      },
+      "TlPathCheck": {
+        "properties": {
+          "exists_on_base": {
+            "type": "boolean",
+            "title": "Exists On Base"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exists_on_base"
+        ],
+        "title": "TlPathCheck"
+      },
+      "TlPolarity": {
+        "type": "string",
+        "enum": [
+          "positivo",
+          "negativo"
+        ],
+        "title": "TlPolarity"
+      },
+      "TlPrRequest": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlPrRequest"
+      },
+      "TlPreviewError": {
+        "properties": {
+          "scenario_tag": {
+            "title": "Scenario Tag",
+            "type": "string",
+            "nullable": true
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line",
+          "message"
+        ],
+        "title": "TlPreviewError"
+      },
+      "TlPreviewOut": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/TlPreviewError"
+            },
+            "type": "array",
+            "title": "Errors",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "TlPreviewOut"
+      },
+      "TlRadarFinding": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "requirement_id": {
+            "title": "Requirement Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "code",
+          "message"
+        ],
+        "title": "TlRadarFinding"
+      },
+      "TlRebaseApply": {
+        "properties": {
+          "lock_version": {
+            "type": "integer",
+            "title": "Lock Version"
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "choices": {
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "git",
+                "draft"
+              ]
+            },
+            "type": "object",
+            "title": "Choices",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "required": [
+          "lock_version",
+          "actor_email"
+        ],
+        "title": "TlRebaseApply"
+      },
+      "TlRebaseField": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "title",
+              "description",
+              "background"
+            ],
+            "title": "Field"
+          },
+          "base": {
+            "title": "Base",
+            "type": "string",
+            "nullable": true
+          },
+          "git": {
+            "title": "Git",
+            "type": "string",
+            "nullable": true
+          },
+          "draft": {
+            "title": "Draft",
+            "type": "string",
+            "nullable": true
+          },
+          "conflict": {
+            "type": "boolean",
+            "title": "Conflict",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "field"
+        ],
+        "title": "TlRebaseField"
+      },
+      "TlRebaseScenario": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scenario Id"
+          },
+          "tag": {
+            "type": "string",
+            "title": "Tag"
+          },
+          "base": {
+            "$ref": "#/components/schemas/TlScenarioContentOut",
+            "nullable": true
+          },
+          "git": {
+            "$ref": "#/components/schemas/TlScenarioContentOut",
+            "nullable": true
+          },
+          "draft": {
+            "$ref": "#/components/schemas/TlScenarioContentOut",
+            "nullable": true
+          },
+          "conflict": {
+            "type": "boolean",
+            "title": "Conflict",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "tag"
+        ],
+        "title": "TlRebaseScenario"
+      },
+      "TlRebaseView": {
+        "properties": {
+          "revision_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Revision Id"
+          },
+          "base_revision_id": {
+            "title": "Base Revision Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "published_revision_id": {
+            "title": "Published Revision Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "lock_version": {
+            "type": "integer",
+            "title": "Lock Version"
+          },
+          "metadata": {
+            "items": {
+              "$ref": "#/components/schemas/TlRebaseField"
+            },
+            "type": "array",
+            "title": "Metadata",
+            "default": []
+          },
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/TlRebaseScenario"
+            },
+            "type": "array",
+            "title": "Scenarios",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision_id",
+          "lock_version"
+        ],
+        "title": "TlRebaseView"
+      },
+      "TlRequirementCreate": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brd",
+              "srs"
+            ],
+            "title": "Kind"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes",
+            "default": ""
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "must",
+              "should",
+              "could",
+              "wont"
+            ],
+            "title": "Importance",
+            "default": "should"
+          },
+          "req_type": {
+            "title": "Req Type",
+            "type": "string",
+            "enum": [
+              "F",
+              "NF"
+            ],
+            "nullable": true
+          },
+          "jira_issue": {
+            "title": "Jira Issue",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "code",
+          "title"
+        ],
+        "title": "TlRequirementCreate"
+      },
+      "TlRequirementLinkSet": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "title": "TlRequirementLinkSet"
+      },
+      "TlRequirementOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "test_object_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Test Object Id"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brd",
+              "srs"
+            ],
+            "title": "Kind"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "initiative": {
+            "title": "Initiative",
+            "type": "string",
+            "nullable": true
+          },
+          "doc_ref": {
+            "title": "Doc Ref",
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "must",
+              "should",
+              "could",
+              "wont"
+            ],
+            "title": "Importance"
+          },
+          "req_type": {
+            "title": "Req Type",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_issue": {
+            "title": "Jira Issue",
+            "type": "string",
+            "nullable": true
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "document",
+              "manual"
+            ],
+            "title": "Origin"
+          },
+          "doc_state": {
+            "title": "Doc State",
+            "type": "string",
+            "enum": [
+              "in_sync",
+              "changed",
+              "missing_in_document"
+            ],
+            "nullable": true
+          },
+          "testable": {
+            "type": "boolean",
+            "title": "Testable"
+          },
+          "waiver_reason": {
+            "title": "Waiver Reason",
+            "type": "string",
+            "nullable": true
+          },
+          "review_needed": {
+            "type": "boolean",
+            "title": "Review Needed"
+          },
+          "nonstandard_code": {
+            "type": "boolean",
+            "title": "Nonstandard Code",
+            "default": false
+          },
+          "brd_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Brd Ids",
+            "default": []
+          },
+          "srs_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Srs Ids",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "test_object_id",
+          "kind",
+          "code",
+          "title",
+          "description",
+          "notes",
+          "importance",
+          "origin",
+          "testable",
+          "review_needed"
+        ],
+        "title": "TlRequirementOut"
+      },
+      "TlRequirementUpdate": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "title": "Description",
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string",
+            "nullable": true
+          },
+          "importance": {
+            "title": "Importance",
+            "type": "string",
+            "enum": [
+              "must",
+              "should",
+              "could",
+              "wont"
+            ],
+            "nullable": true
+          },
+          "req_type": {
+            "title": "Req Type",
+            "type": "string",
+            "enum": [
+              "F",
+              "NF"
+            ],
+            "nullable": true
+          },
+          "jira_issue": {
+            "title": "Jira Issue",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "TlRequirementUpdate"
+      },
+      "TlRestoreHeaderOut": {
+        "properties": {
+          "pr_url": {
+            "title": "Pr Url",
+            "type": "string",
+            "nullable": true
+          },
+          "pr_error": {
+            "title": "Pr Error",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "TlRestoreHeaderOut"
+      },
+      "TlRevisionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TlRevisionStatus"
+          },
+          "lock_version": {
+            "type": "integer",
+            "title": "Lock Version"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string",
+            "nullable": true
+          },
+          "background_steps": {
+            "title": "Background Steps",
+            "type": "string",
+            "nullable": true
+          },
+          "requirements_url": {
+            "title": "Requirements Url",
+            "type": "string",
+            "nullable": true
+          },
+          "product_issue_key": {
+            "title": "Product Issue Key",
+            "type": "string",
+            "nullable": true
+          },
+          "reverse_engineering": {
+            "type": "boolean",
+            "title": "Reverse Engineering",
+            "default": false
+          },
+          "design_estimate_days": {
+            "title": "Design Estimate Days",
+            "type": "string",
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "nullable": true
+          },
+          "impl_estimate_days": {
+            "title": "Impl Estimate Days",
+            "type": "string",
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "nullable": true
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "approved_by": {
+            "title": "Approved By",
+            "type": "string",
+            "nullable": true
+          },
+          "approved_at": {
+            "title": "Approved At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin",
+            "default": "hub"
+          },
+          "pr_number": {
+            "title": "Pr Number",
+            "type": "integer",
+            "nullable": true
+          },
+          "pr_url": {
+            "title": "Pr Url",
+            "type": "string",
+            "nullable": true
+          },
+          "pr_state": {
+            "title": "Pr State",
+            "type": "string",
+            "enum": [
+              "open",
+              "merged",
+              "closed"
+            ],
+            "nullable": true
+          },
+          "pr_error": {
+            "title": "Pr Error",
+            "type": "string",
+            "nullable": true
+          },
+          "work_branch": {
+            "title": "Work Branch",
+            "type": "string",
+            "nullable": true
+          },
+          "base_stale": {
+            "type": "boolean",
+            "title": "Base Stale",
+            "default": false
+          },
+          "merged_commit_sha": {
+            "title": "Merged Commit Sha",
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/TlScenarioOut"
+            },
+            "type": "array",
+            "title": "Scenarios",
+            "default": []
+          },
+          "background_errors": {
+            "items": {
+              "$ref": "#/components/schemas/TlLineError"
+            },
+            "type": "array",
+            "title": "Background Errors",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "status",
+          "lock_version",
+          "title",
+          "created_by",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "TlRevisionOut"
+      },
+      "TlRevisionStatus": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "in_review",
+          "approved",
+          "merged",
+          "superseded"
+        ],
+        "title": "TlRevisionStatus"
+      },
+      "TlRevisionUpdate": {
+        "properties": {
+          "lock_version": {
+            "type": "integer",
+            "title": "Lock Version"
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "title": "Description",
+            "type": "string",
+            "nullable": true
+          },
+          "background_steps": {
+            "title": "Background Steps",
+            "type": "string",
+            "nullable": true
+          },
+          "requirements_url": {
+            "title": "Requirements Url",
+            "type": "string",
+            "maxLength": 1024,
+            "nullable": true
+          },
+          "product_issue_key": {
+            "title": "Product Issue Key",
+            "type": "string",
+            "nullable": true
+          },
+          "reverse_engineering": {
+            "title": "Reverse Engineering",
+            "type": "boolean",
+            "nullable": true
+          },
+          "design_estimate_days": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,4}|(?=[\\d.]{1,6}0*$)\\d{0,4}\\.\\d{0,1}0*$)"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Design Estimate Days"
+          },
+          "impl_estimate_days": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,4}|(?=[\\d.]{1,6}0*$)\\d{0,4}\\.\\d{0,1}0*$)"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impl Estimate Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lock_version",
+          "actor_email"
+        ],
+        "title": "TlRevisionUpdate"
+      },
+      "TlScenarioContentOut": {
+        "properties": {
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TlScenarioKind"
+          },
+          "polarity": {
+            "$ref": "#/components/schemas/TlPolarity"
+          },
+          "extra_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extra Tags",
+            "default": []
+          },
+          "steps": {
+            "type": "string",
+            "title": "Steps"
+          },
+          "examples": {
+            "title": "Examples",
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
+          },
+          "detail_link": {
+            "title": "Detail Link",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "position",
+          "title",
+          "kind",
+          "polarity",
+          "steps"
+        ],
+        "title": "TlScenarioContentOut"
+      },
+      "TlScenarioCreate": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TlScenarioKind",
+            "default": "scenario"
+          },
+          "polarity": {
+            "$ref": "#/components/schemas/TlPolarity",
+            "default": "positivo"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer",
+            "minimum": 1.0,
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email",
+          "title"
+        ],
+        "title": "TlScenarioCreate"
+      },
+      "TlScenarioKind": {
+        "type": "string",
+        "enum": [
+          "scenario",
+          "outline"
+        ],
+        "title": "TlScenarioKind"
+      },
+      "TlScenarioNrt": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scenario Id"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "tag": {
+            "type": "string",
+            "title": "Tag"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "envs": {
+            "items": {
+              "$ref": "#/components/schemas/TlNrtEnvResult"
+            },
+            "type": "array",
+            "title": "Envs",
+            "default": []
+          },
+          "pass_rate": {
+            "title": "Pass Rate",
+            "type": "number",
+            "nullable": true
+          },
+          "runs": {
+            "type": "integer",
+            "title": "Runs",
+            "default": 0
+          },
+          "flaky": {
+            "type": "boolean",
+            "title": "Flaky",
+            "default": false
+          },
+          "last_run_at": {
+            "title": "Last Run At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "number",
+          "tag",
+          "title"
+        ],
+        "title": "TlScenarioNrt"
+      },
+      "TlScenarioOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "tag": {
+            "type": "string",
+            "title": "Tag"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TlScenarioKind"
+          },
+          "polarity": {
+            "$ref": "#/components/schemas/TlPolarity"
+          },
+          "extra_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extra Tags",
+            "default": []
+          },
+          "steps": {
+            "type": "string",
+            "title": "Steps"
+          },
+          "examples": {
+            "title": "Examples",
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
+          },
+          "detail_link": {
+            "title": "Detail Link",
+            "type": "string",
+            "nullable": true
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/TlLineError"
+            },
+            "type": "array",
+            "title": "Errors",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "tag",
+          "position",
+          "title",
+          "kind",
+          "polarity",
+          "steps"
+        ],
+        "title": "TlScenarioOut"
+      },
+      "TlScenarioUpdate": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "lock_version": {
+            "type": "integer",
+            "title": "Lock Version"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "nullable": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TlScenarioKind",
+            "nullable": true
+          },
+          "polarity": {
+            "$ref": "#/components/schemas/TlPolarity",
+            "nullable": true
+          },
+          "extra_tags": {
+            "title": "Extra Tags",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "nullable": true
+          },
+          "steps": {
+            "title": "Steps",
+            "type": "string",
+            "nullable": true
+          },
+          "examples": {
+            "$ref": "#/components/schemas/TlExamples",
+            "nullable": true
+          },
+          "detail_link": {
+            "title": "Detail Link",
+            "type": "string",
+            "maxLength": 1024,
+            "nullable": true
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer",
+            "minimum": 1.0,
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email",
+          "lock_version"
+        ],
+        "title": "TlScenarioUpdate"
+      },
+      "TlScopeCreate": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "area": {
+            "type": "string",
+            "title": "Area"
+          },
+          "repo_folder": {
+            "title": "Repo Folder",
+            "type": "string",
+            "nullable": true
+          },
+          "owner_team": {
+            "title": "Owner Team",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_qa_epic_key": {
+            "title": "Jira Qa Epic Key",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_component": {
+            "title": "Jira Component",
+            "type": "string",
+            "nullable": true
+          },
+          "test_object": {
+            "title": "Test Object",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "area"
+        ],
+        "title": "TlScopeCreate"
+      },
+      "TlScopeOrder": {
+        "properties": {
+          "scope_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Scope Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope_ids"
+        ],
+        "title": "TlScopeOrder",
+        "description": "The scopes of an area in the order their cards are shown."
+      },
+      "TlScopeOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "area": {
+            "title": "Area",
+            "type": "string",
+            "nullable": true
+          },
+          "repo_folder": {
+            "title": "Repo Folder",
+            "type": "string",
+            "nullable": true
+          },
+          "owner_team": {
+            "title": "Owner Team",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_qa_epic_key": {
+            "title": "Jira Qa Epic Key",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_component": {
+            "title": "Jira Component",
+            "type": "string",
+            "nullable": true
+          },
+          "test_object_id": {
+            "title": "Test Object Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "test_object": {
+            "title": "Test Object",
+            "type": "string",
+            "nullable": true
+          },
+          "next_feature_number": {
+            "type": "integer",
+            "title": "Next Feature Number"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "alignment_error": {
+            "title": "Alignment Error",
+            "type": "string",
+            "nullable": true
+          },
+          "feature_count": {
+            "type": "integer",
+            "title": "Feature Count",
+            "default": 0
+          },
+          "status_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Status Counts",
+            "default": {}
+          },
+          "running_count": {
+            "type": "integer",
+            "title": "Running Count",
+            "default": 0
+          },
+          "nrt_pass_rate": {
+            "title": "Nrt Pass Rate",
+            "type": "number",
+            "nullable": true
+          },
+          "deletable": {
+            "type": "boolean",
+            "title": "Deletable",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "next_feature_number",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "TlScopeOut"
+      },
+      "TlScopeUpdate": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "nullable": true
+          },
+          "area": {
+            "title": "Area",
+            "type": "string",
+            "nullable": true
+          },
+          "repo_folder": {
+            "title": "Repo Folder",
+            "type": "string",
+            "nullable": true
+          },
+          "owner_team": {
+            "title": "Owner Team",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_qa_epic_key": {
+            "title": "Jira Qa Epic Key",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_component": {
+            "title": "Jira Component",
+            "type": "string",
+            "nullable": true
+          },
+          "test_object": {
+            "title": "Test Object",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "TlScopeUpdate"
+      },
+      "TlStepPhraseOut": {
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "enum": [
+              "given",
+              "when",
+              "then"
+            ],
+            "title": "Keyword"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "occurrences": {
+            "type": "integer",
+            "title": "Occurrences"
+          },
+          "implemented": {
+            "type": "boolean",
+            "title": "Implemented"
+          }
+        },
+        "type": "object",
+        "required": [
+          "keyword",
+          "text",
+          "occurrences",
+          "implemented"
+        ],
+        "title": "TlStepPhraseOut"
+      },
+      "TlSyncDiff": {
+        "properties": {
+          "added": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Added",
+            "default": []
+          },
+          "changed": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Changed",
+            "default": []
+          },
+          "removed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Removed",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "TlSyncDiff"
+      },
+      "TlSyncOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "test_object_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Test Object Id"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "acknowledged_at": {
+            "title": "Acknowledged At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "diff": {
+            "$ref": "#/components/schemas/TlSyncDiff"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "test_object_id",
+          "actor",
+          "created_at",
+          "diff"
+        ],
+        "title": "TlSyncOut"
+      },
+      "TlSyncRequest": {
+        "properties": {
+          "actor_email": {
+            "title": "Actor Email",
+            "type": "string",
+            "nullable": true
+          },
+          "initiative": {
+            "title": "Initiative",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "TlSyncRequest"
+      },
+      "TlTagCleanup": {
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/TlTagCleanupRow"
+            },
+            "type": "array",
+            "title": "Rows",
+            "default": []
+          },
+          "proposed_test_type": {
+            "title": "Proposed Test Type",
+            "type": "string",
+            "enum": [
+              "integration",
+              "e2e",
+              "api"
+            ],
+            "nullable": true
+          },
+          "conflict": {
+            "title": "Conflict",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "TlTagCleanup"
+      },
+      "TlTagCleanupApply": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email"
+        ],
+        "title": "TlTagCleanupApply"
+      },
+      "TlTagCleanupRow": {
+        "properties": {
+          "scenario_tag": {
+            "type": "string",
+            "title": "Scenario Tag"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenario_tag",
+          "tags"
+        ],
+        "title": "TlTagCleanupRow",
+        "description": "A scenario that carries test-type tags (they belong to the file)."
+      },
+      "TlTestObjectOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "scope_count": {
+            "type": "integer",
+            "title": "Scope Count",
+            "default": 0
+          },
+          "reference_env": {
+            "title": "Reference Env",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "TlTestObjectOut",
+        "description": "A component under test: `id` is None while no scope or requirement uses it yet."
+      },
+      "TlTestObjectPatch": {
+        "properties": {
+          "reference_env": {
+            "title": "Reference Env",
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "TlTestObjectPatch",
+        "description": "Only the fields sent are changed. `name` must be a candidate; if a test object with that\nname already exists the two are merged."
+      },
+      "TlTraceCard": {
+        "properties": {
+          "test_object_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Test Object Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "initiatives": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Initiatives",
+            "default": []
+          },
+          "brd_count": {
+            "type": "integer",
+            "title": "Brd Count"
+          },
+          "srs_count": {
+            "type": "integer",
+            "title": "Srs Count"
+          },
+          "readiness": {
+            "title": "Readiness",
+            "type": "number",
+            "nullable": true
+          },
+          "by_importance": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TlImportanceCount"
+            },
+            "type": "object",
+            "title": "By Importance",
+            "default": {}
+          },
+          "test_types": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Test Types",
+            "default": {}
+          },
+          "radar_count": {
+            "type": "integer",
+            "title": "Radar Count",
+            "default": 0
+          },
+          "unacknowledged_sync": {
+            "type": "boolean",
+            "title": "Unacknowledged Sync",
+            "default": false
+          },
+          "env": {
+            "title": "Env",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_object_id",
+          "name",
+          "brd_count",
+          "srs_count"
+        ],
+        "title": "TlTraceCard",
+        "description": "One card per test object."
+      },
+      "TlTraceDetail": {
+        "properties": {
+          "test_object_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Test Object Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "initiatives": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Initiatives",
+            "default": []
+          },
+          "brd_count": {
+            "type": "integer",
+            "title": "Brd Count"
+          },
+          "srs_count": {
+            "type": "integer",
+            "title": "Srs Count"
+          },
+          "readiness": {
+            "title": "Readiness",
+            "type": "number",
+            "nullable": true
+          },
+          "by_importance": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TlImportanceCount"
+            },
+            "type": "object",
+            "title": "By Importance",
+            "default": {}
+          },
+          "test_types": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Test Types",
+            "default": {}
+          },
+          "radar_count": {
+            "type": "integer",
+            "title": "Radar Count",
+            "default": 0
+          },
+          "unacknowledged_sync": {
+            "type": "boolean",
+            "title": "Unacknowledged Sync",
+            "default": false
+          },
+          "env": {
+            "title": "Env",
+            "type": "string",
+            "nullable": true
+          },
+          "reference_env": {
+            "title": "Reference Env",
+            "type": "string",
+            "nullable": true
+          },
+          "initiative_summaries": {
+            "items": {
+              "$ref": "#/components/schemas/TlInitiativeSummary"
+            },
+            "type": "array",
+            "title": "Initiative Summaries",
+            "default": []
+          },
+          "contributing_scopes": {
+            "items": {
+              "$ref": "#/components/schemas/TlContributingScope"
+            },
+            "type": "array",
+            "title": "Contributing Scopes",
+            "default": []
+          },
+          "environments_available": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Environments Available",
+            "default": []
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/TlDocumentOut"
+            },
+            "type": "array",
+            "title": "Documents",
+            "default": []
+          },
+          "last_sync": {
+            "$ref": "#/components/schemas/TlSyncOut",
+            "nullable": true
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/TlTraceRequirement"
+            },
+            "type": "array",
+            "title": "Requirements",
+            "default": []
+          },
+          "radar": {
+            "items": {
+              "$ref": "#/components/schemas/TlRadarFinding"
+            },
+            "type": "array",
+            "title": "Radar",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_object_id",
+          "name",
+          "brd_count",
+          "srs_count"
+        ],
+        "title": "TlTraceDetail"
+      },
+      "TlTraceExternal": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "run_at": {
+            "title": "Run At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "TlTraceExternal"
+      },
+      "TlTraceRequirement": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "test_object_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Test Object Id"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brd",
+              "srs"
+            ],
+            "title": "Kind"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "initiative": {
+            "title": "Initiative",
+            "type": "string",
+            "nullable": true
+          },
+          "doc_ref": {
+            "title": "Doc Ref",
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "must",
+              "should",
+              "could",
+              "wont"
+            ],
+            "title": "Importance"
+          },
+          "req_type": {
+            "title": "Req Type",
+            "type": "string",
+            "nullable": true
+          },
+          "jira_issue": {
+            "title": "Jira Issue",
+            "type": "string",
+            "nullable": true
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "document",
+              "manual"
+            ],
+            "title": "Origin"
+          },
+          "doc_state": {
+            "title": "Doc State",
+            "type": "string",
+            "enum": [
+              "in_sync",
+              "changed",
+              "missing_in_document"
+            ],
+            "nullable": true
+          },
+          "testable": {
+            "type": "boolean",
+            "title": "Testable"
+          },
+          "waiver_reason": {
+            "title": "Waiver Reason",
+            "type": "string",
+            "nullable": true
+          },
+          "review_needed": {
+            "type": "boolean",
+            "title": "Review Needed"
+          },
+          "nonstandard_code": {
+            "type": "boolean",
+            "title": "Nonstandard Code",
+            "default": false
+          },
+          "brd_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Brd Ids",
+            "default": []
+          },
+          "srs_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Srs Ids",
+            "default": []
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "none",
+              "planned",
+              "hollow",
+              "covered"
+            ],
+            "title": "Coverage",
+            "default": "none"
+          },
+          "env_states": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Env States",
+            "default": {}
+          },
+          "test_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Test Types",
+            "default": []
+          },
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/TlTraceScenario"
+            },
+            "type": "array",
+            "title": "Scenarios",
+            "default": []
+          },
+          "result": {
+            "$ref": "#/components/schemas/TlTraceResult"
+          },
+          "srs_covered": {
+            "title": "Srs Covered",
+            "type": "integer",
+            "nullable": true
+          },
+          "srs_total": {
+            "title": "Srs Total",
+            "type": "integer",
+            "nullable": true
+          },
+          "brd_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Brd Codes",
+            "default": []
+          },
+          "srs_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Srs Codes",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "test_object_id",
+          "kind",
+          "code",
+          "title",
+          "description",
+          "notes",
+          "importance",
+          "origin",
+          "testable",
+          "review_needed",
+          "result"
+        ],
+        "title": "TlTraceRequirement"
+      },
+      "TlTraceResult": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "green",
+              "amber",
+              "red",
+              "grey"
+            ],
+            "title": "State"
+          },
+          "satisfaction": {
+            "title": "Satisfaction",
+            "type": "number",
+            "nullable": true
+          },
+          "passed": {
+            "type": "integer",
+            "title": "Passed",
+            "default": 0
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "default": 0
+          },
+          "external": {
+            "items": {
+              "$ref": "#/components/schemas/TlTraceExternal"
+            },
+            "type": "array",
+            "title": "External",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "TlTraceResult"
+      },
+      "TlTraceScenario": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Scenario Id"
+          },
+          "scenario_tag": {
+            "type": "string",
+            "title": "Scenario Tag"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "feature_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Feature Id"
+          },
+          "feature_code": {
+            "type": "string",
+            "title": "Feature Code"
+          },
+          "feature_title": {
+            "type": "string",
+            "title": "Feature Title"
+          },
+          "feature_status": {
+            "type": "string",
+            "title": "Feature Status"
+          },
+          "test_type": {
+            "title": "Test Type",
+            "type": "string",
+            "nullable": true
+          },
+          "status_tag": {
+            "type": "string",
+            "title": "Status Tag"
+          },
+          "flaky": {
+            "type": "boolean",
+            "title": "Flaky",
+            "default": false
+          },
+          "published": {
+            "type": "boolean",
+            "title": "Published"
+          },
+          "result": {
+            "title": "Result",
+            "type": "string",
+            "nullable": true
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "run_at": {
+            "title": "Run At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "allure_url": {
+            "title": "Allure Url",
+            "type": "string",
+            "nullable": true
+          },
+          "via_srs": {
+            "title": "Via Srs",
+            "type": "string",
+            "nullable": true
+          },
+          "scope_code": {
+            "title": "Scope Code",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "scenario_tag",
+          "title",
+          "feature_id",
+          "feature_code",
+          "feature_title",
+          "feature_status",
+          "status_tag",
+          "published"
+        ],
+        "title": "TlTraceScenario"
+      },
+      "TlTransitionAction": {
+        "type": "string",
+        "enum": [
+          "submit",
+          "approve",
+          "request_changes",
+          "reopen",
+          "withdraw_approval",
+          "withdraw"
+        ],
+        "title": "TlTransitionAction"
+      },
+      "TlTransitionOut": {
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/TlTransitionAction"
+          },
+          "allowed": {
+            "type": "boolean",
+            "title": "Allowed"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "allowed"
+        ],
+        "title": "TlTransitionOut"
+      },
+      "TlTransitionRequest": {
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/TlTransitionAction"
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string",
+            "nullable": true
+          },
+          "branch_name": {
+            "title": "Branch Name",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "actor_email"
+        ],
+        "title": "TlTransitionRequest"
+      },
+      "TlVersionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "feature_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Feature Id"
+          },
+          "revision_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Revision Id"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "snapshot": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Snapshot"
+          },
+          "commit_sha": {
+            "title": "Commit Sha",
+            "type": "string",
+            "nullable": true
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "feature_id",
+          "revision_id",
+          "origin",
+          "snapshot",
+          "actor",
+          "created_at"
+        ],
+        "title": "TlVersionOut"
+      },
+      "TlWaive": {
+        "properties": {
+          "testable": {
+            "type": "boolean",
+            "title": "Testable"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "testable"
+        ],
+        "title": "TlWaive"
       },
       "TrendWeek": {
         "properties": {
@@ -8906,6 +23630,33 @@
           "phase"
         ],
         "title": "TypeCount"
+      },
+      "UpdateNrtsObject": {
+        "properties": {
+          "test_suite": {
+            "$ref": "#/components/schemas/TestSuiteOut",
+            "nullable": true
+          },
+          "test_runs": {
+            "title": "Test Runs",
+            "items": {
+              "$ref": "#/components/schemas/TestRunOut",
+              "nullable": true
+            },
+            "type": "array",
+            "nullable": true
+          },
+          "scenarios": {
+            "title": "Scenarios",
+            "items": {
+              "$ref": "#/components/schemas/TestExecutionOut"
+            },
+            "type": "array",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "UpdateNrtsObject"
       },
       "UserListResponse": {
         "properties": {
@@ -9024,6 +23775,66 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VersionOut": {
+        "properties": {
+          "product_key": {
+            "type": "string",
+            "title": "Product Key"
+          },
+          "env": {
+            "type": "string",
+            "enum": [
+              "DEV",
+              "UAT",
+              "PROD"
+            ],
+            "title": "Env"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "read_status": {
+            "type": "string",
+            "title": "Read Status"
+          },
+          "error_detail": {
+            "title": "Error Detail",
+            "type": "string",
+            "nullable": true
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Checked At"
+          },
+          "last_ok_at": {
+            "title": "Last Ok At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "version_since": {
+            "title": "Version Since",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "product_key",
+          "env",
+          "version",
+          "read_status",
+          "error_detail",
+          "checked_at",
+          "last_ok_at",
+          "version_since"
+        ],
+        "title": "VersionOut",
+        "description": "Last known version of an application in one environment (from ``sp_version_state``).\n\n``version`` is the last good read: it is kept when a later read fails, so callers\nshould also look at ``read_status`` and ``checked_at`` to judge how fresh it is."
       }
     }
   }
