@@ -189,10 +189,10 @@ resource "azurerm_data_factory_trigger_schedule" "pipeline_lifecycle_management_
   pipeline_name   = azapi_resource.pipeline_lifecycle_management.name
 
   activated = var.gpd_lifecycle_management_schedule_activated
-  interval  = 1
-  frequency = "Day"
+  interval  = 12
+  frequency = "Hour"
 
-  start_time = "2026-12-10T20:00:00Z"
+  start_time = "2026-12-12T02:00:00Z"
   time_zone  = "W. Europe Standard Time"
 
   pipeline_parameters = {
