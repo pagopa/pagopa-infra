@@ -13,7 +13,7 @@ resource "azurerm_monitor_scheduled_query_rules_alert" "opex_pagopa-gpd-payments
 
   data_source_id = data.azurerm_api_management.apim.id
   description    = "Response time for /gpd-payments/api is less than or equal to 1.5s - https://portal.azure.com/?l=en.en-us#@pagopait.onmicrosoft.com/dashboard/arm/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourcegroups/dashboards/providers/microsoft.portal/dashboards/pagopa-p-opex_pagopa-gpd-payments"
-  enabled        = true
+  enabled        = false
   query = (<<-QUERY
 let threshold = 1500;
 AzureDiagnostics
@@ -84,7 +84,7 @@ resource "azurerm_monitor_scheduled_query_rules_alert" "opex_pagopa-gpd-payments
 
   data_source_id = data.azurerm_api_management.apim.id
   description    = "Response time for /gpd/payments-receipts-service is less than or equal to 1.5s - https://portal.azure.com/?l=en.en-us#@pagopait.onmicrosoft.com/dashboard/arm/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourcegroups/dashboards/providers/microsoft.portal/dashboards/pagopa-p-opex_pagopa-gpd-payments"
-  enabled        = true
+  enabled        = false
   query = (<<-QUERY
 let threshold = 1500;
 AzureDiagnostics
