@@ -56,6 +56,10 @@ module "gh_runner_job" {
       short_name : "node-tech-supp"
     },
     {
+      name : "pagopa-node-sentinel",
+      short_name : "node-sentinel"
+    },
+    {
       name : "pagopa-mbd"
       short_name : "mbd"
     },
