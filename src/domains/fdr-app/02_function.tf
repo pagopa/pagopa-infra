@@ -37,14 +37,14 @@ resource "azurerm_resource_group" "reporting_fdr_rg" {
 # Subnet to host reporting-fdr function
 module "reporting_fdr_function_snet" {
   count  = var.cidr_subnet_reporting_fdr != null ? 1 : 0
-  source = "./.terraform/modules/__v3__/subnet"
+  source = "./.terraform/modules/__v4__/subnet"
 
-  name                                      = "${local.product}-reporting-fdr-snet"
-  address_prefixes                          = var.cidr_subnet_reporting_fdr
-  resource_group_name                       = data.azurerm_resource_group.rg_vnet.name
-  virtual_network_name                      = data.azurerm_virtual_network.vnet.name
-  private_endpoint_network_policies_enabled = var.private_endpoint_network_policies_enabled
-  service_endpoints                         = ["Microsoft.Storage"]
+  name                              = "${local.product}-reporting-fdr-snet"
+  address_prefixes                  = var.cidr_subnet_reporting_fdr
+  resource_group_name               = data.azurerm_resource_group.rg_vnet.name
+  virtual_network_name              = data.azurerm_virtual_network.vnet.name
+  private_endpoint_network_policies = var.private_endpoint_network_policies_enabled
+  service_endpoints                 = ["Microsoft.Storage"]
   delegation = {
     name = "default"
     service_delegation = {
@@ -55,19 +55,21 @@ module "reporting_fdr_function_snet" {
 }
 
 module "reporting_fdr_function" {
-  source = "./.terraform/modules/__v3__/function_app"
+  source = "./.terraform/modules/__v4__/function_app"
 
-  resource_group_name = azurerm_resource_group.reporting_fdr_rg.name
-  name                = "${local.product}-fn-reportingfdr"
-  location            = var.location
-  health_check_path   = "/api/info"
-  subnet_id           = module.reporting_fdr_function_snet[0].id
+  app_service_plan_type = "internal"
+  resource_group_name   = azurerm_resource_group.reporting_fdr_rg.name
+  name                  = "${local.product}-fn-reportingfdr"
+  location              = var.location
+  health_check_path     = "/api/info"
+  subnet_id             = module.reporting_fdr_function_snet[0].id
   # runtime_version fn app is ~3 only in production (temporarily)
   runtime_version                          = var.fn_app_runtime_version
   always_on                                = var.reporting_fdr_function_always_on
   application_insights_instrumentation_key = data.azurerm_application_insights.application_insights.instrumentation_key
 
   app_service_plan_info = var.app_service_plan_info
+  minimum_tls_version   = "1.2"
 
   # Storage account
   storage_account_info = var.reporting_fdr_storage_account_info
@@ -93,22 +95,20 @@ module "reporting_fdr_function" {
 module "reporting_fdr_function_slot_staging" {
   count = var.env_short == "p" ? 1 : 0
 
-  source = "./.terraform/modules/__v3__/function_app_slot"
+  source = "./.terraform/modules/__v4__/function_app_slot"
 
-  app_service_plan_id                      = module.reporting_fdr_function.app_service_plan_id
   function_app_id                          = module.reporting_fdr_function.id
   storage_account_name                     = module.reporting_fdr_function.storage_account_name
-  storage_account_access_key               = module.reporting_fdr_function.storage_account.primary_access_key
   name                                     = "staging"
   resource_group_name                      = azurerm_resource_group.reporting_fdr_rg.name
   location                                 = var.location
   application_insights_instrumentation_key = data.azurerm_application_insights.application_insights.instrumentation_key
 
-  always_on         = var.reporting_fdr_function_always_on
-  health_check_path = "/info"
-  runtime_version   = var.fn_app_runtime_version
+  always_on           = var.reporting_fdr_function_always_on
+  health_check_path   = "/info"
+  runtime_version     = var.fn_app_runtime_version
+  minimum_tls_version = "1.2"
 
-  # App settings
   app_settings = local.app_settings
 
   docker = {
