@@ -991,6 +991,93 @@
         }
       }
     },
+    "/api/v1/pagopa-in-numeri": {
+      "get": {
+        "tags": [
+          "pagopa-in-numeri"
+        ],
+        "summary": "Get Pagopa Numbers",
+        "description": "All datasets, keyed by query-data-id, with the freshness of each domain.",
+        "operationId": "get_pagopa_numbers_api_v1_pagopa_in_numeri_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PbtnSnapshotOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pagopa-in-numeri/datasets/{query_data_id}": {
+      "get": {
+        "tags": [
+          "pagopa-in-numeri"
+        ],
+        "summary": "Get Pagopa Numbers Dataset",
+        "operationId": "get_pagopa_numbers_dataset_api_v1_pagopa_in_numeri_datasets__query_data_id__get",
+        "parameters": [
+          {
+            "name": "query_data_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,128}$",
+              "title": "Query Data Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PbtnDatasetOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pagopa-in-numeri/refresh": {
+      "post": {
+        "tags": [
+          "pagopa-in-numeri"
+        ],
+        "summary": "Refresh Pagopa Numbers",
+        "description": "Reloads the files now, without waiting for the cache to expire.",
+        "operationId": "refresh_pagopa_numbers_api_v1_pagopa_in_numeri_refresh_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PbtnSnapshotOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/sanp-health/reports": {
       "get": {
         "tags": [
@@ -16647,6 +16734,110 @@
           "text"
         ],
         "title": "ParseResponse"
+      },
+      "PbtnDatasetOut": {
+        "properties": {
+          "query_data_id": {
+            "type": "string",
+            "title": "Query Data Id"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "sql": {
+            "title": "Sql",
+            "type": "string",
+            "nullable": true
+          },
+          "rows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "has_data": {
+            "type": "boolean",
+            "title": "Has Data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query_data_id",
+          "domain",
+          "sql",
+          "rows",
+          "has_data"
+        ],
+        "title": "PbtnDatasetOut"
+      },
+      "PbtnDomainStatusOut": {
+        "properties": {
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "data_updated_at": {
+            "title": "Data Updated At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "error": {
+            "title": "Error",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "domain",
+          "ok",
+          "stale",
+          "data_updated_at",
+          "error"
+        ],
+        "title": "PbtnDomainStatusOut"
+      },
+      "PbtnSnapshotOut": {
+        "properties": {
+          "fetched_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fetched At"
+          },
+          "domains": {
+            "items": {
+              "$ref": "#/components/schemas/PbtnDomainStatusOut"
+            },
+            "type": "array",
+            "title": "Domains"
+          },
+          "datasets": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PbtnDatasetOut"
+            },
+            "type": "object",
+            "title": "Datasets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fetched_at",
+          "domains",
+          "datasets"
+        ],
+        "title": "PbtnSnapshotOut"
       },
       "PendingRunsOut": {
         "properties": {
