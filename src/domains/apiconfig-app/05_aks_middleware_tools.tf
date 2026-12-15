@@ -1,7 +1,6 @@
 module "aks_middleware" {
   source = "../../aks_middleware"
 
-  https_endpoint                                            = local.apiconfig_core_locals.hostname
   namespace                                                 = kubernetes_namespace.namespace.metadata[0].name
   location_string                                           = var.location_string
   kv_secret_name_for_application_insights_connection_string = "ai-${var.env_short}-connection-string"
@@ -13,6 +12,25 @@ module "aks_middleware" {
 
   workload_identity_service_account_name = module.workload_identity_configuration.workload_identity_service_account_name
   workload_identity_client_id            = module.workload_identity_configuration.workload_identity_client_id
+
+  certificates = merge({
+    nginx = {
+      https_endpoint     = local.nginx_hostname
+      alert_name         = local.nginx_hostname
+      alert_enabled      = true
+      helm_chart_present = true
+    }
+    },
+    var.env != "prod" ? {
+      haproxy = {
+        https_endpoint     = local.haproxy_hostname
+        alert_name         = local.haproxy_hostname
+        alert_enabled      = true
+        helm_chart_present = true
+      }
+    } : {}
+  )
+
 
   depends_on = [module.workload_identity_configuration]
 }

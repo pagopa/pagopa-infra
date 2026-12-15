@@ -6,7 +6,7 @@ resource "azurerm_resource_group" "sec_rg" {
 }
 
 module "key_vault" {
-  source = "git::https://github.com/pagopa/terraform-azurerm-v3.git//key_vault?ref=v8.22.0"
+  source = "./.terraform/modules/__v4__/key_vault"
 
   name                       = "${local.product}-${var.location_short}-${var.domain}-kv"
   location                   = azurerm_resource_group.sec_rg.location
@@ -74,7 +74,7 @@ resource "azurerm_key_vault_access_policy" "adgroup_externals_policy" {
 # create json letsencrypt inside kv
 # requierd: Docker
 module "letsencrypt_printit" {
-  source = "git::https://github.com/pagopa/terraform-azurerm-v3.git///letsencrypt_credential?ref=v8.22.0"
+  source = "./.terraform/modules/__v4__/letsencrypt_credential"
 
   prefix            = var.prefix
   env               = var.env_short
