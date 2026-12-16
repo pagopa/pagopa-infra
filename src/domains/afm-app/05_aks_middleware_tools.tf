@@ -38,6 +38,21 @@ module "cert_mounter" {
   workload_identity_client_id            = module.workload_identity_configuration.workload_identity_client_id
 }
 
+module "cert_mounter_haproxy" {
+  count = var.env != "prod" ? 1 : 0
+
+  depends_on                             = [module.workload_identity_configuration]
+  source                                 = "./.terraform/modules/__v3__/cert_mounter"
+  namespace                              = var.domain
+  helm_release_name                      = "cert-mounter-haproxy"
+  certificate_name                       = replace(local.haproxy_afm_hostname, ".", "-")
+  kv_name                                = data.azurerm_key_vault.kv.name
+  tenant_id                              = data.azurerm_subscription.current.tenant_id
+  workload_identity_enabled              = true
+  workload_identity_service_account_name = module.workload_identity_configuration.workload_identity_service_account_name
+  workload_identity_client_id            = module.workload_identity_configuration.workload_identity_client_id
+}
+
 resource "helm_release" "reloader" {
   name       = "reloader"
   repository = "https://stakater.github.io/stakater-charts"
