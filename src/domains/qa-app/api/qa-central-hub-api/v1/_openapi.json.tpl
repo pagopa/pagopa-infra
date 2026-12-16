@@ -16797,6 +16797,11 @@
             "title": "Error",
             "type": "string",
             "nullable": true
+          },
+          "missing": {
+            "type": "boolean",
+            "title": "Missing",
+            "default": false
           }
         },
         "type": "object",
