@@ -8,7 +8,6 @@ location_itn       = "italynorth"
 location_itn_short = "itn"
 instance           = "dev"
 
-
 ### External resources
 
 monitor_resource_group_name                 = "pagopa-d-monitor-rg"
@@ -88,9 +87,10 @@ cidr_subnet_pg_flex_dbms = ["10.1.141.0/24"]
 
 # CosmosDb GPD payments
 cosmos_gpd_payments_db_params = {
-  kind         = "GlobalDocumentDB"
-  capabilities = ["EnableTable"]
-  offer_type   = "Standard"
+  burst_capacity_enabled = false
+  kind                   = "GlobalDocumentDB"
+  capabilities           = ["EnableTable"]
+  offer_type             = "Standard"
   consistency_policy = {
     consistency_level       = "Strong"
     max_interval_in_seconds = 300
@@ -193,3 +193,5 @@ pgflex_storico_params = {
   max_worker_processes                   = 16
   storage_mb                             = 32768
 }
+
+gpd_lifecycle_management_schedule_activated = true

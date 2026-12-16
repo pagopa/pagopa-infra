@@ -8,7 +8,6 @@ location_itn       = "italynorth"
 location_itn_short = "itn"
 instance           = "prod"
 
-
 ### External resources
 
 monitor_resource_group_name                 = "pagopa-p-monitor-rg"
@@ -50,7 +49,7 @@ cosmos_gps_db_params = {
   backup_continuous_enabled = true
 }
 
-gpd_upload_status_throughput = 10000
+gpd_upload_status_throughput = 20000
 gpd_upload_status_ttl        = 7776000 // 90 days
 
 gpd_reconciliation_runs_throughput    = 1000
@@ -91,7 +90,7 @@ pgres_flex_params = {
 cidr_subnet_gps_cosmosdb = ["10.1.149.0/24"]
 cidr_subnet_pg_flex_dbms = ["10.1.141.0/24"]
 
-# CosmosDb GPD payments
+# CosmosDB-Tables-GPD-Payments
 cosmos_gpd_payments_db_params = {
   kind         = "GlobalDocumentDB"
   capabilities = ["EnableTable"]
@@ -101,6 +100,7 @@ cosmos_gpd_payments_db_params = {
     max_interval_in_seconds = 300
     max_staleness_prefix    = 100000
   }
+  burst_capacity_enabled           = true
   server_version                   = "4.0"
   main_geo_location_zone_redundant = true
   enable_free_tier                 = false
@@ -118,7 +118,7 @@ cosmos_gpd_payments_db_params = {
 
   payments_receipts_table = {
     autoscale  = true
-    throughput = 6000
+    throughput = 8000
   }
 
   payments_pp_table = {
@@ -238,3 +238,5 @@ pgflex_storico_params = {
   max_worker_processes                   = 16
   storage_mb                             = 1048576
 }
+
+gpd_lifecycle_management_schedule_activated = true

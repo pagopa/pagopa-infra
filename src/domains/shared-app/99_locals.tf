@@ -46,6 +46,7 @@ locals {
 
   apim_hostname               = "api.${var.apim_dns_zone_prefix}.${var.external_domain}"
   shared_hostname             = var.env == "prod" ? "weuprod.shared.internal.platform.pagopa.it" : "weu${var.env}.shared.internal.${var.env}.platform.pagopa.it"
+  shared_haproxy_hostname     = var.env == "prod" ? "haproxy.shared.internal.platform.pagopa.it" : "haproxy.shared.internal.${var.env}.platform.pagopa.it"
   searchtransactions_hostname = var.env == "prod" ? "weuprod.bizevents.internal.platform.pagopa.it" : "weu${var.env}.bizevents.internal.${var.env}.platform.pagopa.it"
   cie_search_segragation_code = var.env == "dev" ? "" : "399"
 

@@ -4,11 +4,11 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "<= 3.116.0"
+      version = "~> 4.16"
     }
     azuread = {
       source  = "hashicorp/azuread"
-      version = "2.30.0"
+      version = "~> 3.1.0"
     }
     github = {
       source  = "integrations/github"
@@ -16,7 +16,7 @@ terraform {
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "<= 2.30.0"
+      version = "<= 2.33.0"
     }
     helm = {
       source  = "hashicorp/helm"
@@ -49,8 +49,8 @@ provider "helm" {
   }
 }
 
-module "__v3__" {
-  # v8.103.0
-  source = "git::https://github.com/pagopa/terraform-azurerm-v3?ref=d0a0b3a81963169bdc974f79eba31e41e918e63d"
+module "__v4__" {
+  # 9.10.1
+  source = "git::https://github.com/pagopa/terraform-azurerm-v4?ref=84274ba6f123ea491169c3d1929f66bb421dff92"
 }
 
