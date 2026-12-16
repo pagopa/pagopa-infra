@@ -10,6 +10,8 @@ resource "azurerm_stream_analytics_job" "biz_send_filter_stream" {
   streaming_units                          = 1
 
   # Flat output: UDFs cannot return records and the query language cannot build nested ones
+  # eventId duplicates id because it is used as output property column, which is removed from the payload
+  # Model 1 payments have no noticeNumber and cannot be handled by SEND, so they are filtered out
   transformation_query = <<QUERY
 SELECT
   CAST(e.debtorPosition.modelType AS nvarchar(max)) AS modelType,
@@ -26,9 +28,11 @@ SELECT
   CAST(e.paymentInfo.amount AS nvarchar(max)) AS amount,
   CAST(e.paymentInfo.fee AS nvarchar(max)) AS fee,
   e.id AS id,
-  COALESCE(e.timestamp, DATEDIFF(millisecond, CAST('1970-01-01T00:00:00Z' AS datetime), e.EventEnqueuedUtcTime)) AS timestamp
+  COALESCE(e.timestamp, DATEDIFF(millisecond, CAST('1970-01-01T00:00:00Z' AS datetime), e.EventEnqueuedUtcTime)) AS timestamp,
+  e.id AS eventId
 INTO [evh-tx-stream-send-filter]
 FROM [evh-rx-stream-send-filter] e
+WHERE e.debtorPosition.noticeNumber IS NOT NULL
 QUERY
 
   tags = module.tag_config.tags
@@ -62,6 +66,10 @@ resource "azurerm_stream_analytics_output_eventhub" "biz_send_filter_stream_out"
   servicebus_namespace      = data.azurerm_eventhub_authorization_rule.pagopa-evh-ns03_nodo-dei-pagamenti-biz-evt-send_pagopa-biz-evt-tx-send-filter.namespace_name
   shared_access_policy_name = data.azurerm_eventhub_authorization_rule.pagopa-evh-ns03_nodo-dei-pagamenti-biz-evt-send_pagopa-biz-evt-tx-send-filter.name
   shared_access_policy_key  = data.azurerm_eventhub_authorization_rule.pagopa-evh-ns03_nodo-dei-pagamenti-biz-evt-send_pagopa-biz-evt-tx-send-filter.primary_key
+
+  # Input and output hubs have aligned partitions, so Stream Analytics would pack several events in a single message.
+  # Setting a property column forces one event per message.
+  property_columns = ["eventId"]
 
   serialization {
     type     = "Json"
