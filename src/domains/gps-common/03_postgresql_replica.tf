@@ -39,6 +39,8 @@ module "postgresql_gpd_itn_replica_spoke_db" {
 
   diagnostic_settings_enabled = false
 
+  auto_grow_enabled = var.pgres_flex_params.auto_grow_enabled
+
   max_connections    = var.pgres_flex_params.max_connections
   max_worker_process = var.pgres_flex_params.max_worker_process
 
