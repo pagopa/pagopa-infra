@@ -285,3 +285,50 @@ resource "azurerm_monitor_metric_alert" "pipeline_lifecycle_script_execution_del
   }
 }
 
+import {
+  to = azurerm_monitor_data_collection_rule.apim_app_dependencies
+  id = "/subscriptions/${data.azurerm_subscription.current.subscription_id}/resourceGroups/${var.monitor_resource_group_name}/providers/Microsoft.Insights/dataCollectionRules/${var.prefix}-${var.env_short}-${var.location_short}-core-dcr"
+}
+
+resource "azurerm_monitor_data_collection_rule" "apim_app_dependencies" {
+  name                = "${var.prefix}-${var.env_short}-${var.location_short}-core-dcr"
+  resource_group_name = var.monitor_resource_group_name
+  location            = var.location
+  kind                = "WorkspaceTransforms"
+
+  destinations {
+    log_analytics {
+      workspace_resource_id = data.azurerm_log_analytics_workspace.log_analytics.id
+      name                  = "${var.prefix}-${var.env_short}-${var.location_short}-core-dcr"
+    }
+  }
+
+  data_flow {
+    streams       = ["Microsoft-Table-AppDependencies"]
+    destinations  = ["${var.prefix}-${var.env_short}-${var.location_short}-core-dcr"]
+    transform_kql = <<-KQL
+      source
+      | where not(
+          AppRoleName == "${local.product}-apim West Europe"
+          and Success == true
+          and OperationName in (
+            "${var.env_short}-api-gpd-api-v2;rev=1 - createMultiplePositions",
+            "${var.env_short}-api-gpd-api-v2;rev=1 - updateMultiplePositions",
+            "${var.env_short}-api-gpd-api-v2;rev=1 - reportTransfer",
+            "${var.env_short}-api-gpd-payments-soap-api;rev=1 - 648084deed366019b015f1b8",
+            "${var.env_short}-api-gpd-api-v1;rev=1 - payPaymentOption",
+            "${var.prefix}-${var.env_short}-debt-positions-service-api-v1;rev=1 - deletePosition",
+            "${var.prefix}-${var.env_short}-checkout-ec-api-v1;rev=1 - PostCarts",
+            "${var.prefix}-${var.env_short}-${var.location_short}-ecommerce-ecommerce-io-api-v2;rev=1 - getUserLastPaymentMethodUsed",
+            "${var.prefix}-${var.env_short}-${var.location_short}-ecommerce-ecommerce-checkout-api-v1;rev=1 - getPaymentRequestInfo",
+            "GenerateCartReceiptProcess",
+            "${var.prefix}-${var.env_short}-debt-positions-for-aca-service-api-v1;rev=1 - getOrganizationDebtPositionByIUPD",
+            "${var.prefix}-${var.env_short}-${var.location_short}-fdr-fdr-service-api-psp-v1;rev=1 - IPspsController_deleteExistingFlow"
+            "pagopa-${var.env_short}-weu-aca-api-v1;rev=1 - newDebtPosition"
+          )
+        )
+    KQL
+  }
+
+
+}
