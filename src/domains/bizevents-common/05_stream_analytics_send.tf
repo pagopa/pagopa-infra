@@ -30,6 +30,7 @@ SELECT
   COALESCE(e.timestamp, DATEDIFF(millisecond, CAST('1970-01-01T00:00:00Z' AS datetime), e.EventEnqueuedUtcTime)) AS timestamp
 INTO [evh-tx-stream-send-filter]
 FROM [evh-rx-stream-send-filter] e
+WHERE e.debtorPosition.noticeNumber IS NOT NULL
 QUERY
 
   tags = module.tag_config.tags
