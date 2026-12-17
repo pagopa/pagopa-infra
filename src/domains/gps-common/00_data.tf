@@ -97,6 +97,40 @@ data "azurerm_log_analytics_workspace" "log_analytics" {
   resource_group_name = var.log_analytics_workspace_resource_group_name
 }
 
+resource "azurerm_monitor_data_collection_rule" "apim_app_dependencies" {
+  name                = "${local.project}-appdependencies-dcr"
+  resource_group_name = var.monitor_resource_group_name
+  location            = var.location
+  kind                = "WorkspaceTransforms"
+
+  destinations {
+    log_analytics {
+      workspace_resource_id = data.azurerm_log_analytics_workspace.log_analytics.id
+      name                  = "${local.project}-appdependencies-dcr"
+    }
+  }
+
+  data_flow {
+    streams       = ["Microsoft-Table-AppDependencies"]
+    destinations  = ["${local.project}-appdependencies-dcr"]
+    transform_kql = <<-KQL
+      source
+      | where not(coalesce(
+          AppRoleName == "${local.product}-apim West Europe"
+          and Success == true
+          and OperationName in (
+            "${var.env_short}-api-gpd-api-v2;rev=1 - createMultiplePositions",
+            "${var.env_short}-api-gpd-api-v2;rev=1 - updateMultiplePositions",
+            "${var.env_short}-api-gpd-api-v2;rev=1 - reportTransfer",
+            "${var.env_short}-api-gpd-payments-soap-api;rev=1 - 648084deed366019b015f1b8",
+            "${var.env_short}-api-gpd-api-v1;rev=1 - payPaymentOption"
+          ),
+          false
+        ))
+    KQL
+  }
+}
+
 data "azurerm_application_insights" "application_insights" {
   name                = var.application_insights_name
   resource_group_name = var.monitor_resource_group_name
