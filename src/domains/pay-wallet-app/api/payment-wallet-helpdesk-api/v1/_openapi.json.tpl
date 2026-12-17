@@ -168,71 +168,6 @@
         }
       }
     },
-    "/helpdesk/wallets/{walletId}/deactivationRetryCount": {
-      "patch": {
-        "operationId": "resetWalletDeactivationRetryCount",
-        "tags": [
-          "helpdesk"
-        ],
-        "summary": "Reset the wallet contract deactivation retry counter",
-        "description": "Set deactivationRetryCount to zero on an existing wallet, regardless of\nits status. A missing counter is initialized to zero. Repeated requests\nsucceed even when the counter is already zero. No other wallet fields\nor DLQ entries are changed, and no deactivation attempt is triggered\ndirectly by this operation.",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "walletId",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/WalletId"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Counter reset, or already zero"
-          },
-          "400": {
-            "description": "Invalid wallet ID",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemJson"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemJson"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Wallet not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemJson"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Database error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemJson"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/helpdesk/wallets/{walletId}/contractId/deactivation": {
       "get": {
         "operationId": "getWalletContractIdDeactivation",
@@ -391,6 +326,60 @@
                   "title": "Internal Server Error",
                   "status": 500,
                   "detail": "There was an error processing the request"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteWallet",
+        "tags": [
+          "helpdesk"
+        ],
+        "summary": "Deactivate the wallet contract and then delete the wallet",
+        "description": "Deactivate the wallet contract and, if successful, also delete\nthe wallet.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "walletId",
+            "required": true,
+            "description": "Wallet ID",
+            "schema": {
+              "$ref": "#/components/schemas/WalletId"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Wallet deleted successfully"
+          },
+          "400": {
+            "description": "Invalid wallet ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Database error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
                 }
               }
             }
