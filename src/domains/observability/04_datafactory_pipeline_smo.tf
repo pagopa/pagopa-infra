@@ -1060,7 +1060,7 @@ resource "azurerm_data_factory_pipeline" "pipeline_SMO_EXPORT_FLUX_CRUSC8" {
 
   activities_json = "[${templatefile("datafactory/pipelines/SMO_EXPORT_FLUX_CRUSC8.json", {
     linked_service_adx = "AzureDataExplorer${var.env_short}LinkService"
-    storage_name = data.azurerm_storage_account.crusc8_storage_account.name
+    storage_name       = data.azurerm_storage_account.crusc8_storage_account.name
   })}]"
 
   depends_on = [
@@ -1086,7 +1086,7 @@ resource "azurerm_data_factory_trigger_schedule" "Trigger_SMO_EXPORT_FLUX_CRUSC8
   pipeline_name = azurerm_data_factory_pipeline.pipeline_SMO_EXPORT_FLUX_CRUSC8.name
 
   pipeline_parameters = {
-    date_trigger   = "@trigger().scheduledTime"
+    date_trigger = "@trigger().scheduledTime"
   }
 }
 
@@ -1109,8 +1109,8 @@ resource "azurerm_data_factory_pipeline" "pipeline_SMO_AGGREGATION_METHOD" {
     date_trigger = ""
   }
   variables = {
-    date_start   = "",
-    date_end     = ""
+    date_start = "",
+    date_end   = ""
   }
 
   activities_json = "[${templatefile("datafactory/pipelines/SMO_AGGREGATION_METHOD.json", {
@@ -1137,7 +1137,7 @@ resource "azurerm_data_factory_trigger_schedule" "Trigger_SMO_AGGREGATION_METHOD
   pipeline_name = azurerm_data_factory_pipeline.pipeline_SMO_AGGREGATION_METHOD.name
 
   pipeline_parameters = {
-    date_trigger   = "@trigger().scheduledTime"
+    date_trigger = "@trigger().scheduledTime"
   }
 }
 
