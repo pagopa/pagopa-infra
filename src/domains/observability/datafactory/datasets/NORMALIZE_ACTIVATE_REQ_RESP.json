@@ -1,0 +1,110 @@
+[
+    {
+        "name": "REQ_TIMESTAMP",
+        "type": "datetime"
+    },
+    {
+        "name": "RESP_TIMESTAMP",
+        "type": "datetime"
+    },
+    {
+        "name": "DURATION_MS",
+        "type": "long"
+    },
+    {
+        "name": "IS_TIMEOUT",
+        "type": "bool"
+    },
+    {
+        "name": "NAV",
+        "type": "string"
+    },
+    {
+        "name": "ID_DOMINIO",
+        "type": "string"
+    },
+    {
+        "name": "IUV",
+        "type": "string"
+    },
+    {
+        "name": "TOKEN",
+        "type": "string"
+    },
+    {
+        "name": "CREDITOR_REFERENCE_ID",
+        "type": "string"
+    },
+    {
+        "name": "EXPIRATION_TIME",
+        "type": "int"
+    },
+    {
+        "name": "EXPIRATION_TIME_EXPLICIT",
+        "type": "bool"
+    },
+    {
+        "name": "PAYMENT_NOTE",
+        "type": "string"
+    },
+    {
+        "name": "AMOUNT",
+        "type": "real"
+    },
+    {
+        "name": "TRANSFERS_NUMBER",
+        "type": "int"
+    },
+    {
+        "name": "TOUCHPOINT_ACTIVATE",
+        "type": "string"
+    },
+    {
+        "name": "PSP",
+        "type": "string"
+    },
+    {
+        "name": "INTERMEDIARIO_PSP",
+        "type": "string"
+    },
+    {
+        "name": "CANALE",
+        "type": "string"
+    },
+    {
+        "name": "INTERMEDIARIO_PA",
+        "type": "string"
+    },
+    {
+        "name": "STAZIONE",
+        "type": "string"
+    },
+    {
+        "name": "TIPO_EVENTO",
+        "type": "string"
+    },
+    {
+        "name": "SESSION_ID",
+        "type": "string"
+    },
+    {
+        "name": "REQ_UNIQUE_ID",
+        "type": "string"
+    },
+    {
+        "name": "RESP_UNIQUE_ID",
+        "type": "string"
+    },
+    {
+        "name": "SERVICE_IDENTIFIER",
+        "type": "string"
+    },
+    {
+        "name": "OUTCOME",
+        "type": "string"
+    },
+    {
+        "name": "FAULT_CODE",
+        "type": "string"
+    }
+]

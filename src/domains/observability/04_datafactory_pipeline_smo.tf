@@ -872,3 +872,274 @@ resource "azurerm_data_factory_trigger_schedule" "Trigger_SMO_IMPORT_ANAGRAFICA"
   pipeline_name = azurerm_data_factory_pipeline.pipeline_SMO_IMPORT_ANAGRAFICA.name
 
 }
+
+
+######## Manual import Esiti
+
+#resource "azurerm_data_factory_pipeline" "pipeline_SMO_MANUAL_IMPORT_KPI_ESITI_DAILY" {
+#
+#  name            = "SMO_MANUAL_IMPORT_KPI_ESITI_DAILY"
+#  data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+#
+#  variables = {
+#    date_start = "",
+#    date_end   = ""
+#  }
+#
+#  parameters = {
+#    all_dates = {
+#      type    = "array"
+#      default = []
+#    }
+#  }
+#
+#
+#  activities_json = "[${templatefile("datafactory/pipelines/SMO_MANUAL_IMPORT_KPI_ESITI_DAILY.json", {
+#    input_cosmos   = "SMO_COSMOS_BIZEVENTS_OK_DataSet"
+#    output_dataset = "SMO_KPI_ESITI_DAILY_DataSet"
+#  })}]"
+#
+#
+#
+#
+#  depends_on = [
+#    azurerm_data_factory_custom_dataset.qi_datasets
+#  ]
+#}
+
+
+resource "azapi_resource" "pipeline_SMO_MANUAL_IMPORT_KPI_ESITI_DAILY" {
+  type      = "Microsoft.DataFactory/factories/pipelines@2018-06-01"
+  name      = "SMO_MANUAL_IMPORT_KPI_ESITI_DAILY"
+  parent_id = data.azurerm_data_factory.obeserv_data_factory.id
+
+  body = {
+    properties = {
+      parameters = {
+        all_dates = {
+          type = "Array"
+        }
+      },
+
+      activities = ["${jsondecode(templatefile("datafactory/pipelines/SMO_MANUAL_IMPORT_KPI_ESITI_DAILY.json", {
+        input_cosmos   = "SMO_COSMOS_BIZEVENTS_OK_DataSet"
+        output_dataset = "SMO_KPI_ESITI_DAILY_DataSet"
+      }))}"]
+      variables = {
+        date_start = {
+          type = "String"
+        },
+        date_end = {
+          type = "String"
+        },
+      },
+    }
+  }
+}
+
+
+
+resource "azapi_resource" "pipeline_SMO_MANUAL_KPI_RENDICONTAZIONI_DETAILS_HOURLY" {
+  type      = "Microsoft.DataFactory/factories/pipelines@2018-06-01"
+  name      = "SMO_MANUAL_KPI_RENDICONTAZIONI_DETAILS_HOURLY"
+  parent_id = data.azurerm_data_factory.obeserv_data_factory.id
+
+  body = {
+    properties = {
+      parameters = {
+        date_start = {
+          type = "String"
+        },
+        iteration = {
+          type         = "int",
+          defaultValue = 1
+        }
+      },
+
+      activities = ["${jsondecode(templatefile("datafactory/pipelines/SMO_MANUAL_KPI_RENDICONTAZIONI_DETAILS_HOURLY.json", {
+        input_cosmos   = "SMO_KPI_ESITI_DAILY_DataSet"
+        output_dataset = "SMO_KPI_RENDICONTAZIONI_DETAILS_DataSet"
+      }))}"]
+      variables = {
+        counter = {
+          type         = "Integer"
+          defaultValue = 0
+        },
+        appoggio = {
+          type         = "Integer"
+          defaultValue = 0
+        },
+      },
+    }
+  }
+}
+
+
+
+resource "azapi_resource" "pipeline_SMO_MANUAL_KPI_RENDICONTAZIONI_DETAILS_30_MINS" {
+  type      = "Microsoft.DataFactory/factories/pipelines@2018-06-01"
+  name      = "SMO_MANUAL_KPI_RENDICONTAZIONI_DETAILS_30_MINS"
+  parent_id = data.azurerm_data_factory.obeserv_data_factory.id
+
+  body = {
+    properties = {
+      parameters = {
+        date_start = {
+          type = "String"
+        },
+        iteration = {
+          type         = "int",
+          defaultValue = 1
+        }
+      },
+
+      activities = ["${jsondecode(templatefile("datafactory/pipelines/SMO_MANUAL_KPI_RENDICONTAZIONI_DETAILS_30_MINS.json", {
+        input_cosmos   = "SMO_KPI_ESITI_DAILY_DataSet"
+        output_dataset = "SMO_KPI_RENDICONTAZIONI_DETAILS_DataSet"
+      }))}"]
+      variables = {
+        counter = {
+          type         = "Integer"
+          defaultValue = 0
+        },
+        appoggio = {
+          type         = "Integer"
+          defaultValue = 0
+        },
+      },
+    }
+  }
+}
+
+data "azurerm_storage_account" "crusc8_storage_account" {
+  name                = "pagopa${var.env_short}itncrusc8besa"
+  resource_group_name = "pagopa-${var.env_short}-itn-crusc8-sa-rg"
+}
+
+# grant di contributor ad adx
+resource "azurerm_role_assignment" "adx_role_on_storage_account_crusc8" {
+  scope                = data.azurerm_storage_account.crusc8_storage_account.id
+  role_definition_name = "Storage Blob Data Contributor"
+  principal_id         = azurerm_kusto_cluster.data_explorer_cluster[0].identity[0].principal_id
+}
+
+# grant di contributor ad adf
+resource "azurerm_role_assignment" "adf_role_on_storage_account_crusc8" {
+  scope                = data.azurerm_storage_account.crusc8_storage_account.id
+  role_definition_name = "Storage Blob Data Contributor"
+  principal_id         = data.azurerm_data_factory.obeserv_data_factory.identity[0].principal_id
+}
+
+# creo il path a fdr export
+resource "azurerm_storage_container" "fdr_export_path" {
+  name               = "fdr-export"
+  storage_account_id = data.azurerm_storage_account.crusc8_storage_account.id
+}
+
+
+
+
+
+
+########################### EXPORT CRUSC8 ###########################
+
+resource "azurerm_data_factory_pipeline" "pipeline_SMO_EXPORT_FLUX_CRUSC8" {
+
+  name            = "SMO_EXPORT_FLUX_CRUSC8_Pipeline"
+  data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+
+
+  parameters = {
+    date_trigger = ""
+  }
+  variables = {
+    date_start   = "",
+    date_end     = "",
+    path_storage = ""
+  }
+
+  activities_json = "[${templatefile("datafactory/pipelines/SMO_EXPORT_FLUX_CRUSC8.json", {
+    linked_service_adx = "AzureDataExplorer${var.env_short}LinkService"
+    storage_name = data.azurerm_storage_account.crusc8_storage_account.name
+  })}]"
+
+  depends_on = [
+    azurerm_data_factory_custom_dataset.qi_datasets
+  ]
+}
+
+resource "azurerm_data_factory_trigger_schedule" "Trigger_SMO_EXPORT_FLUX_CRUSC8" {
+
+  name            = "Trigger_SMO_EXPORT_FLUX_CRUSC8"
+  data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+
+  interval  = 1
+  frequency = "Day"
+  activated = true
+  time_zone = "W. Europe Standard Time"
+  schedule {
+    hours   = [3]
+    minutes = [0]
+  }
+
+  description   = "Description of Trigger_SMO_EXPORT_FLUX_CRUSC8"
+  pipeline_name = azurerm_data_factory_pipeline.pipeline_SMO_EXPORT_FLUX_CRUSC8.name
+
+  pipeline_parameters = {
+    date_trigger   = "@trigger().scheduledTime"
+  }
+}
+
+
+########################### END EXPORT CRUSC8 ###########################
+
+
+
+
+
+########################### AGGREGATION TIME ###########################
+
+resource "azurerm_data_factory_pipeline" "pipeline_SMO_AGGREGATION_METHOD" {
+
+  name            = "SMO_AGGREGATION_METHOD_Pipeline"
+  data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+
+
+  parameters = {
+    date_trigger = ""
+  }
+  variables = {
+    date_start   = "",
+    date_end     = ""
+  }
+
+  activities_json = "[${templatefile("datafactory/pipelines/SMO_AGGREGATION_METHOD.json", {
+    linked_service_adx = "AzureDataExplorer${var.env_short}LinkService"
+  })}]"
+
+  depends_on = [
+    azurerm_data_factory_custom_dataset.qi_datasets
+  ]
+}
+
+resource "azurerm_data_factory_trigger_schedule" "Trigger_SMO_AGGREGATION_METHOD" {
+
+  name            = "Trigger_SMO_AGGREGATION_METHOD"
+  data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+
+  interval  = 10
+  frequency = "Minute"
+  activated = true
+  time_zone = "W. Europe Standard Time"
+
+
+  description   = "Description of Trigger_SMO_AGGREGATION_METHOD"
+  pipeline_name = azurerm_data_factory_pipeline.pipeline_SMO_AGGREGATION_METHOD.name
+
+  pipeline_parameters = {
+    date_trigger   = "@trigger().scheduledTime"
+  }
+}
+
+
+########################### END AGGREGATION TIME ###########################
