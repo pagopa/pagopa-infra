@@ -2209,13 +2209,13 @@
           "value": {
             "MsPortalFx_TimeRange": {
               "model": {
-                "format": "utc",
+                "format": "local",
                 "granularity": "auto",
-                "relative": "24h"
+                "relative": "30m"
               },
               "displayCache": {
-                "name": "UTC Time",
-                "value": "Past 24 hours"
+                "name": "Local Time",
+                "value": "Past 30 minutes"
               },
               "filteredPartIds": [
                 "StartboardPart-LogsDashboardPart-c0ffee00-0000-4a00-9000-000000000001",
