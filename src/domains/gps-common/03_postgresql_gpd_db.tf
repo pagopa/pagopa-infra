@@ -106,6 +106,8 @@ module "postgres_flexible_server_private_db" {
 
   diagnostic_settings_enabled = false
 
+  auto_grow_enabled = true
+
   tags = module.tag_config.tags
 
   # alert section
@@ -115,10 +117,6 @@ module "postgres_flexible_server_private_db" {
   alert_action = var.pgres_flex_params.alerts_enabled ? [
     {
       action_group_id    = data.azurerm_monitor_action_group.email.id
-      webhook_properties = null
-    },
-    {
-      action_group_id    = data.azurerm_monitor_action_group.slack.id
       webhook_properties = null
     },
     {
