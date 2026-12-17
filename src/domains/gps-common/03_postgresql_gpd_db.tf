@@ -106,7 +106,7 @@ module "postgres_flexible_server_private_db" {
 
   diagnostic_settings_enabled = false
 
-  auto_grow_enabled = true
+  auto_grow_enabled = var.pgres_flex_params.auto_grow_enabled
 
   tags = module.tag_config.tags
 
