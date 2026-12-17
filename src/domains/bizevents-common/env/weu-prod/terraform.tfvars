@@ -53,10 +53,10 @@ bizevents_datastore_cosmos_db_params = {
 
   max_throughput = 42000
 
-  max_throughput_biz          = 150000
+  max_throughput_biz          = 45000
   max_throughput_view_user    = 60000
-  max_throughput_view_cart    = 150000
-  max_throughput_view_general = 150000
+  max_throughput_view_cart    = 45000
+  max_throughput_view_general = 45000
 
 }
 
@@ -89,7 +89,7 @@ negative_bizevents_datastore_cosmos_db_params = {
 
   container_default_ttl = 315576000 # 10 year in second
 
-  max_throughput = 4000
+  max_throughput = 5000
 }
 
 cidr_subnet_bizevents_datastore_cosmosdb = ["10.1.156.0/24"]
