@@ -26,6 +26,12 @@ module "afm_storage" {
   tags = module.tag_config.tags
 }
 
+resource "azurerm_storage_container" "bin_table_backups" {
+  name                  = "bin-table-backups"
+  storage_account_name  = module.afm_storage.name
+  container_access_type = "private"
+}
+
 resource "azurerm_storage_table" "issuer_range_table" {
   name                 = "${module.afm_storage.name}issuerrangetable"
   storage_account_name = module.afm_storage.name
