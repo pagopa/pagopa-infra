@@ -113,7 +113,7 @@ locals {
     CONSOLE_LOG_PATTERN               = "%d{HH:mm:ss.SSS}[%thread]%-5level%logger{36}-%msg%n"
     CONSOLE_LOG_CHARSET               = "UTF-8"
     OTEL_RESOURCE_ATTRIBUTES          = "service.name=printitpagopapdfengineotl,deployment.environment=${var.env}"
-    OTEL_EXPORTER_OTLP_ENDPOINT       = "http://otel-collector.elastic-system.svc:4317"
+    OTEL_EXPORTER_OTLP_ENDPOINT       = var.env_short == "d" ? "http://otel-scalable-lb-collector.otel.svc.cluster.local:4317" : "http://otel-collector.elastic-system.svc:4317"
     OTEL_LOGS_EXPORTER                = "none"
     OTEL_TRACES_SAMPLER               = "always_on"
     JAVA_TOOL_OPTIONS                 = "-javaagent:/home/site/wwwroot/jmx_prometheus_javaagent-0.19.0.jar=12345:/home/site/wwwroot/config.yaml -javaagent:/home/site/wwwroot/opentelemetry-javaagent.jar"

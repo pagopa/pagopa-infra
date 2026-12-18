@@ -76,7 +76,7 @@ locals {
     limits_cpu               = var.limits_cpu
     bootstrap_servers        = "pagopa-${var.env_short}-itn-observ-gpd-evh.servicebus.windows.net:9093"
     container_registry       = var.container_registry
-    otlp_endpoint            = "http://otel-collector.elastic-system.svc:4317"
+    otlp_endpoint            = var.env_short == "d" ? "http://otel-scalable-lb-collector.otel.svc.cluster.local:4317" : "http://otel-collector.elastic-system.svc:4317"
     otlp_resource_attributes = "service.name=gpddebeziumconnectorkotl,deployment.environment=${var.env}"
     otlp_headers             = data.azurerm_key_vault_secret.otel_headers.value
   })
