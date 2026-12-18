@@ -1207,6 +1207,158 @@
         }
       }
     },
+    "/api/v1/ea/apim": {
+      "get": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Get Apim",
+        "operationId": "get_apim_api_v1_ea_apim_get",
+        "parameters": [
+          {
+            "name": "env",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(dev|uat|prod)$",
+              "default": "prod",
+              "title": "Env"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApimViewOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ea/apim/components/{node_id}": {
+      "get": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Get Component Apis",
+        "operationId": "get_component_apis_api_v1_ea_apim_components__node_id__get",
+        "parameters": [
+          {
+            "name": "node_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Node Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApimComponentApi"
+                  },
+                  "title": "Response Get Component Apis Api V1 Ea Apim Components  Node Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ea/apim/runs": {
+      "get": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Get Runs",
+        "operationId": "get_runs_api_v1_ea_apim_runs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApimRunsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ea/apim/sync": {
+      "post": {
+        "tags": [
+          "ea-map"
+        ],
+        "summary": "Trigger Sync",
+        "operationId": "trigger_sync_api_v1_ea_apim_sync_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApimSyncRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApimRunOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/ea/kb": {
       "get": {
         "tags": [
@@ -11606,6 +11758,213 @@
           "category"
         ],
         "title": "ActionCatalogEntry"
+      },
+      "ApimComponentApi": {
+        "properties": {
+          "env": {
+            "type": "string",
+            "title": "Env"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "nullable": true
+          },
+          "path": {
+            "title": "Path",
+            "type": "string",
+            "nullable": true
+          },
+          "ver": {
+            "title": "Ver",
+            "type": "string",
+            "nullable": true
+          },
+          "products": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Products"
+          },
+          "srcs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Srcs"
+          },
+          "diff": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Diff"
+          },
+          "defined_here": {
+            "type": "boolean",
+            "title": "Defined Here"
+          }
+        },
+        "type": "object",
+        "required": [
+          "env",
+          "id",
+          "products",
+          "srcs",
+          "diff",
+          "defined_here"
+        ],
+        "title": "ApimComponentApi"
+      },
+      "ApimRunOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "trigger": {
+            "type": "string",
+            "title": "Trigger"
+          },
+          "triggered_by": {
+            "title": "Triggered By",
+            "type": "string",
+            "nullable": true
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "finished_at": {
+            "title": "Finished At",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "stats": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Stats"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "trigger",
+          "started_at",
+          "status",
+          "stats"
+        ],
+        "title": "ApimRunOut"
+      },
+      "ApimRunsOut": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ApimRunOut",
+            "nullable": true
+          },
+          "live": {
+            "$ref": "#/components/schemas/ApimRunOut",
+            "nullable": true
+          },
+          "live_enabled": {
+            "type": "boolean",
+            "title": "Live Enabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "live_enabled"
+        ],
+        "title": "ApimRunsOut"
+      },
+      "ApimSyncRequest": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "code",
+              "live"
+            ],
+            "title": "Kind",
+            "default": "code"
+          },
+          "actor": {
+            "title": "Actor",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "type": "object",
+        "title": "ApimSyncRequest"
+      },
+      "ApimViewOut": {
+        "properties": {
+          "apis": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Apis"
+          },
+          "products": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Products"
+          },
+          "services": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Services"
+          },
+          "live": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Live"
+          },
+          "meta": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "apis",
+          "products",
+          "services",
+          "live",
+          "meta"
+        ],
+        "title": "ApimViewOut",
+        "description": "Merged view of one environment; items keep the shape documented in\ndocs/ea-map/DESIGN-apim.md (APIs, products and services with sources and differences)."
       },
       "ApplicationDetailOut": {
         "properties": {
