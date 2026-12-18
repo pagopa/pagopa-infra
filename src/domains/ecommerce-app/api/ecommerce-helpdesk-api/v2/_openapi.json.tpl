@@ -237,6 +237,98 @@
         }
       }
     },
+    "/ecommerce/deadletter-transactions": {
+      "get": {
+        "tags": [
+          "eCommerce"
+        ],
+        "operationId": "listDeadletterTransactionsInternal",
+        "summary": "List deadletter transactions with their actions",
+        "description": "Returns the paginated list of deadletter transactions in the given date range, each one enriched with the list of actions taken on it. Rate limited to 1 request every 5 seconds for each subscription.\n",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "fromDate",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2025-08-19"
+            },
+            "description": "Start date of the range (format YYYY-MM-DD)"
+          },
+          {
+            "in": "query",
+            "name": "toDate",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2025-08-19"
+            },
+            "description": "End date of the range (format YYYY-MM-DD). The range between fromDate and toDate cannot exceed 7 days"
+          },
+          {
+            "in": "query",
+            "name": "pageNumber",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "Searched page number, starting from 0"
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 10
+            },
+            "description": "Max element per page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Page of deadletter transactions with their actions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WatchdogDeadletterTransactionsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or query parameters (e.g. a date range longer than 7 days)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded (1 request every 5 seconds)"
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/ecommerce/searchMetrics": {
       "post": {
         "tags": [
@@ -295,6 +387,445 @@
   },
   "components": {
     "schemas": {
+      "DeadLetterEvent": {
+        "type": "object",
+        "description": "Dead letter event",
+        "properties": {
+          "queueName": {
+            "type": "string",
+            "description": "Name of the dead letter event source queue"
+          },
+          "data": {
+            "type": "string",
+            "description": "Dead letter event data"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Dead letter event insertion date time"
+          },
+          "transactionInfo": {
+            "$ref": "#/components/schemas/DeadLetterTransactionInfo",
+            "description": "Dead letter transaction info"
+          }
+        },
+        "required": [
+          "queueName",
+          "data",
+          "timestamp"
+        ]
+      },
+      "DeadLetterTransactionInfo": {
+        "type": "object",
+        "description": "Dead letter transaction info",
+        "properties": {
+          "transactionId": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "authorizationRequestId": {
+            "type": "string"
+          },
+          "eCommerceStatus": {
+            "$ref": "https://raw.githubusercontent.com/pagopa/pagopa-ecommerce-transactions-service/main/api-spec/v1/transactions-api.yaml#/components/schemas/TransactionStatus"
+          },
+          "paymentGateway": {
+            "type": "string",
+            "description": "Payment gateway used to perform transaction"
+          },
+          "paymentTokens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pspId": {
+            "type": "string"
+          },
+          "paymentMethodName": {
+            "type": "string"
+          },
+          "grandTotal": {
+            "$ref": "#/components/schemas/AmountEuroCents"
+          },
+          "rrn": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NpgTransactionInfoDetailsData"
+              },
+              {
+                "$ref": "#/components/schemas/RedirectTransactionInfoDetailsData"
+              }
+            ]
+          }
+        },
+        "required": [
+          "transactionId",
+          "authorizationRequestId",
+          "eCommerceStatus",
+          "gateway"
+        ]
+      },
+      "NpgTransactionInfoDetailsData": {
+        "type": "object",
+        "description": "Npg transaction info details",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "operationResult": {
+            "type": "string"
+          },
+          "operationId": {
+            "type": "string"
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "correlation id for a transaction executed with NPG"
+          },
+          "paymentEndToEndId": {
+            "type": "string",
+            "description": "NPG payment end to end id"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "RedirectTransactionInfoDetailsData": {
+        "type": "object",
+        "description": "Npg transaction info details",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "SearchNpgOperationsResponse": {
+        "type": "object",
+        "description": "",
+        "properties": {
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Operation"
+            }
+          }
+        }
+      },
+      "Operation": {
+        "type": "object",
+        "properties": {
+          "additionalData": {
+            "type": "object",
+            "properties": {
+              "authorizationCode": {
+                "type": "string",
+                "description": "A string representing the authorization code for the transaction."
+              },
+              "rrn": {
+                "type": "string",
+                "description": "A string representing the retrieval reference number (RRN) for the transaction."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Object containing additional fields specific to the chosen payment method",
+            "example": {
+              "authorizationCode": "647189",
+              "rrn": "BWtmt0ykQma3PElZ_k25vg"
+            }
+          },
+          "operationAmount": {
+            "type": "string",
+            "description": "Operation amount in the payment currency",
+            "example": "3545"
+          },
+          "operationCurrency": {
+            "type": "string",
+            "description": "Payment currency",
+            "example": "EUR"
+          },
+          "operationId": {
+            "type": "string",
+            "example": "3470744"
+          },
+          "operationResult": {
+            "$ref": "#/components/schemas/OperationResult"
+          },
+          "operationTime": {
+            "type": "string",
+            "description": "Operation time in ISO 8601 format",
+            "example": "2022-09-01T01:20:00.000Z"
+          },
+          "operationType": {
+            "$ref": "#/components/schemas/OperationType"
+          },
+          "orderId": {
+            "maxLength": 27,
+            "type": "string",
+            "description": "Merchant order id, unique in the merchant domain",
+            "example": "btid2384983"
+          },
+          "paymentCircuit": {
+            "$ref": "#/components/schemas/PaymentCircuit"
+          },
+          "paymentEndToEndId": {
+            "maxLength": 35,
+            "type": "string",
+            "description": "It is defined by the circuit to uniquely identify the transaction. Required for circuid reconciliation purposes.",
+            "example": "e723hedsdew"
+          },
+          "paymentMethod": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          }
+        }
+      },
+      "OperationResult": {
+        "type": "string",
+        "description": "Transaction output:\n* AUTHORIZED - Payment authorized\n* EXECUTED - Payment confirmed, verification successfully executed\n* DECLINED - Declined by the Issuer during the authorization phase\n* DENIED_BY_RISK - Negative outcome of the transaction risk analysis\n* THREEDS_VALIDATED - 3DS authentication OK or 3DS skipped (non-secure payment)  \n* THREEDS_FAILED - cancellation or authentication failure during 3DS\n* PENDING - Payment ongoing. Follow up notifications are expected\n* CANCELED - Canceled by the cardholder\n* VOIDED - Online reversal of the full authorized amount\n* REFUNDED - Full or partial amount refunded\n* FAILED - Payment failed due to technical reasons\n",
+        "example": "AUTHORIZED",
+        "enum": [
+          "AUTHORIZED",
+          "EXECUTED",
+          "DECLINED",
+          "DENIED_BY_RISK",
+          "THREEDS_VALIDATED",
+          "THREEDS_FAILED",
+          "PENDING",
+          "CANCELED",
+          "VOIDED",
+          "REFUNDED",
+          "FAILED"
+        ]
+      },
+      "OperationType": {
+        "type": "string",
+        "description": "It indicates the purpose of the request:\n* AUTHORIZATION - any authorization with explicit capture\n* CAPTURE - a captured authorization or an implicit captured payment\n* VOID - reversal of an authorization\n* REFUND - refund of a captured amount\n* CANCEL - the rollback of an capture, refund.\n",
+        "example": "CAPTURE",
+        "enum": [
+          "AUTHORIZATION",
+          "CAPTURE",
+          "VOID",
+          "REFUND",
+          "CANCEL"
+        ]
+      },
+      "PaymentMethod": {
+        "type": "string",
+        "description": "* CARD - Any card circuit\n* APM - Alternative payment method\n",
+        "example": "CARD",
+        "enum": [
+          "CARD",
+          "APM"
+        ]
+      },
+      "PaymentCircuit": {
+        "type": "string",
+        "description": "one of the payment circuit values returned by the GET payment_methods web service. The list may include (but not limited to) VISA, MC, AMEX, DINERS, GOOGLE_PAY, APPLE_PAY, PAYPAL, BANCONTACT, BANCOMAT_PAY, MYBANK, PIS, AMAZON_PAY, ALIPAY.\"\n",
+        "example": "VISA"
+      },
+      "PositionPaymentSnapshotDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "pa_fiscal_code": {
+            "type": "string"
+          },
+          "notice_id": {
+            "type": "string"
+          },
+          "creditor_reference_id": {
+            "type": "string"
+          },
+          "payment_token": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "inserted_timestamp": {
+            "$ref": "#/components/schemas/Instant"
+          },
+          "updated_timestamp": {
+            "$ref": "#/components/schemas/Instant"
+          },
+          "fk_position_payment": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "inserted_by": {
+            "type": "string"
+          },
+          "updated_by": {
+            "type": "string"
+          }
+        }
+      },
+      "Instant": {
+        "type": "string",
+        "format": "date-time",
+        "example": "2022-03-10T16:15:50Z"
+      },
+      "WatchdogDeadletterTransactionsResponse": {
+        "type": "object",
+        "properties": {
+          "deadletterTransactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WatchdogDeadletterTransaction"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/WatchdogPageInfo"
+          }
+        },
+        "required": [
+          "deadletterTransactions",
+          "page"
+        ]
+      },
+      "WatchdogPageInfo": {
+        "type": "object",
+        "description": "Information about the returned query page",
+        "properties": {
+          "current": {
+            "type": "integer",
+            "description": "Current returned page index (0-based)"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Total pages for the query (based on requested page size)"
+          },
+          "results": {
+            "type": "integer",
+            "description": "Transactions returned into the current page"
+          }
+        },
+        "required": [
+          "current",
+          "total",
+          "results"
+        ]
+      },
+      "WatchdogDeadletterTransaction": {
+        "type": "object",
+        "properties": {
+          "transactionId": {
+            "type": "string"
+          },
+          "insertionDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paymentToken": {
+            "type": "string"
+          },
+          "paymentMethodName": {
+            "type": "string"
+          },
+          "pspId": {
+            "type": "string"
+          },
+          "eCommerceStatus": {
+            "type": "string"
+          },
+          "gatewayAuthorizationStatus": {
+            "type": "string"
+          },
+          "nodoStatus": {
+            "type": "string"
+          },
+          "paymentEndToEndId": {
+            "type": "string"
+          },
+          "operationId": {
+            "type": "string"
+          },
+          "deadletterTransactionDetails": {
+            "$ref": "#/components/schemas/DeadLetterEvent"
+          },
+          "eCommerceDetails": {
+            "$ref": "#/components/schemas/TransactionResult"
+          },
+          "nodoDetails": {
+            "$ref": "#/components/schemas/PositionPaymentSnapshotDto"
+          },
+          "npgDetails": {
+            "$ref": "#/components/schemas/SearchNpgOperationsResponse"
+          },
+          "actions": {
+            "type": "array",
+            "description": "Actions taken on the deadletter transaction",
+            "items": {
+              "$ref": "#/components/schemas/WatchdogDeadletterTransactionAction"
+            }
+          }
+        },
+        "required": [
+          "transactionId",
+          "insertionDate",
+          "actions"
+        ]
+      },
+      "WatchdogDeadletterTransactionAction": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "transactionId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "FINAL",
+                  "NOT_FINAL"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "type"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "transactionId",
+          "userId",
+          "action",
+          "timestamp"
+        ]
+      },
       "ProblemJson": {
         "type": "object",
         "properties": {
