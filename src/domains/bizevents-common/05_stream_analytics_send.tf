@@ -26,9 +26,11 @@ SELECT
   CAST(e.paymentInfo.amount AS nvarchar(max)) AS amount,
   CAST(e.paymentInfo.fee AS nvarchar(max)) AS fee,
   e.id AS id,
+  e.id AS eventHubMessageId,
   COALESCE(e.timestamp, DATEDIFF(millisecond, CAST('1970-01-01T00:00:00Z' AS datetime), e.EventEnqueuedUtcTime)) AS timestamp
 INTO [evh-tx-stream-send-filter]
 FROM [evh-rx-stream-send-filter] e
+WHERE e.debtorPosition.noticeNumber IS NOT NULL
 QUERY
 
   tags = module.tag_config.tags
@@ -62,6 +64,7 @@ resource "azurerm_stream_analytics_output_eventhub" "biz_send_filter_stream_out"
   servicebus_namespace      = data.azurerm_eventhub_authorization_rule.pagopa-evh-ns03_nodo-dei-pagamenti-biz-evt-send_pagopa-biz-evt-tx-send-filter.namespace_name
   shared_access_policy_name = data.azurerm_eventhub_authorization_rule.pagopa-evh-ns03_nodo-dei-pagamenti-biz-evt-send_pagopa-biz-evt-tx-send-filter.name
   shared_access_policy_key  = data.azurerm_eventhub_authorization_rule.pagopa-evh-ns03_nodo-dei-pagamenti-biz-evt-send_pagopa-biz-evt-tx-send-filter.primary_key
+  property_columns          = ["eventHubMessageId"]
 
   serialization {
     type     = "Json"
