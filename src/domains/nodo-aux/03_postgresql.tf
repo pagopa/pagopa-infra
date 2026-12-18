@@ -62,8 +62,11 @@ module "nodo_aux_postgres_flexible_server" {
   tags = local.tags_grafana
 
   geo_replication = {
-    enabled                     = var.pgres_flex_params.geo_replication_enabled
+    enabled = var.pgres_flex_params.geo_replication_enabled
   }
+
+  additional_azure_extensions  = ["pg_partman"]
+  additional_preload_libraries = ["pg_partman_bgw"]
 }
 
 # Nodo database
