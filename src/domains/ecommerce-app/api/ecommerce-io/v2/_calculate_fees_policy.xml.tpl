@@ -53,106 +53,109 @@
         <!-- valued for payment without onboarded card -->
         <set-variable name="orderId" value="@((string)((JObject) context.Variables["body"])["orderId"])" />
         <choose>
-            <when condition="@((bool)context.Variables["isCard"] && !String.IsNullOrEmpty((string)context.Variables["walletId"]))">
-                <send-request ignore-error="false" timeout="10" response-variable-name="authDataResponse">
-                    <set-url>@($"https://${wallet-basepath}/pagopa-wallet-service/wallets/{(string)context.Variables["walletId"]}/auth-data")</set-url>
-                    <set-method>GET</set-method>
-                    <set-header name="x-api-key" exists-action="override">
-                      <value>{{payment-wallet-service-rest-api-key}}</value>
-                    </set-header>
-                </send-request>
+            <when condition="@((bool)context.Variables["isCard"])">
                 <choose>
-                    <when condition="@(((int)((IResponse)context.Variables["authDataResponse"]).StatusCode) == 200)">
-                        <set-variable name="authDataBody" value="@((JObject)((IResponse)context.Variables["authDataResponse"]).Body.As<JObject>())" />
-                        <!-- <set-variable name="contractId" value="@((string)((JObject)context.Variables["authDataBody"])["contractId"])" NO NEED FOR THIS MOMENT /> -->
-                        <set-variable name="bin" value="@((string)((JObject)context.Variables["authDataBody"])["paymentMethodData"]["bin"])" />
-                    </when>
-                    <when condition="@(((int)((IResponse)context.Variables["authDataResponse"]).StatusCode) == 404)">
-                        <return-response>
-                            <set-status code="404" reason="Not found" />
-                            <set-header name="Content-Type" exists-action="override">
-                                <value>application/json</value>
+                    <when condition="@(!String.IsNullOrEmpty((string)context.Variables["walletId"]))">
+                        <send-request ignore-error="false" timeout="10" response-variable-name="authDataResponse">
+                            <set-url>@($"https://${wallet-basepath}/pagopa-wallet-service/wallets/{(string)context.Variables["walletId"]}/auth-data")</set-url>
+                            <set-method>GET</set-method>
+                            <set-header name="x-api-key" exists-action="override">
+                            <value>{{payment-wallet-service-rest-api-key}}</value>
                             </set-header>
-                            <set-body>{
-                                "title": "Unable to get auth data",
-                                "status": 404,
-                                "detail": "Unable to get auth data",
-                            }</set-body>
-                        </return-response>
+                        </send-request>
+                        <choose>
+                            <when condition="@(((int)((IResponse)context.Variables["authDataResponse"]).StatusCode) == 200)">
+                                <set-variable name="authDataBody" value="@((JObject)((IResponse)context.Variables["authDataResponse"]).Body.As<JObject>())" />
+                                <!-- <set-variable name="contractId" value="@((string)((JObject)context.Variables["authDataBody"])["contractId"])" NO NEED FOR THIS MOMENT /> -->
+                                <set-variable name="bin" value="@((string)((JObject)context.Variables["authDataBody"])["paymentMethodData"]["bin"])" />
+                            </when>
+                            <when condition="@(((int)((IResponse)context.Variables["authDataResponse"]).StatusCode) == 404)">
+                                <return-response>
+                                    <set-status code="404" reason="Not found" />
+                                    <set-header name="Content-Type" exists-action="override">
+                                        <value>application/json</value>
+                                    </set-header>
+                                    <set-body>{
+                                        "title": "Unable to get auth data",
+                                        "status": 404,
+                                        "detail": "Unable to get auth data",
+                                    }</set-body>
+                                </return-response>
+                            </when>
+                            <otherwise>
+                                <return-response>
+                                    <set-status code="502" reason="Bad Gateway" />
+                                    <set-header name="Content-Type" exists-action="override">
+                                        <value>application/json</value>
+                                    </set-header>
+                                    <set-body>{
+                                        "title": "Bad gateway",
+                                        "status": 502,
+                                        "detail": "Wallet not available",
+                                    }</set-body>
+                                </return-response>
+                            </otherwise>
+                        </choose>
+                    </when>
+                    <when condition="@(!String.IsNullOrEmpty((string)context.Variables["orderId"]))">
+                        <send-request ignore-error="false" timeout="10" response-variable-name="paymentMethodSessionResponse">
+                            <set-url>@($"https://${ecommerce-basepath}/pagopa-ecommerce-payment-methods-service/payment-methods/{(string)context.Variables["paymentMethodId"]}/sessions/{(string)context.Variables["orderId"]}")</set-url>
+                            <set-method>GET</set-method>
+                            <set-header name="X-Client-Id" exists-action="override">
+                                <value>IO</value>
+                            </set-header>
+                            <!-- Set payment-methods API Key header -->
+                            <set-header name="x-api-key" exists-action="override">
+                            <value>{{ecommerce-payment-methods-api-key-value}}</value>
+                            </set-header>
+                        </send-request>
+                        <choose>
+                            <when condition="@(((int)((IResponse)context.Variables["paymentMethodSessionResponse"]).StatusCode) == 200)">
+                                <set-variable name="paymentMethodSessionResponseBody" value="@((JObject)((IResponse)context.Variables["paymentMethodSessionResponse"]).Body.As<JObject>())" />
+                                <set-variable name="bin" value="@((string)((JObject)context.Variables["paymentMethodSessionResponseBody"])["bin"])" />
+                            </when>
+                            <when condition="@(((int)((IResponse)context.Variables["paymentMethodSessionResponseBody"]).StatusCode) == 404)">
+                                <return-response>
+                                    <set-status code="404" reason="Not found" />
+                                    <set-header name="Content-Type" exists-action="override">
+                                        <value>application/json</value>
+                                    </set-header>
+                                    <set-body>{
+                                        "title": "Unable to get payment methods session data",
+                                        "status": 404,
+                                        "detail": "Unable to get payment methods session data",
+                                    }</set-body>
+                                </return-response>
+                            </when>
+                            <otherwise>
+                                <return-response>
+                                    <set-status code="502" reason="Bad Gateway" />
+                                    <set-header name="Content-Type" exists-action="override">
+                                        <value>application/json</value>
+                                    </set-header>
+                                    <set-body>{
+                                        "title": "Bad gateway",
+                                        "status": 502,
+                                        "detail": "Payment methods service not available",
+                                    }</set-body>
+                                </return-response>
+                            </otherwise>
+                        </choose>
                     </when>
                     <otherwise>
                         <return-response>
-                            <set-status code="502" reason="Bad Gateway" />
+                            <set-status code="400" reason="Bad Request" />
                             <set-header name="Content-Type" exists-action="override">
                                 <value>application/json</value>
                             </set-header>
                             <set-body>{
-                                "title": "Bad gateway",
-                                "status": 502,
-                                "detail": "Wallet not available",
+                                "title": "Bad Request",
+                                "status": 400,
+                                "detail": "Missing orderId or walletId for card payment",
                             }</set-body>
                         </return-response>
                     </otherwise>
                 </choose>
-            </when>
-            <when condition="@((bool)context.Variables["isCard"] && !String.IsNullOrEmpty((string)context.Variables["orderId"]))">
-                <send-request ignore-error="false" timeout="10" response-variable-name="paymentMethodSessionResponse">
-                    <set-url>@($"https://${ecommerce-basepath}/pagopa-ecommerce-payment-methods-service/payment-methods/{(string)context.Variables["paymentMethodId"]}/sessions/{(string)context.Variables["orderId"]}")</set-url>
-                    <set-method>GET</set-method>
-                     <set-header name="X-Client-Id" exists-action="override">
-                        <value>IO</value>
-                    </set-header>
-                    <!-- Set payment-methods API Key header -->
-                    <set-header name="x-api-key" exists-action="override">
-                    <value>{{ecommerce-payment-methods-api-key-value}}</value>
-                    </set-header>
-                </send-request>
-                <choose>
-                    <when condition="@(((int)((IResponse)context.Variables["paymentMethodSessionResponse"]).StatusCode) == 200)">
-                        <set-variable name="paymentMethodSessionResponseBody" value="@((JObject)((IResponse)context.Variables["paymentMethodSessionResponse"]).Body.As<JObject>())" />
-                        <set-variable name="bin" value="@((string)((JObject)context.Variables["paymentMethodSessionResponseBody"])["bin"])" />
-                    </when>
-                    <when condition="@(((int)((IResponse)context.Variables["paymentMethodSessionResponseBody"]).StatusCode) == 404)">
-                        <return-response>
-                            <set-status code="404" reason="Not found" />
-                            <set-header name="Content-Type" exists-action="override">
-                                <value>application/json</value>
-                            </set-header>
-                            <set-body>{
-                                "title": "Unable to get payment methods session data",
-                                "status": 404,
-                                "detail": "Unable to get payment methods session data",
-                            }</set-body>
-                        </return-response>
-                    </when>
-                    <otherwise>
-                        <return-response>
-                            <set-status code="502" reason="Bad Gateway" />
-                            <set-header name="Content-Type" exists-action="override">
-                                <value>application/json</value>
-                            </set-header>
-                            <set-body>{
-                                "title": "Bad gateway",
-                                "status": 502,
-                                "detail": "Payment methods service not available",
-                            }</set-body>
-                        </return-response>
-                    </otherwise>
-                </choose>
-            </when>
-            <otherwise>
-                <return-response>
-                    <set-status code="400" reason="Bad Request" />
-                    <set-header name="Content-Type" exists-action="override">
-                        <value>application/json</value>
-                    </set-header>
-                    <set-body>{
-                        "title": "Bad Request",
-                        "status": 400,
-                        "detail": "Missing orderId or walletId for card payment",
-                    }</set-body>
-                </return-response>
-            </otherwise>
         </choose>
         <set-query-parameter name="maxOccurrences" exists-action="override">
             <value>100</value>
