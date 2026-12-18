@@ -65,6 +65,7 @@ pgres_flex_params = {
   zone                                             = 1
   backup_retention_days                            = 7
   geo_redundant_backup_enabled                     = false
+  auto_grow_enabled                                = false
   create_mode                                      = "Default"
   high_availability_enabled                        = false
   standby_availability_zone                        = 2

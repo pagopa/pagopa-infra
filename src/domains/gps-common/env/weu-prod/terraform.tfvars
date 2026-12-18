@@ -67,10 +67,11 @@ pgres_flex_params = {
   # Possible values are 32768, 65536, 131072, 262144, 524288, 1048576,
   # 2097152, 4194304, 8388608, 16777216, and 33554432.
   # https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-compute-storage#storage
-  storage_mb                                       = 1048576 # 1Tib
+  storage_mb                                       = 2097152 # 2 TiB
   zone                                             = 1
   backup_retention_days                            = 30
   geo_redundant_backup_enabled                     = true
+  auto_grow_enabled                                = true
   create_mode                                      = "Default"
   high_availability_enabled                        = true
   standby_availability_zone                        = 2
