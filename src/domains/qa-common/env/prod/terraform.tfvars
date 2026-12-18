@@ -10,6 +10,8 @@ dns_zone_internal_prefix = "internal.platform"
 
 alert_use_opsgenie = false
 
+core_sftp_sa_enabled = true
+
 pgres_flex_params = {
   idh_resource_tier                      = "pgflex2"
   db_version                             = "16"
