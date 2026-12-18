@@ -85,3 +85,30 @@ stages:
                 }
 
                 create_schema "$OBSERVABILITY_SCHEMA"   "$OBSERVABILITY_USERNAME"   "$(db-observability-password)"
+
+                # --- observability: pg_partman + grants (database nodo-aux) ---
+                az postgres flexible-server execute --name $(DB_HOST) --admin-user $(ADMIN_USERNAME) \
+                --admin-password '$(db-aux-administrator-login-password)' --database-name "$(DATABASE_NAME)" \
+                --querytext "
+                CREATE SCHEMA IF NOT EXISTS partman;
+                CREATE EXTENSION IF NOT EXISTS pg_partman SCHEMA partman;
+                GRANT ALL ON SCHEMA partman TO $(OBSERVABILITY_USERNAME);
+                GRANT ALL ON ALL TABLES IN SCHEMA partman TO $(OBSERVABILITY_USERNAME);
+                GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA partman TO $(OBSERVABILITY_USERNAME);
+                GRANT EXECUTE ON ALL PROCEDURES IN SCHEMA partman TO $(OBSERVABILITY_USERNAME);
+                GRANT TEMPORARY ON DATABASE \"$(DATABASE_NAME)\" TO $(OBSERVABILITY_USERNAME);
+                "
+
+                # --- observability: pg_cron maintenance job (database where pg_cron lives, default 'postgres') ---
+                az postgres flexible-server execute --name $(DB_HOST) --admin-user $(ADMIN_USERNAME) \
+                --admin-password '$(db-aux-administrator-login-password)' --database-name "postgres" \
+                --querytext "
+                CREATE EXTENSION IF NOT EXISTS pg_cron;
+                SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'observability-partman-maintenance';
+                SELECT cron.schedule_in_database(
+                  'observability-partman-maintenance',
+                  '5 * * * *',
+                  'SET ROLE $(OBSERVABILITY_USERNAME); SELECT partman.run_maintenance(parent_table) FROM partman.part_config WHERE parent_table LIKE ''$(OBSERVABILITY_SCHEMA).%''',
+                  '$(DATABASE_NAME)'
+                );
+                "
