@@ -16,7 +16,7 @@ dexp_params = {
   }
   autoscale = {
     enabled       = true
-    min_instances = 2
+    min_instances = 3
     max_instances = 5
   }
   public_network_access_enabled = true
@@ -41,12 +41,14 @@ cidr_subnet_observability_storage = ["10.3.14.0/27"]
 ehns_sku_name                     = "Standard"
 
 # to avoid https://docs.microsoft.com/it-it/azure/event-hubs/event-hubs-messaging-exceptions#error-code-50002
-ehns_auto_inflate_enabled        = true
-ehns_maximum_throughput_units    = 30
-ehns_capacity                    = 20
-ehns_alerts_enabled              = true
-ehns_public_network_access       = true
-ehns_private_endpoint_is_present = true
+ehns_auto_inflate_enabled         = true
+ehns_maximum_throughput_units     = 30
+ehns_capacity                     = 20
+ehns_gpd_capacity                 = 40
+ehns_gpd_maximum_throughput_units = 40
+ehns_alerts_enabled               = true
+ehns_public_network_access        = true
+ehns_private_endpoint_is_present  = true
 
 eventhubs = [
   {

@@ -178,6 +178,18 @@ variable "ehns_maximum_throughput_units" {
   description = "Specifies the maximum number of throughput units when Auto Inflate is Enabled"
 }
 
+variable "ehns_gpd_capacity" {
+  type        = number
+  default     = null
+  description = "Capacity / Throughput Units for the GPD namespace. Defaults to ehns_capacity"
+}
+
+variable "ehns_gpd_maximum_throughput_units" {
+  type        = number
+  default     = null
+  description = "Maximum throughput units for the GPD namespace when Auto Inflate is Enabled. Defaults to ehns_maximum_throughput_units"
+}
+
 variable "ehns_auto_inflate_enabled" {
   type        = bool
   description = "Is Auto Inflate enabled for the EventHub Namespace?"

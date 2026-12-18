@@ -6,8 +6,8 @@ module "eventhub_namespace_observability_gpd" {
   resource_group_name      = azurerm_resource_group.eventhub_observability_rg.name
   auto_inflate_enabled     = var.ehns_auto_inflate_enabled
   sku                      = var.ehns_sku_name
-  capacity                 = var.ehns_capacity
-  maximum_throughput_units = var.ehns_maximum_throughput_units
+  capacity                 = coalesce(var.ehns_gpd_capacity, var.ehns_capacity)
+  maximum_throughput_units = coalesce(var.ehns_gpd_maximum_throughput_units, var.ehns_maximum_throughput_units)
   #zone_redundat is always true
 
   public_network_access_enabled        = var.ehns_public_network_access
