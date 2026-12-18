@@ -139,6 +139,7 @@ variable "pgres_flex_params" {
     zone                                             = number
     backup_retention_days                            = number
     geo_redundant_backup_enabled                     = bool
+    auto_grow_enabled                                = bool
     high_availability_enabled                        = bool
     standby_availability_zone                        = number
     pgbouncer_enabled                                = bool
@@ -241,6 +242,11 @@ variable "gpd_db_name" {
   default     = "apd"
 }
 
+variable "gpd_lifecycle_management_schedule_activated" {
+  type        = bool
+  description = "Whether the GPD lifecycle management schedule trigger is active."
+}
+
 variable "gpd_upload_status_ttl" {
   type        = number
   description = "The default time in seconds to live of SQL container. If present and the value is set to -1, it is equal to infinity, and items don’t expire by default. "
@@ -299,10 +305,11 @@ variable "cidr_subnet_gps_cosmosdb" {
 
 variable "cosmos_gpd_payments_db_params" {
   type = object({
-    kind           = string
-    capabilities   = list(string)
-    offer_type     = string
-    server_version = string
+    burst_capacity_enabled = optional(bool, false)
+    kind                   = string
+    capabilities           = list(string)
+    offer_type             = string
+    server_version         = string
     consistency_policy = object({
       consistency_level       = string
       max_interval_in_seconds = number

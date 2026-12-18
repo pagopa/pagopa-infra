@@ -19,7 +19,7 @@ resource "azurerm_api_management_api_version_set" "api_fdr_nodo_api_internal" {
 }
 
 module "apim_api_fdr_nodo_api_v1_internal" {
-  source = "./.terraform/modules/__v3__/api_management_api"
+  source = "./.terraform/modules/__v4__/api_management_api"
 
   name                  = "${local.project}-fdr-nodo-service-api-internal"
   api_management_name   = local.pagopa_apim_name

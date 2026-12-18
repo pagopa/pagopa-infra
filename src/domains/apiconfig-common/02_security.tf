@@ -88,7 +88,7 @@ resource "azurerm_key_vault_secret" "redis_hostname" {
 # create json letsencrypt inside kv
 # requierd: Docker
 module "letsencrypt_apiconfig" {
-  source = "./.terraform/modules/__v3__/letsencrypt_credential"
+  source = "./.terraform/modules/__v4__/letsencrypt_credential"
 
   prefix            = var.prefix
   env               = var.env_short
