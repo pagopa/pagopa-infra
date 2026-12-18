@@ -266,7 +266,7 @@
               "format": "date",
               "example": "2025-08-19"
             },
-            "description": "End date of the range (format YYYY-MM-DD)"
+            "description": "End date of the range (format YYYY-MM-DD). The range between fromDate and toDate cannot exceed 7 days"
           },
           {
             "in": "query",
@@ -304,7 +304,7 @@
             }
           },
           "400": {
-            "description": "Invalid request or query parameters",
+            "description": "Invalid request or query parameters (e.g. a date range longer than 7 days)",
             "content": {
               "application/json": {
                 "schema": {
