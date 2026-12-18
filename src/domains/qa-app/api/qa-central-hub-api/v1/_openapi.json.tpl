@@ -8126,6 +8126,50 @@
         }
       }
     },
+    "/api/v1/test-lifecycle/scopes/{scope_id}/folders": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Scope Folders",
+        "description": "Subfolders of the scope's root folder that hold feature files, on the base branch.",
+        "operationId": "scope_folders_api_v1_test_lifecycle_scopes__scope_id__folders_get",
+        "parameters": [
+          {
+            "name": "scope_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Scope Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlScopeFolders"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/test-lifecycle/category-tags": {
       "get": {
         "tags": [
@@ -10566,6 +10610,72 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Declare Test Object",
+        "description": "Declares a test object before any test result carries its name.",
+        "operationId": "declare_test_object_api_v1_test_lifecycle_test_objects_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TlTestObjectCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlTestObjectOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-lifecycle/result-suites": {
+      "get": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "List Result Suites",
+        "description": "Test suite names the results carry: what a traceability object can take results from.",
+        "operationId": "list_result_suites_api_v1_test_lifecycle_result_suites_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response List Result Suites Api V1 Test Lifecycle Result Suites Get"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/test-lifecycle/test-objects/{test_object_id}": {
@@ -10607,6 +10717,41 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "test-lifecycle"
+        ],
+        "summary": "Delete Test Object",
+        "description": "Deletes a traceability object that has no scope, requirement nor document.",
+        "operationId": "delete_test_object_api_v1_test_lifecycle_test_objects__test_object_id__delete",
+        "parameters": [
+          {
+            "name": "test_object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
           },
           "422": {
             "description": "Validation Error",
@@ -21494,6 +21639,11 @@
           "exists_on_base": {
             "type": "boolean",
             "title": "Exists On Base"
+          },
+          "outside_scope": {
+            "type": "boolean",
+            "title": "Outside Scope",
+            "default": false
           }
         },
         "type": "object",
@@ -22617,6 +22767,31 @@
         ],
         "title": "TlScopeCreate"
       },
+      "TlScopeFolders": {
+        "properties": {
+          "root": {
+            "title": "Root",
+            "type": "string",
+            "nullable": true
+          },
+          "folders": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Folders",
+            "default": []
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "TlScopeFolders",
+        "description": "Subfolders of a scope's root folder holding feature files, relative to it (`\"\"` = the\nroot). `available` is false when the repository could not be read."
+      },
       "TlScopeOrder": {
         "properties": {
           "scope_ids": {
@@ -22997,6 +23172,20 @@
         "title": "TlTagCleanupRow",
         "description": "A scenario that carries test-type tags (they belong to the file)."
       },
+      "TlTestObjectCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "TlTestObjectCreate",
+        "description": "An empty traceability object, linked to scopes and suites afterwards."
+      },
       "TlTestObjectOut": {
         "properties": {
           "id": {
@@ -23018,6 +23207,19 @@
             "title": "Reference Env",
             "type": "string",
             "nullable": true
+          },
+          "result_sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Result Sources",
+            "default": []
+          },
+          "has_runs": {
+            "type": "boolean",
+            "title": "Has Runs",
+            "default": false
           }
         },
         "type": "object",
@@ -23025,7 +23227,7 @@
           "name"
         ],
         "title": "TlTestObjectOut",
-        "description": "A component under test: `id` is None while no scope or requirement uses it yet."
+        "description": "A traceability object (`id` set) or a name only known from the test results or the Status\nPage (`id` None)."
       },
       "TlTestObjectPatch": {
         "properties": {
@@ -23038,11 +23240,20 @@
             "title": "Name",
             "type": "string",
             "nullable": true
+          },
+          "result_sources": {
+            "title": "Result Sources",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "nullable": true
           }
         },
         "type": "object",
         "title": "TlTestObjectPatch",
-        "description": "Only the fields sent are changed. `name` must be a candidate; if a test object with that\nname already exists the two are merged."
+        "description": "Only the fields sent are changed. A new `name` renames the object; if one with that name\nalready exists the two are merged. `result_sources` replaces the list: every name must be\ncarried by some test suite."
       },
       "TlTraceCard": {
         "properties": {
@@ -23185,6 +23396,14 @@
             "title": "Reference Env",
             "type": "string",
             "nullable": true
+          },
+          "result_sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Result Sources",
+            "default": []
           },
           "initiative_summaries": {
             "items": {
