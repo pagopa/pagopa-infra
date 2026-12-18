@@ -1,0 +1,24 @@
+<fragment>
+
+        <set-variable name="paymentStatus_userId" value="@(context.User?.Id ?? "NONE")" />
+
+        <choose>
+                <!-- Ecommerce -->
+                <when condition="@(string.Equals(context.Variables.GetValueOrDefault<string>("paymentStatus_userId"), "ecommerce-touchpoint", StringComparison.OrdinalIgnoreCase))">
+                        <set-query-parameter name="caller" exists-action="override">
+                                <value>ecommerce</value>
+                        </set-query-parameter>
+                </when>
+                <!-- Ecommerce WatchDog -->
+                <when condition="@(string.Equals(context.Variables.GetValueOrDefault<string>("paymentStatus_userId"), "ecommerce-watchdog", StringComparison.OrdinalIgnoreCase))">
+                        <set-query-parameter name="caller" exists-action="override">
+                                <value>ecommerce-watchdog</value>
+                        </set-query-parameter>
+                </when>
+                <otherwise>
+                        <set-query-parameter name="caller" exists-action="override">
+                                <value>UNKNOWN</value>
+                        </set-query-parameter>
+                </otherwise>
+        </choose>
+</fragment>
