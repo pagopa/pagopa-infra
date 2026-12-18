@@ -199,6 +199,8 @@ resource "azurerm_api_management_api_operation_policy" "io_calculate_fee_v2" {
       wallet-basepath    = local.wallet_hostname
     }
   )
+
+  depends_on = [azurerm_api_management_policy_fragment.calculate_fees_disabled_psps_filter]
 }
 
 resource "azurerm_api_management_api_operation_policy" "create_transactions_v2" {

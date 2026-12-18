@@ -222,3 +222,9 @@ variable "dns_zone_prefix" {
   default     = null
   description = "The dns subdomain."
 }
+
+variable "ecommerce_calculate_fees_disabled_psp_ids" {
+  type        = list(string)
+  default     = []
+  description = "List of idPsp whose bundles are removed by APIM from calculate fees responses (checkout v2 and IO v2)"
+}
