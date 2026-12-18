@@ -1,0 +1,118 @@
+[
+    {
+        "name": "REQ_TIMESTAMP",
+        "type": "datetime"
+    },
+    {
+        "name": "RESP_TIMESTAMP",
+        "type": "datetime"
+    },
+    {
+        "name": "DURATION_MS",
+        "type": "long"
+    },
+    {
+        "name": "IS_TIMEOUT",
+        "type": "bool"
+    },
+    {
+        "name": "NAV",
+        "type": "string"
+    },
+    {
+        "name": "ID_DOMINIO",
+        "type": "string"
+    },
+    {
+        "name": "IUV",
+        "type": "string"
+    },
+    {
+        "name": "TOKEN",
+        "type": "string"
+    },
+    {
+        "name": "ID_DOMINIO_CART",
+        "type": "string"
+    },
+    {
+        "name": "IUV_CART",
+        "type": "string"
+    },
+    {
+        "name": "CREDITOR_REFERENCE_ID",
+        "type": "string"
+    },
+    {
+        "name": "AMOUNT_PAYMENT",
+        "type": "real"
+    },
+    {
+        "name": "PAYMENT_POSITION",
+        "type": "int"
+    },
+    {
+        "name": "GRAND_TOTAL",
+        "type": "real"
+    },
+    {
+        "name": "FEE",
+        "type": "real"
+    },
+    {
+        "name": "ID_BUNDLE",
+        "type": "string"
+    },
+    {
+        "name": "TRANSACTION_ID",
+        "type": "string"
+    },
+    {
+        "name": "PSP",
+        "type": "string"
+    },
+    {
+        "name": "INTERMEDIARIO_PSP",
+        "type": "string"
+    },
+    {
+        "name": "CANALE",
+        "type": "string"
+    },
+    {
+        "name": "INTERMEDIARIO_PA",
+        "type": "string"
+    },
+    {
+        "name": "STAZIONE",
+        "type": "string"
+    },
+    {
+        "name": "TIPO_EVENTO",
+        "type": "string"
+    },
+    {
+        "name": "SESSION_ID",
+        "type": "string"
+    },
+    {
+        "name": "REQ_UNIQUE_ID",
+        "type": "string"
+    },
+    {
+        "name": "RESP_UNIQUE_ID",
+        "type": "string"
+    },
+    {
+        "name": "SERVICE_IDENTIFIER",
+        "type": "string"
+    },
+    {
+        "name": "OUTCOME_RESP",
+        "type": "string"
+    },
+    {
+        "name": "FAULT_CODE",
+        "type": "string"
+    }
+]

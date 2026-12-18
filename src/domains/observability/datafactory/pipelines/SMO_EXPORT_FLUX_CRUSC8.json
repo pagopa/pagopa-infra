@@ -1,0 +1,127 @@
+{
+    "name": "Export IUV Rendicontati",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Imposto il nome del path",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".export compressed to csv (\n    h\"https://${storage_name}.blob.core.windows.net/fdr-export/@{variables('path_storage')}/;managed_identity=system\"\n) \nwith (\n    distribution = \"single\",\n    includeHeaders = \"firstrecord\",\n    namePrefix = \"IUV_RENDICONTATI\",\n    compressionType = \"gzip\",\n    sizeLimit = 300000000\n) <|\nIUV_RENDICONTATI\n| where INSERTED_TIMESTAMP between (datetime('@{variables('date_start')}') .. datetime('@{variables('date_end')}'))",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+},
+{
+    "name": "Imposto la data di inizio",
+    "type": "SetVariable",
+    "dependsOn": [],
+    "policy": {
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "variableName": "date_start",
+        "value": {
+            "value": "@addDays(startOfDay(pipeline().parameters.date_trigger), -1)",
+            "type": "Expression"
+        }
+    }
+},
+{
+    "name": "Imposto la data di fine",
+    "type": "SetVariable",
+    "dependsOn": [
+        {
+            "activity": "Imposto la data di inizio",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "variableName": "date_end",
+        "value": {
+            "value": "@addMinutes(variables('date_start'), 1440)",
+            "type": "Expression"
+        }
+    }
+},
+{
+    "name": "Imposto il nome del path",
+    "type": "SetVariable",
+    "dependsOn": [
+        {
+            "activity": "Imposto la data di fine",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "variableName": "path_storage",
+        "value": {
+            "value": "@formatDateTime(pipeline().parameters.date_trigger,'ddMMyyyy')",
+            "type": "Expression"
+        }
+    }
+},
+{
+    "name": "Export Flussi Rendicontazione",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Export IUV Rendicontati",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".export compressed to csv (\n    h\"https://${storage_name}.blob.core.windows.net/fdr-export/@{variables('path_storage')}/;managed_identity=system\"\n) \nwith (\n    distribution = \"single\",\n    includeHeaders = \"firstrecord\",\n    namePrefix = \"FLUSSI_RENDICONTAZIONE\",\n    compressionType = \"gzip\",\n    sizeLimit = 300000000\n) <|\nFLUSSI_RENDICONTAZIONE\n| where INSERTED_TIMESTAMP between (datetime('@{variables('date_start')}') .. datetime('@{variables('date_end')}'))",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+}

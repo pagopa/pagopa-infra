@@ -1,0 +1,138 @@
+[
+    {
+        "name": "EXT_REQ_TIMESTAMP",
+        "type": "datetime"
+    },
+    {
+        "name": "EXT_RESP_TIMESTAMP",
+        "type": "datetime"
+    },
+    {
+        "name": "INT_REQ_TIMESTAMP",
+        "type": "datetime"
+    },
+    {
+        "name": "INT_RESP_TIMESTAMP",
+        "type": "datetime"
+    },
+    {
+        "name": "ID_DOMINIO",
+        "type": "string"
+    },
+    {
+        "name": "INTERMEDIARIO_PA",
+        "type": "string"
+    },
+    {
+        "name": "STAZIONE",
+        "type": "string"
+    },
+    {
+        "name": "PSP",
+        "type": "string"
+    },
+    {
+        "name": "INTERMEDIARIO_PSP",
+        "type": "string"
+    },
+    {
+        "name": "CANALE",
+        "type": "string"
+    },
+    {
+        "name": "EXT_DURATION_MS",
+        "type": "long"
+    },
+    {
+        "name": "EXT_IS_TIMEOUT",
+        "type": "bool"
+    },
+    {
+        "name": "INT_DURATION_MS",
+        "type": "long"
+    },
+    {
+        "name": "INT_IS_TIMEOUT",
+        "type": "bool"
+    },
+    {
+        "name": "EXT_TIPO_EVENTO",
+        "type": "string"
+    },
+    {
+        "name": "INT_TIPO_EVENTO",
+        "type": "string"
+    },
+    {
+        "name": "TIME_FOR_REQUEST_MS",
+        "type": "long"
+    },
+    {
+        "name": "TIME_FOR_RESPONSE_MS",
+        "type": "long"
+    },
+    {
+        "name": "IS_SYNC_METHOD_CALLED",
+        "type": "bool"
+    },
+    {
+        "name": "PT_WEIGHT_ON_CALL",
+        "type": "real"
+    },
+    {
+        "name": "NAV",
+        "type": "string"
+    },
+    {
+        "name": "IUV",
+        "type": "string"
+    },
+    {
+        "name": "TOKEN",
+        "type": "string"
+    },
+    {
+        "name": "CREDITOR_REFERENCE_ID",
+        "type": "string"
+    },
+    {
+        "name": "EXT_OUTCOME",
+        "type": "string"
+    },
+    {
+        "name": "EXT_FAULT_CODE",
+        "type": "string"
+    },
+    {
+        "name": "INT_OUTCOME",
+        "type": "string"
+    },
+    {
+        "name": "INT_FAULT_CODE",
+        "type": "string"
+    },
+    {
+        "name": "EXT_REQ_UNIQUE_ID",
+        "type": "string"
+    },
+    {
+        "name": "EXT_RESP_UNIQUE_ID",
+        "type": "string"
+    },
+    {
+        "name": "INT_REQ_UNIQUE_ID",
+        "type": "string"
+    },
+    {
+        "name": "INT_RESP_UNIQUE_ID",
+        "type": "string"
+    },
+    {
+        "name": "SESSION_ID",
+        "type": "string"
+    },
+    {
+        "name": "SERVICE_IDENTIFIER",
+        "type": "string"
+    }
+]
