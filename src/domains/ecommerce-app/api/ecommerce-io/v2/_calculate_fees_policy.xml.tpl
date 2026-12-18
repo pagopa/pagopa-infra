@@ -140,6 +140,19 @@
                     </otherwise>
                 </choose>
             </when>
+            <otherwise>
+                <return-response>
+                    <set-status code="400" reason="Bad Request" />
+                    <set-header name="Content-Type" exists-action="override">
+                        <value>application/json</value>
+                    </set-header>
+                    <set-body>{
+                        "title": "Bad Request",
+                        "status": 400,
+                        "detail": "Missing orderId or walletId for card payment",
+                    }</set-body>
+                </return-response>
+            </otherwise>
         </choose>
         <set-query-parameter name="maxOccurrences" exists-action="override">
             <value>100</value>
