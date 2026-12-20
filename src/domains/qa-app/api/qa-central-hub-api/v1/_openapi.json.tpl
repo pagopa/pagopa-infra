@@ -10804,32 +10804,6 @@
         }
       }
     },
-    "/api/v1/test-lifecycle/result-suites": {
-      "get": {
-        "tags": [
-          "test-lifecycle"
-        ],
-        "summary": "List Result Suites",
-        "description": "Test suite names the results carry: what a traceability object can take results from.",
-        "operationId": "list_result_suites_api_v1_test_lifecycle_result_suites_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array",
-                  "title": "Response List Result Suites Api V1 Test Lifecycle Result Suites Get"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/test-lifecycle/test-objects/{test_object_id}": {
       "patch": {
         "tags": [
@@ -19928,6 +19902,16 @@
           "name": {
             "type": "string",
             "title": "Name"
+          },
+          "result_suite": {
+            "title": "Result Suite",
+            "type": "string",
+            "nullable": true
+          },
+          "has_results": {
+            "type": "boolean",
+            "title": "Has Results",
+            "default": false
           }
         },
         "type": "object",
@@ -19936,7 +19920,8 @@
           "code",
           "name"
         ],
-        "title": "TlContributingScope"
+        "title": "TlContributingScope",
+        "description": "A scope linked to a traceability object: its scenarios cover the requirements."
       },
       "TlDeleteAffectedFeature": {
         "properties": {
@@ -23543,7 +23528,7 @@
           "name"
         ],
         "title": "TlTestObjectCreate",
-        "description": "An empty traceability object, linked to scopes and suites afterwards."
+        "description": "An empty traceability object, linked to scopes afterwards."
       },
       "TlTestObjectOut": {
         "properties": {
@@ -23566,14 +23551,6 @@
             "title": "Reference Env",
             "type": "string",
             "nullable": true
-          },
-          "result_sources": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Result Sources",
-            "default": []
           },
           "has_runs": {
             "type": "boolean",
@@ -23599,20 +23576,11 @@
             "title": "Name",
             "type": "string",
             "nullable": true
-          },
-          "result_sources": {
-            "title": "Result Sources",
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "maxItems": 20,
-            "nullable": true
           }
         },
         "type": "object",
         "title": "TlTestObjectPatch",
-        "description": "Only the fields sent are changed. A new `name` renames the object; if one with that name\nalready exists the two are merged. `result_sources` replaces the list: every name must be\ncarried by some test suite."
+        "description": "Only the fields sent are changed. A new `name` renames the object; if one with that name\nalready exists the two are merged."
       },
       "TlTraceCard": {
         "properties": {
@@ -23676,6 +23644,14 @@
             "title": "Env",
             "type": "string",
             "nullable": true
+          },
+          "contributing_scopes": {
+            "items": {
+              "$ref": "#/components/schemas/TlContributingScope"
+            },
+            "type": "array",
+            "title": "Contributing Scopes",
+            "default": []
           }
         },
         "type": "object",
@@ -23751,18 +23727,18 @@
             "type": "string",
             "nullable": true
           },
+          "contributing_scopes": {
+            "items": {
+              "$ref": "#/components/schemas/TlContributingScope"
+            },
+            "type": "array",
+            "title": "Contributing Scopes",
+            "default": []
+          },
           "reference_env": {
             "title": "Reference Env",
             "type": "string",
             "nullable": true
-          },
-          "result_sources": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Result Sources",
-            "default": []
           },
           "initiative_summaries": {
             "items": {
@@ -23770,14 +23746,6 @@
             },
             "type": "array",
             "title": "Initiative Summaries",
-            "default": []
-          },
-          "contributing_scopes": {
-            "items": {
-              "$ref": "#/components/schemas/TlContributingScope"
-            },
-            "type": "array",
-            "title": "Contributing Scopes",
             "default": []
           },
           "environments_available": {
