@@ -374,12 +374,57 @@
               }
             }
           },
+          "404": {
+            "description": "No wallet found for input search criteria",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "title": "Not found",
+                  "status": 404,
+                  "detail": "No wallet found for input search criteria"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Wallet found but its status prevents deletions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "title": "Unable to deactivate wallet contract",
+                  "status": 409,
+                  "detail": "Wallet is VALIDATED"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Database error",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemJson"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "title": "Bad Gateway",
+                  "status": 502,
+                  "detail": "Unable to deactivate wallet"
                 }
               }
             }
