@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "pagoPA POSGW - transactions handler API",
+    "title": "pagoPA posgw - transactions handler API",
     "description": "API exposed to POS gateway components to manage the POS payment transaction lifecycle",
     "version": "1.0.0"
   },

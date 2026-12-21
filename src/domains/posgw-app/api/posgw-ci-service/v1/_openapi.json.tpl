@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "pagoPA POSGW - CI service API",
+    "title": "pagoPA posgw - CI service API",
     "description": "API exposed to creditor institutions to integrate with the POS gateway flow",
     "version": "1.0.0"
   },

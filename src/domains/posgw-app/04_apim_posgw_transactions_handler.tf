@@ -6,8 +6,8 @@ module "apim_posgw_transactions_handler_product" {
   source = "./.terraform/modules/__v4__/api_management_product"
 
   product_id   = "posgw-transactions-handler"
-  display_name = "POSGW pagoPA transactions handler"
-  description  = "Product for POSGW pagoPA transactions handler"
+  display_name = "posgw pagoPA transactions handler"
+  description  = "Product for posgw pagoPA transactions handler"
 
   api_management_name = local.apim_name
   resource_group_name = local.apim_rg_name
@@ -25,7 +25,7 @@ module "apim_posgw_transactions_handler_product" {
 ####################################
 locals {
   apim_posgw_transactions_handler_api = {
-    display_name          = "pagoPA POSGW - transactions handler API"
+    display_name          = "pagoPA posgw - transactions handler API"
     description           = "API exposed to POS gateway components to manage the POS payment transaction lifecycle"
     path                  = "posgw/transactions-handler"
     subscription_required = true
