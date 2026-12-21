@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "pagoPA posgw - CI service API",
+    "title": "pagoPA POSGW - CI service API",
     "description": "API exposed to creditor institutions to integrate with the POS gateway flow",
     "version": "1.0.0"
   },
@@ -13,7 +13,7 @@
   "tags": [
     {
       "name": "pagopa-pos-gateway-layer",
-      "description": "APIs exposed by pagopa POS Gateway layer for CI integration"
+      "description": "APIs exposed by pagoPA POS Gateway layer for CI integration"
     }
   ],
   "externalDocs": {
@@ -26,6 +26,131 @@
     }
   ],
   "paths": {
+    "/pos/sessions": {
+      "post": {
+        "security": [
+          {
+            "PagopaApiKeyAuth": []
+          }
+        ],
+        "tags": [
+          "pagopa-pos-gateway-layer"
+        ],
+        "summary": "Initialize POS gateway payment session",
+        "description": "Create POS gateway payment session and optionally retrieving available POS terminals",
+        "operationId": "ciInitSession",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/includeTerminals"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PosSessionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation completed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PosSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Formally invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 400,
+                  "detail": "Bad Request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No result found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 404,
+                  "detail": "Not Found"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 500,
+                  "detail": "Internal server error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 502,
+                  "detail": "Bad Gateway"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 504,
+                  "detail": "Gateway timeout"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/pos/terminals": {
       "post": {
         "tags": [
@@ -139,6 +264,15 @@
           "format": "uuid"
         },
         "description": "Subsequent API call correlation field. This should be the same for all APIs invoked in a given user session to track each call and for troubleshooting"
+      },
+      "includeTerminals": {
+        "name": "includeTerminals",
+        "in": "query",
+        "required": false,
+        "description": "If true, get all the available terminals",
+        "schema": {
+          "type": "boolean"
+        }
       }
     },
     "schemas": {
@@ -253,6 +387,25 @@
           }
         }
       },
+      "PosSessionResponse": {
+        "type": "object",
+        "properties": {
+          "terminals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PosTerminal"
+            },
+            "minItems": 0
+          },
+          "sessionId": {
+            "$ref": "#/components/schemas/SessionId"
+          }
+        },
+        "required": [
+          "terminals",
+          "sessionId"
+        ]
+      },
       "PosTerminal": {
         "type": "object",
         "required": [
@@ -281,6 +434,11 @@
         "minLength": 8,
         "maxLength": 8,
         "example": "POS00001"
+      },
+      "SessionId": {
+        "type": "string",
+        "description": "unique identifier of the POS Gateway payment session",
+        "format": "uuid"
       },
       "PosTerminalDescription": {
         "type": "string",
