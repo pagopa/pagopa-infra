@@ -95,30 +95,32 @@
                 "content": {
                   "options": {
                     "chart": {
+                      "grouping": {
+                        "dimension": [
+                          "CollectionName",
+                          "CommandName",
+                          "Region"
+                        ],
+                        "sort": 2,
+                        "top": 10
+                      },
                       "metrics": [
                         {
-                          "resourceMetadata": {
-                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-itn-pay-wallet-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-itn-pay-wallet-cosmos-account"
-                          },
-                          "name": "MongoRequests",
                           "aggregationType": 7,
-                          "namespace": "microsoft.documentdb/databaseaccounts",
                           "metricVisualization": {
                             "displayName": "Mongo Requests",
                             "resourceDisplayName": "pagopa-p-itn-pay-wallet-cosmos-account"
+                          },
+                          "name": "MongoRequests",
+                          "namespace": "microsoft.documentdb/databaseaccounts",
+                          "resourceMetadata": {
+                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-itn-pay-wallet-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-itn-pay-wallet-cosmos-account"
                           }
                         }
                       ],
                       "title": "[payment-wallet] - Mongo Requests for pagopa-p-itn-pay-wallet-cosmos-account for update operation - all commands per region performed on all collections",
                       "titleKind": 2,
                       "visualization": {
-                        "chartType": 2,
-                        "legendVisualization": {
-                          "hideHoverCard": false,
-                          "hideLabelNames": true,
-                          "isVisible": true,
-                          "position": 2
-                        },
                         "axisVisualization": {
                           "x": {
                             "axisType": 2,
@@ -129,16 +131,14 @@
                             "isVisible": true
                           }
                         },
-                        "disablePinning": true
-                      },
-                      "grouping": {
-                        "dimension": [
-                          "CollectionName",
-                          "CommandName",
-                          "Region"
-                        ],
-                        "sort": 2,
-                        "top": 10
+                        "chartType": 2,
+                        "disablePinning": true,
+                        "legendVisualization": {
+                          "hideHoverCard": false,
+                          "hideLabelNames": true,
+                          "isVisible": true,
+                          "position": 2
+                        }
                       }
                     }
                   }
@@ -294,6 +294,11 @@
                           }
                         },
                         "disablePinning": true
+                      },
+                      "grouping": {
+                        "dimension": "Region",
+                        "sort": 2,
+                        "top": 10
                       }
                     }
                   }
@@ -402,30 +407,28 @@
                 "content": {
                   "options": {
                     "chart": {
+                      "grouping": {
+                        "dimension": "Region",
+                        "sort": 2,
+                        "top": 10
+                      },
                       "metrics": [
                         {
-                          "resourceMetadata": {
-                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-itn-pay-wallet-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-itn-pay-wallet-cosmos-account"
-                          },
-                          "name": "NormalizedRUConsumption",
                           "aggregationType": 3,
-                          "namespace": "microsoft.documentdb/databaseaccounts",
                           "metricVisualization": {
                             "displayName": "Normalized RU Consumption",
                             "resourceDisplayName": "pagopa-p-itn-pay-wallet-cosmos-account"
+                          },
+                          "name": "NormalizedRUConsumption",
+                          "namespace": "microsoft.documentdb/databaseaccounts",
+                          "resourceMetadata": {
+                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-itn-pay-wallet-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-itn-pay-wallet-cosmos-account"
                           }
                         }
                       ],
                       "title": "[payment-wallet] - Mongo max Normalized consumption for pagopa-p-itn-pay-wallet-cosmos-account per region",
                       "titleKind": 2,
                       "visualization": {
-                        "chartType": 2,
-                        "legendVisualization": {
-                          "hideHoverCard": false,
-                          "hideLabelNames": true,
-                          "isVisible": true,
-                          "position": 2
-                        },
                         "axisVisualization": {
                           "x": {
                             "axisType": 2,
@@ -436,12 +439,14 @@
                             "isVisible": true
                           }
                         },
-                        "disablePinning": true
-                      },
-                      "grouping": {
-                        "dimension": "Region",
-                        "sort": 2,
-                        "top": 10
+                        "chartType": 2,
+                        "disablePinning": true,
+                        "legendVisualization": {
+                          "hideHoverCard": false,
+                          "hideLabelNames": true,
+                          "isVisible": true,
+                          "position": 2
+                        }
                       }
                     }
                   }
@@ -587,21 +592,14 @@
                         "disablePinning": true
                       },
                       "grouping": {
-                        "dimension": "PhysicalPartitionId",
+                        "dimension": [
+                          "PhysicalPartitionId",
+                          "Region"
+                        ],
                         "sort": 2,
                         "top": 50
                       }
                     }
-                  }
-                }
-              },
-              "filters": {
-                "DatabaseName": {
-                  "model": {
-                    "operator": "equals",
-                    "values": [
-                      "payment-wallet"
-                    ]
                   }
                 }
               }
@@ -630,30 +628,32 @@
                 "content": {
                   "options": {
                     "chart": {
+                      "grouping": {
+                        "dimension": [
+                          "CollectionName",
+                          "DatabaseName",
+                          "Region"
+                        ],
+                        "sort": 2,
+                        "top": 10
+                      },
                       "metrics": [
                         {
-                          "resourceMetadata": {
-                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-itn-pay-wallet-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-itn-pay-wallet-cosmos-account"
-                          },
-                          "name": "DataUsage",
                           "aggregationType": 1,
-                          "namespace": "microsoft.documentdb/databaseaccounts",
                           "metricVisualization": {
                             "displayName": "Data Usage",
                             "resourceDisplayName": "pagopa-p-itn-pay-wallet-cosmos-account"
+                          },
+                          "name": "DataUsage",
+                          "namespace": "microsoft.documentdb/databaseaccounts",
+                          "resourceMetadata": {
+                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-itn-pay-wallet-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-itn-pay-wallet-cosmos-account"
                           }
                         }
                       ],
                       "title": "Data Usage split by collection, database and region",
                       "titleKind": 2,
                       "visualization": {
-                        "chartType": 2,
-                        "legendVisualization": {
-                          "hideHoverCard": false,
-                          "hideLabelNames": true,
-                          "isVisible": true,
-                          "position": 2
-                        },
                         "axisVisualization": {
                           "x": {
                             "axisType": 2,
@@ -664,16 +664,14 @@
                             "isVisible": true
                           }
                         },
-                        "disablePinning": true
-                      },
-                      "grouping": {
-                        "dimension": [
-                          "CollectionName",
-                          "DatabaseName",
-                          "Region"
-                        ],
-                        "sort": 2,
-                        "top": 10
+                        "chartType": 2,
+                        "disablePinning": true,
+                        "legendVisualization": {
+                          "hideHoverCard": false,
+                          "hideLabelNames": true,
+                          "isVisible": true,
+                          "position": 2
+                        }
                       }
                     }
                   }
@@ -704,30 +702,32 @@
                 "content": {
                   "options": {
                     "chart": {
+                      "grouping": {
+                        "dimension": [
+                          "CollectionName",
+                          "DatabaseName",
+                          "Region"
+                        ],
+                        "sort": 2,
+                        "top": 10
+                      },
                       "metrics": [
                         {
-                          "resourceMetadata": {
-                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-itn-pay-wallet-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-itn-pay-wallet-cosmos-account"
-                          },
-                          "name": "DocumentCount",
                           "aggregationType": 1,
-                          "namespace": "microsoft.documentdb/databaseaccounts",
                           "metricVisualization": {
                             "displayName": "Document Count",
                             "resourceDisplayName": "pagopa-p-itn-pay-wallet-cosmos-account"
+                          },
+                          "name": "DocumentCount",
+                          "namespace": "microsoft.documentdb/databaseaccounts",
+                          "resourceMetadata": {
+                            "id": "/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourceGroups/pagopa-p-itn-pay-wallet-cosmosdb-rg/providers/Microsoft.DocumentDB/databaseAccounts/pagopa-p-itn-pay-wallet-cosmos-account"
                           }
                         }
                       ],
                       "title": "Document Count split by collection, database and region",
                       "titleKind": 2,
                       "visualization": {
-                        "chartType": 2,
-                        "legendVisualization": {
-                          "hideHoverCard": false,
-                          "hideLabelNames": true,
-                          "isVisible": true,
-                          "position": 2
-                        },
                         "axisVisualization": {
                           "x": {
                             "axisType": 2,
@@ -738,16 +738,14 @@
                             "isVisible": true
                           }
                         },
-                        "disablePinning": true
-                      },
-                      "grouping": {
-                        "dimension": [
-                          "CollectionName",
-                          "DatabaseName",
-                          "Region"
-                        ],
-                        "sort": 2,
-                        "top": 10
+                        "chartType": 2,
+                        "disablePinning": true,
+                        "legendVisualization": {
+                          "hideHoverCard": false,
+                          "hideLabelNames": true,
+                          "isVisible": true,
+                          "position": 2
+                        }
                       }
                     }
                   }
@@ -785,12 +783,12 @@
                 "value": "Past 4 hours"
               },
               "filteredPartIds": [
-                "StartboardPart-MonitorChartPart-0543dab1-16c3-4d28-9d54-d699375cf367",
-                "StartboardPart-MonitorChartPart-0543dab1-16c3-4d28-9d54-d699375cf369",
-                "StartboardPart-MonitorChartPart-0543dab1-16c3-4d28-9d54-d699375cf36b",
-                "StartboardPart-MonitorChartPart-0543dab1-16c3-4d28-9d54-d699375cf36d",
-                "StartboardPart-MonitorChartPart-0543dab1-16c3-4d28-9d54-d699375cf36f",
-                "StartboardPart-MonitorChartPart-0543dab1-16c3-4d28-9d54-d699375cf371"
+                "StartboardPart-MonitorChartPart-8020cd8b-fba7-45c0-8e4f-df48bc62f685",
+                "StartboardPart-MonitorChartPart-8020cd8b-fba7-45c0-8e4f-df48bc62f687",
+                "StartboardPart-MonitorChartPart-8020cd8b-fba7-45c0-8e4f-df48bc62f689",
+                "StartboardPart-MonitorChartPart-8020cd8b-fba7-45c0-8e4f-df48bc62f68b",
+                "StartboardPart-MonitorChartPart-8020cd8b-fba7-45c0-8e4f-df48bc62f68d",
+                "StartboardPart-MonitorChartPart-8020cd8b-fba7-45c0-8e4f-df48bc62f68f"
               ]
             }
           }
