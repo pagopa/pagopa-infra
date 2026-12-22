@@ -815,3 +815,22 @@ resource "azurerm_api_management_named_value" "ecommerce_jwt_issuer_api_key_valu
   value               = var.ecommerce_jwt_issuer_api_key_use_primary ? data.azurerm_key_vault_secret.ecommerce_jwt_issuer_service_primary_api_key.value : data.azurerm_key_vault_secret.ecommerce_jwt_issuer_service_secondary_api_key.value
   secret              = true
 }
+
+###############
+## Fragments ##
+###############
+
+data "azurerm_api_management" "apim" {
+  name                = local.pagopa_apim_name
+  resource_group_name = local.pagopa_apim_rg
+}
+
+resource "azurerm_api_management_policy_fragment" "calculate_fees_disabled_psps_filter" {
+  api_management_id = data.azurerm_api_management.apim.id
+  name              = "ecommerce-calculate-fees-disabled-psps-filter"
+  description       = "Removes bundles of disabled PSPs from calculate fees responses"
+  format            = "rawxml"
+  value = templatefile("./api/fragments/_fragment_calculate_fees_disabled_psps_filter.xml.tpl", {
+    disabled_psp_ids = var.ecommerce_calculate_fees_disabled_psp_ids
+  })
+}

@@ -235,6 +235,8 @@ resource "azurerm_api_management_api_operation_policy" "get_fees_v2" {
     ecommerce_ingress_hostname = local.ecommerce_hostname
     wallet_ingress_hostname    = local.wallet_hostname
   })
+
+  depends_on = [azurerm_api_management_policy_fragment.calculate_fees_disabled_psps_filter]
 }
 
 resource "azurerm_api_management_api_operation_policy" "post_payment_methods_v2" {

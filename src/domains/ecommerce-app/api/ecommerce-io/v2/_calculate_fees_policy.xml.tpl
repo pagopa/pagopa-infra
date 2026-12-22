@@ -179,6 +179,7 @@
     </inbound>
     <outbound>
         <base />
+        <include-fragment fragment-id="ecommerce-calculate-fees-disabled-psps-filter" />
     </outbound>
     <backend>
         <base />
