@@ -1,5 +1,5 @@
 module "afm_storage" {
-  source = "./.terraform/modules/__v3__/storage_account"
+  source = "./.terraform/modules/__v4__/storage_account"
 
   name                            = replace("${local.project}-sa", "-", "")
   account_kind                    = var.afm_storage_params.kind
@@ -24,6 +24,12 @@ module "afm_storage" {
   }
 
   tags = module.tag_config.tags
+}
+
+resource "azurerm_storage_container" "bin_table_backups" {
+  name                  = "bin-table-backups"
+  storage_account_name  = module.afm_storage.name
+  container_access_type = "private"
 }
 
 resource "azurerm_storage_table" "issuer_range_table" {
