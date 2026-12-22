@@ -92,20 +92,6 @@
               }
             }
           },
-          "404": {
-            "description": "No result found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemJson"
-                },
-                "example": {
-                  "status": 404,
-                  "detail": "Not Found"
-                }
-              }
-            }
-          },
           "500": {
             "description": "Internal server error",
             "content": {
