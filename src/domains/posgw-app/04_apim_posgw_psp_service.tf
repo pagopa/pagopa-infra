@@ -72,6 +72,17 @@ module "apim_posgw_psp_service_api_v1" {
   depends_on = [module.apim_posgw_ci_service_api_v1]
 }
 
+# DEV only mock with hardcoded responses (triggers in api/posgw-psp-service/v1/README.md): TODO remove it once psp-service is deployed on DEV
+resource "azurerm_api_management_api_operation_policy" "posgw_psp_service_get_pos_terminal_list_mock" {
+  count               = var.env_short == "d" ? 1 : 0
+  api_name            = module.apim_posgw_psp_service_api_v1.name
+  api_management_name = local.apim_name
+  resource_group_name = local.apim_rg_name
+  operation_id        = "getPosTerminalList"
+
+  xml_content = file("./api/posgw-psp-service/v1/get_pos_terminal_list_mock.xml.tpl")
+}
+
 # subscription key for posgw components (ci-service) calling the PSP service API
 resource "azurerm_api_management_subscription" "posgw_psp_service_subkey" {
   api_management_name = data.azurerm_api_management.apim.name
