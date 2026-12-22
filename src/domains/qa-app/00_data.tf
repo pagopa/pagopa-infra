@@ -15,6 +15,11 @@ data "azurerm_key_vault_secret" "dqf_data_sas_token" {
   key_vault_id = data.azurerm_key_vault.key_vault.id
 }
 
+data "azurerm_key_vault_secret" "core_sftp_dqf_data_sas_token" {
+  name         = "core-sftp-dqf-data-sas-token"
+  key_vault_id = data.azurerm_key_vault.key_vault.id
+}
+
 data "azurerm_key_vault_secret" "qa_hub_google_client_id" {
   name         = "google-client-id"
   key_vault_id = data.azurerm_key_vault.key_vault.id
