@@ -6,11 +6,11 @@ terraform {
     }
     azuread = {
       source  = "hashicorp/azuread"
-      version = "<= 2.6.0"
+      version = "~> 3.1.0"
     }
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "<= 3.45.0"
+      version = "~> 4.16"
     }
     local = {
       source  = "hashicorp/local"
@@ -43,4 +43,9 @@ provider "azurerm" {
 
 locals {
   project = "${var.prefix}-${var.env_short}"
+}
+
+module "__v4__" {
+  # v10.15.0
+  source = "git::https://github.com/pagopa/terraform-azurerm-v4?ref=ab609092efe4bb86255e256e72f04fe4eff56867"
 }

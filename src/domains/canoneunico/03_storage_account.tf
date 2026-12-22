@@ -1,5 +1,5 @@
 module "canoneunico_sa" {
-  source = "git::https://github.com/pagopa/terraform-azurerm-v3.git//storage_account?ref=v7.18.0"
+  source = "./.terraform/modules/__v4__/storage_account"
 
   name                = replace("${local.project}-canoneunico-sa", "-", "")
   resource_group_name = azurerm_resource_group.canoneunico_rg.name

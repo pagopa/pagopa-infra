@@ -6,8 +6,8 @@
 | Name | Version |
 |------|---------|
 | <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | <= 1.12.1 |
-| <a name="requirement_azuread"></a> [azuread](#requirement\_azuread) | <= 2.6.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | <= 3.45.0 |
+| <a name="requirement_azuread"></a> [azuread](#requirement\_azuread) | ~> 3.1.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.16 |
 | <a name="requirement_local"></a> [local](#requirement\_local) | <= 2.4.1 |
 | <a name="requirement_null"></a> [null](#requirement\_null) | <= 3.2.2 |
 | <a name="requirement_time"></a> [time](#requirement\_time) | <= 0.10.0 |
@@ -16,9 +16,10 @@
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_canoneunico_function"></a> [canoneunico\_function](#module\_canoneunico\_function) | git::https://github.com/pagopa/terraform-azurerm-v3.git//function_app | v6.15.2 |
-| <a name="module_canoneunico_function_snet"></a> [canoneunico\_function\_snet](#module\_canoneunico\_function\_snet) | git::https://github.com/pagopa/terraform-azurerm-v3.git//subnet | v6.15.0 |
-| <a name="module_canoneunico_sa"></a> [canoneunico\_sa](#module\_canoneunico\_sa) | git::https://github.com/pagopa/terraform-azurerm-v3.git//storage_account | v7.18.0 |
+| <a name="module___v4__"></a> [\_\_v4\_\_](#module\_\_\_v4\_\_) | git::https://github.com/pagopa/terraform-azurerm-v4 | ab609092efe4bb86255e256e72f04fe4eff56867 |
+| <a name="module_canoneunico_function"></a> [canoneunico\_function](#module\_canoneunico\_function) | ./.terraform/modules/__v4__/function_app | n/a |
+| <a name="module_canoneunico_function_snet"></a> [canoneunico\_function\_snet](#module\_canoneunico\_function\_snet) | ./.terraform/modules/__v4__/subnet | n/a |
+| <a name="module_canoneunico_sa"></a> [canoneunico\_sa](#module\_canoneunico\_sa) | ./.terraform/modules/__v4__/storage_account | n/a |
 | <a name="module_tag_config"></a> [tag\_config](#module\_tag\_config) | ../../tag_config | n/a |
 
 ## Resources
@@ -103,19 +104,21 @@
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | = 1.3.0 |
-| <a name="requirement_azuread"></a> [azuread](#requirement\_azuread) | = 2.6.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 3.30.0, <= 3.53.0 |
-| <a name="requirement_local"></a> [local](#requirement\_local) | >= 2.2.3 |
-| <a name="requirement_time"></a> [time](#requirement\_time) | >= 0.9.0 |
+| <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | <= 1.12.1 |
+| <a name="requirement_azuread"></a> [azuread](#requirement\_azuread) | ~> 3.1.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.16 |
+| <a name="requirement_local"></a> [local](#requirement\_local) | <= 2.4.1 |
+| <a name="requirement_null"></a> [null](#requirement\_null) | <= 3.2.2 |
+| <a name="requirement_time"></a> [time](#requirement\_time) | <= 0.10.0 |
 
 ## Modules
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_canoneunico_function"></a> [canoneunico\_function](#module\_canoneunico\_function) | git::https://github.com/pagopa/terraform-azurerm-v3.git//function_app | v6.15.2 |
-| <a name="module_canoneunico_function_snet"></a> [canoneunico\_function\_snet](#module\_canoneunico\_function\_snet) | git::https://github.com/pagopa/terraform-azurerm-v3.git//subnet | v6.15.0 |
-| <a name="module_canoneunico_sa"></a> [canoneunico\_sa](#module\_canoneunico\_sa) | git::https://github.com/pagopa/terraform-azurerm-v3.git//storage_account | v6.15.2 |
+| <a name="module___v4__"></a> [\_\_v4\_\_](#module\_\_\_v4\_\_) | git::https://github.com/pagopa/terraform-azurerm-v4 | ab609092efe4bb86255e256e72f04fe4eff56867 |
+| <a name="module_canoneunico_function"></a> [canoneunico\_function](#module\_canoneunico\_function) | ./.terraform/modules/__v4__/function_app | n/a |
+| <a name="module_canoneunico_function_snet"></a> [canoneunico\_function\_snet](#module\_canoneunico\_function\_snet) | ./.terraform/modules/__v4__/subnet | n/a |
+| <a name="module_canoneunico_sa"></a> [canoneunico\_sa](#module\_canoneunico\_sa) | ./.terraform/modules/__v4__/storage_account | n/a |
 
 ## Resources
 
