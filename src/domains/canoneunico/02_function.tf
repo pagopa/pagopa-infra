@@ -1,6 +1,6 @@
 ## Function canone unico
 module "canoneunico_function" {
-  source = "git::https://github.com/pagopa/terraform-azurerm-v3.git//function_app?ref=v6.15.2"
+  source = "./.terraform/modules/__v4__/function_app"
 
   resource_group_name                      = azurerm_resource_group.canoneunico_rg.name
   name                                     = "${local.project}-fn-canoneunico"
@@ -11,6 +11,8 @@ module "canoneunico_function" {
   always_on                                = var.canoneunico_function_always_on
   application_insights_instrumentation_key = data.azurerm_application_insights.application_insights.instrumentation_key
   app_service_plan_id                      = azurerm_app_service_plan.canoneunico_service_plan.id
+  app_service_plan_type                    = "external"
+  minimum_tls_version                      = "1.2"
 
   docker = {
     image_name        = var.image_name
@@ -20,7 +22,15 @@ module "canoneunico_function" {
     registry_username = data.azurerm_container_registry.login_server.admin_username
   }
 
-  storage_account_info = var.function_storage_account_info
+  storage_account_info = {
+    account_kind                      = var.function_storage_account_info.account_kind
+    account_tier                      = var.function_storage_account_info.account_tier
+    account_replication_type          = var.function_storage_account_info.account_replication_type
+    access_tier                       = var.function_storage_account_info.access_tier
+    advanced_threat_protection_enable = var.function_storage_account_info.advanced_threat_protection_enable
+    use_legacy_defender_version       = true
+    public_network_access_enabled     = false
+  }
 
   app_settings = {
     FUNCTIONS_WORKER_RUNTIME = "java"
@@ -70,6 +80,7 @@ module "canoneunico_function" {
   depends_on = [
     azurerm_app_service_plan.canoneunico_service_plan
   ]
+
 }
 
 # autoscaling
@@ -131,6 +142,10 @@ resource "azurerm_monitor_autoscale_setting" "canoneunico_function" {
 
     }
 
+  }
+
+  lifecycle {
+    ignore_changes = [target_resource_id]
   }
 }
 

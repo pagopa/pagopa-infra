@@ -6,13 +6,13 @@ resource "azurerm_resource_group" "afm_rg" {
 }
 
 module "afm_marketplace_cosmosdb_snet" {
-  source               = "./.terraform/modules/__v3__/subnet"
+  source               = "./.terraform/modules/__v4__/subnet"
   name                 = "${local.project}-marketplace-cosmosdb-snet"
   address_prefixes     = var.cidr_subnet_afm_marketplace_cosmosdb
   resource_group_name  = local.vnet_resource_group_name
   virtual_network_name = local.vnet_name
 
-  private_endpoint_network_policies_enabled = true
+  private_endpoint_network_policies = "Enabled"
 
   service_endpoints = [
     "Microsoft.Web",
@@ -23,7 +23,7 @@ module "afm_marketplace_cosmosdb_snet" {
 }
 
 module "afm_marketplace_cosmosdb_account" {
-  source = "git::https://github.com/pagopa/terraform-azurerm-v3.git//cosmosdb_account?ref=add-analytical_storage_enabled-2-cosmos"
+  source = "./modules/cosmosdb_account"
 
   name                = "${local.project}-marketplace-cosmos-account"
   location            = var.location
@@ -61,7 +61,7 @@ module "afm_marketplace_cosmosdb_account" {
 
 # cosmosdb database for marketplace
 module "afm_marketplace_cosmosdb_database" {
-  source = "./.terraform/modules/__v3__/cosmosdb_sql_database"
+  source = "./.terraform/modules/__v4__/cosmosdb_sql_database"
 
   name                = "db"
   resource_group_name = azurerm_resource_group.afm_rg.name
@@ -202,7 +202,7 @@ locals {
 
 # cosmosdb container for marketplace
 module "afm_marketplace_cosmosdb_containers" {
-  source = "git::https://github.com/pagopa/terraform-azurerm-v3.git//cosmosdb_sql_container?ref=add-analytical_storage_enabled-2-cosmos"
+  source = "./modules/cosmosdb_sql_container"
 
   for_each = { for c in local.afm_marketplace_cosmosdb_containers : c.name => c }
 
@@ -217,4 +217,3 @@ module "afm_marketplace_cosmosdb_containers" {
 
   autoscale_settings = contains(var.afm_marketplace_cosmos_db_params.capabilities, "EnableServerless") ? null : lookup(each.value, "autoscale_settings", null)
 }
-

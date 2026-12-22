@@ -35,7 +35,7 @@ locals {
   }
 }
 module "apim_afm_marketplace_product" {
-  source = "./.terraform/modules/__v3__/api_management_product"
+  source = "./.terraform/modules/__v4__/api_management_product"
 
   product_id   = "afm-marketplace"
   display_name = local.apim_afm_marketplace_service_api.display_name
@@ -65,7 +65,7 @@ resource "azurerm_api_management_api_version_set" "api_afm_utils_api" {
 }
 
 module "apim_api_afm_utils_v1" {
-  source = "./.terraform/modules/__v3__/api_management_api"
+  source = "./.terraform/modules/__v4__/api_management_api"
 
   name                  = format("%s-afm-utils-api", local.project)
   api_management_name   = local.pagopa_apim_name

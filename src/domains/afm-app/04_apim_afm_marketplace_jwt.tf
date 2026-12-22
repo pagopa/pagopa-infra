@@ -11,7 +11,7 @@ locals {
 }
 
 module "apim_afm_marketplace_jwt_product" {
-  source = "./.terraform/modules/__v3__/api_management_product"
+  source = "./.terraform/modules/__v4__/api_management_product"
 
   product_id   = "afm-marketplace-jwt"
   display_name = local.apim_afm_marketplace_service_api_jwt.display_name
@@ -26,6 +26,6 @@ module "apim_afm_marketplace_jwt_product" {
 
   policy_xml = templatefile("./api_product/marketplace/_base_policy_jwt.xml", {
     pagopa_tenant_id       = data.azurerm_client_config.current.tenant_id,
-    apiconfig_fe_client_id = data.azuread_application.apiconfig-fe.application_id
+    apiconfig_fe_client_id = data.azuread_application.apiconfig-fe.client_id
   })
 }
