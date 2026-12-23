@@ -1013,6 +1013,61 @@
         }
       }
     },
+    "/api/v1/pagopa-in-numeri/domains/{domain}": {
+      "get": {
+        "tags": [
+          "pagopa-in-numeri"
+        ],
+        "summary": "Get Pagopa Numbers Domain Year",
+        "description": "One year of a domain written once per year (e.g. fatturazione), shaped like the snapshot.",
+        "operationId": "get_pagopa_numbers_domain_year_api_v1_pagopa_in_numeri_domains__domain__get",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_-]{1,64}$",
+              "title": "Domain"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2100,
+              "minimum": 2000,
+              "title": "Year"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PbtnSnapshotOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/pagopa-in-numeri/datasets/{query_data_id}": {
       "get": {
         "tags": [
@@ -17280,6 +17335,11 @@
             "type": "boolean",
             "title": "Missing",
             "default": false
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer",
+            "nullable": true
           }
         },
         "type": "object",
@@ -17312,6 +17372,17 @@
             },
             "type": "object",
             "title": "Datasets"
+          },
+          "years": {
+            "additionalProperties": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Years",
+            "default": {}
           }
         },
         "type": "object",
