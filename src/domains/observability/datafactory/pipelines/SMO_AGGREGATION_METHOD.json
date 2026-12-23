@@ -1,0 +1,351 @@
+{
+    "name": "Configuro la Variabile di inizio",
+    "type": "SetVariable",
+    "dependsOn": [],
+    "policy": {
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "variableName": "date_start",
+        "value": {
+            "value": "@addMinutes(startOfHour(pipeline().parameters.date_trigger), sub(mul(div(int(formatDateTime(pipeline().parameters.date_trigger, 'mm')), 10), 10), 20))",
+            "type": "Expression"
+        }
+    }
+},
+{
+    "name": "Configuro la Variabile di fine",
+    "type": "SetVariable",
+    "dependsOn": [
+        {
+            "activity": "Configuro la Variabile di inizio",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "variableName": "date_end",
+        "value": {
+            "value": "@addMinutes(variables('date_start'), 10)",
+            "type": "Expression"
+        }
+    }
+},
+{
+    "name": "Copia Activate Req_Resp",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Configuro la Variabile di fine",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".set-or-append NORMALIZE_ACTIVATE_REQ_RESP <|\nlet start=datetime('@{variables('date_start')}');\nlet end=datetime('@{variables('date_end')}');\nvw_ActivateReqResp(start, end)",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+},
+{
+    "name": "Copia ClosePayment Req_Resp",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Copia Activate Req_Resp",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".set-or-append NORMALIZE_CLOSE_PAYMENT_REQ_RESP <|\nlet start=datetime('@{variables('date_start')}');\nlet end=datetime('@{variables('date_end')}');\nvw_closePaymentReqResp(start, end)",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+},
+{
+    "name": "Copia demandPayment Req_Resp",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Copia ClosePayment Req_Resp",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".set-or-append NORMALIZE_DEMAND_PAYMENT_REQ_RESP <|\nlet start=datetime('@{variables('date_start')}');\nlet end=datetime('@{variables('date_end')}');\nvw_demandPaymentNotice(start, end)",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+},
+{
+    "name": "Copia paGetPayment Req_Resp",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Copia demandPayment Req_Resp",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".set-or-append NORMALIZE_PA_GET_PAYMENT_REQ_RESP <|\nlet start=datetime('@{variables('date_start')}');\nlet end=datetime('@{variables('date_end')}');\nvw_paGetPaymentReqResp(start, end)",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+},
+{
+    "name": "Copia paVerifyPayment Req_Resp",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Copia paGetPayment Req_Resp",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".set-or-append NORMALIZE_PA_VERIFY_PAYMENT_REQ_RESP <|\nlet start=datetime('@{variables('date_start')}');\nlet end=datetime('@{variables('date_end')}');\nvw_paVerifyPaymentReqResp(start, end)",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+},
+{
+    "name": "Copia pspNotifyPayment Req_Resp",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Copia paVerifyPayment Req_Resp",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".set-or-append NORMALIZE_PSP_NOTIFY_PAYMENT_REQ_RESP <|\nlet start=datetime('@{variables('date_start')}');\nlet end=datetime('@{variables('date_end')}');\nvw_pspNotifyReqResp(start, end)",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+},
+{
+    "name": "Copia sendPaymentOutcome Req_Resp",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Copia pspNotifyPayment Req_Resp",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".set-or-append NORMALIZE_SEND_PAYMENT_REQ_RESP <|\nlet start=datetime('@{variables('date_start')}');\nlet end=datetime('@{variables('date_end')}');\nvw_sendPaymentOutcomeReqResp(start, end)\n",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+},
+{
+    "name": "Copia syncActivatePaGet Req_Resp",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Copia sendPaymentOutcome Req_Resp",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".set-or-append NORMALIZE_SYNC_ACTIVATE_PAGET <|\nlet start=datetime('@{variables('date_start')}');\nlet end=datetime('@{variables('date_end')}');\nvw_syncActivateReqResp(start, end)",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+},
+{
+    "name": "Copia syncVerifyPaVerify Req_Resp",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Copia syncActivatePaGet Req_Resp",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".set-or-append NORMALIZE_SYNC_VERIFY_PAVERIFY <|\nlet start=datetime('@{variables('date_start')}');\nlet end=datetime('@{variables('date_end')}');\nvw_syncVerifyReqResp(start, end)",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+},
+{
+    "name": "Copia verifyPaymentNotice Req_Resp",
+    "type": "AzureDataExplorerCommand",
+    "dependsOn": [
+        {
+            "activity": "Copia syncVerifyPaVerify Req_Resp",
+            "dependencyConditions": [
+                "Completed"
+            ]
+        }
+    ],
+    "policy": {
+        "timeout": "0.12:00:00",
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+    },
+    "userProperties": [],
+    "typeProperties": {
+        "command": {
+            "value": ".set-or-append NORMALIZE_VERIFY_PAYMENT_REQ_RESP <|\nlet start=datetime('@{variables('date_start')}');\nlet end=datetime('@{variables('date_end')}');\nvw_verifyPaymentReqResp(start, end)",
+            "type": "Expression"
+        },
+        "commandTimeout": "00:20:00"
+    },
+    "linkedServiceName": {
+        "referenceName": "${linked_service_adx}",
+        "type": "LinkedServiceReference"
+    }
+}

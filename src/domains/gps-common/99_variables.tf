@@ -139,6 +139,7 @@ variable "pgres_flex_params" {
     zone                                             = number
     backup_retention_days                            = number
     geo_redundant_backup_enabled                     = bool
+    auto_grow_enabled                                = bool
     high_availability_enabled                        = bool
     standby_availability_zone                        = number
     pgbouncer_enabled                                = bool
