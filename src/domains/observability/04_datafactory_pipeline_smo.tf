@@ -329,6 +329,7 @@ resource "azurerm_data_factory_pipeline" "pipeline_PDND_KPI_TPNP" {
 
   name            = "PDND_KPI_TPNP_Pipeline"
   data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+  depends_on      = [azapi_resource.data_factory_global_parameters]
 
   variables = {
     startDate  = "",
@@ -371,6 +372,7 @@ resource "azurerm_data_factory_pipeline" "pipeline_PDND_KPI_DASPO" {
 
   name            = "PDND_KPI_DASPO_Pipeline"
   data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+  depends_on      = [azapi_resource.data_factory_global_parameters]
 
   variables = {
     startDate  = "",
@@ -413,6 +415,7 @@ resource "azurerm_data_factory_pipeline" "pipeline_PDND_KPI_LFDR" {
 
   name            = "PDND_KPI_LFDR_Pipeline"
   data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+  depends_on      = [azapi_resource.data_factory_global_parameters]
 
   variables = {
     startDate  = "",
@@ -455,6 +458,7 @@ resource "azurerm_data_factory_pipeline" "pipeline_PDND_KPI_LSPO" {
 
   name            = "PDND_KPI_LSPO_Pipeline"
   data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+  depends_on      = [azapi_resource.data_factory_global_parameters]
 
   variables = {
     startDate  = "",
@@ -497,6 +501,7 @@ resource "azurerm_data_factory_pipeline" "pipeline_PDND_KPI_NRFDR" {
 
   name            = "PDND_KPI_NRFDR_Pipeline"
   data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+  depends_on      = [azapi_resource.data_factory_global_parameters]
 
   variables = {
     startDate  = "",
@@ -539,6 +544,7 @@ resource "azurerm_data_factory_pipeline" "pipeline_PDND_KPI_TNSPO" {
 
   name            = "PDND_KPI_TNSPO_Pipeline"
   data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+  depends_on      = [azapi_resource.data_factory_global_parameters]
 
   variables = {
     startDate  = "",
@@ -581,6 +587,7 @@ resource "azurerm_data_factory_pipeline" "pipeline_PDND_KPI_WAFDR" {
 
   name            = "PDND_KPI_WAFDR_Pipeline"
   data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+  depends_on      = [azapi_resource.data_factory_global_parameters]
 
   variables = {
     startDate  = "",
@@ -623,6 +630,7 @@ resource "azurerm_data_factory_pipeline" "pipeline_PDND_KPI_WPNFDR" {
 
   name            = "PDND_KPI_WPNFDR_Pipeline"
   data_factory_id = data.azurerm_data_factory.obeserv_data_factory.id
+  depends_on      = [azapi_resource.data_factory_global_parameters]
 
   variables = {
     startDate  = "",
