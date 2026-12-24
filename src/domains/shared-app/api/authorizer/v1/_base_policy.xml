@@ -17,6 +17,12 @@
       </when>
     </choose>
 
+    <!--
+      Per-subscription authorizations are cached for 48h while the domain "store" variable lasts 24h:
+      when the "store" variable expires and the regeneration starts, the previous authorizations are still valid
+      and no request is rejected with 403 during the regeneration.
+    -->
+
     <!-- Executing the main operation -->
     <choose>
 
@@ -24,7 +30,7 @@
       <when condition="@("false".Equals(context.Variables["must_add_in_progress"]))">
 
         <!-- Saving domain authorization variable -->
-        <cache-store-value key="@("authorizer_" + context.Variables["domain_key"])" value="@((string) context.Variables["autorized_entities"])" duration="86400" caching-type="external" />
+        <cache-store-value key="@("authorizer_" + context.Variables["domain_key"])" value="@((string) context.Variables["autorized_entities"])" duration="172800" caching-type="external" />
 
         <!-- Saving domain authorization state variable, but only if expired -->
         <choose>
@@ -46,7 +52,7 @@
         <cache-store-value key="@("authorizer_" + context.Variables["domain"] + "_in_progress")" value="True" duration="60" caching-type="internal" />
 
         <!-- Saving domain authorization variables -->
-        <cache-store-value key="@("authorizer_" + context.Variables["domain_key"])" value="@((string) context.Variables["autorized_entities"])" duration="86400" caching-type="external" />
+        <cache-store-value key="@("authorizer_" + context.Variables["domain_key"])" value="@((string) context.Variables["autorized_entities"])" duration="172800" caching-type="external" />
 
         <!-- Saving domain authorization state variable, but only if expired -->
         <choose>
