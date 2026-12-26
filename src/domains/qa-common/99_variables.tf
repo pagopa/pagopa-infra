@@ -48,6 +48,12 @@ variable "alert_use_opsgenie" {
   description = "Use opsgenie for alerts"
 }
 
+variable "core_sftp_sa_enabled" {
+  type        = bool
+  default     = false
+  description = "Use the core SFTP storage account (managed by the infra team) to host the QA containers"
+}
+
 #
 # postgres variables
 #
