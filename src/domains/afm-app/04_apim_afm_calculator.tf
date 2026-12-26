@@ -51,7 +51,7 @@ locals {
 }
 
 module "apim_afm_calculator_product" {
-  source = "./.terraform/modules/__v3__/api_management_product"
+  source = "./.terraform/modules/__v4__/api_management_product"
 
   product_id   = "afm-calculator"
   display_name = local.apim_afm_calculator_service_api.display_name
@@ -68,7 +68,7 @@ module "apim_afm_calculator_product" {
 }
 
 module "apim_afm_calculator_node_product" {
-  source = "./.terraform/modules/__v3__/api_management_product"
+  source = "./.terraform/modules/__v4__/api_management_product"
 
   product_id   = "afm-node-calculator"
   display_name = local.apim_afm_calculator_service_node_api.display_name

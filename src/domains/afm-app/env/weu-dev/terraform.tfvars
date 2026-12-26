@@ -6,9 +6,6 @@ location               = "westeurope"
 location_short         = "weu"
 location_string        = "West Europe"
 instance               = "dev"
-gh_runner_job_location = "westeurope"
-
-
 ### External resources
 
 monitor_resource_group_name                 = "pagopa-d-monitor-rg"

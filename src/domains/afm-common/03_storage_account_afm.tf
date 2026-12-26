@@ -1,5 +1,5 @@
 module "afm_storage" {
-  source = "./.terraform/modules/__v3__/storage_account"
+  source = "./.terraform/modules/__v4__/storage_account"
 
   name                            = replace("${local.project}-sa", "-", "")
   account_kind                    = var.afm_storage_params.kind

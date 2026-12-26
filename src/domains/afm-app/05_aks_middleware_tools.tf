@@ -1,5 +1,5 @@
 module "tls_checker" {
-  source                              = "./.terraform/modules/__v3__/tls_checker"
+  source                              = "./.terraform/modules/__v4__/tls_checker"
   https_endpoint                      = local.afm_hostname
   alert_name                          = local.afm_hostname
   alert_enabled                       = true
@@ -28,12 +28,11 @@ module "tls_checker" {
 
 module "cert_mounter" {
   depends_on                             = [module.workload_identity_configuration]
-  source                                 = "./.terraform/modules/__v3__/cert_mounter"
+  source                                 = "./.terraform/modules/__v4__/cert_mounter"
   namespace                              = var.domain
   certificate_name                       = replace(local.afm_hostname, ".", "-")
   kv_name                                = data.azurerm_key_vault.kv.name
   tenant_id                              = data.azurerm_subscription.current.tenant_id
-  workload_identity_enabled              = true
   workload_identity_service_account_name = module.workload_identity_configuration.workload_identity_service_account_name
   workload_identity_client_id            = module.workload_identity_configuration.workload_identity_client_id
 }
@@ -42,13 +41,12 @@ module "cert_mounter_haproxy" {
   count = var.env != "prod" ? 1 : 0
 
   depends_on                             = [module.workload_identity_configuration]
-  source                                 = "./.terraform/modules/__v3__/cert_mounter"
+  source                                 = "./.terraform/modules/__v4__/cert_mounter"
   namespace                              = var.domain
   helm_release_name                      = "cert-mounter-haproxy"
   certificate_name                       = replace(local.haproxy_afm_hostname, ".", "-")
   kv_name                                = data.azurerm_key_vault.kv.name
   tenant_id                              = data.azurerm_subscription.current.tenant_id
-  workload_identity_enabled              = true
   workload_identity_service_account_name = module.workload_identity_configuration.workload_identity_service_account_name
   workload_identity_client_id            = module.workload_identity_configuration.workload_identity_client_id
 }
