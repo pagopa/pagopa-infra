@@ -77,3 +77,9 @@ data "azurerm_eventhub_authorization_rule" "pagopa-evh-ns04_fdr-qi-reported-iuv"
   eventhub_name       = "fdr-qi-reported-iuv"
   resource_group_name = "${local.product}-msg-rg"
 }
+
+data "azurerm_api_management_product" "apim_node_for_ecommerce_product" {
+  product_id          = "node-for-ecommerce"
+  api_management_name = local.pagopa_apim_name
+  resource_group_name = local.pagopa_apim_rg
+}

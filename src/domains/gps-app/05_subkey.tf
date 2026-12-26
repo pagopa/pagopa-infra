@@ -80,3 +80,18 @@ resource "azurerm_key_vault_secret" "gpd_payments_helpdesk_subkey_secret" {
   key_vault_id = data.azurerm_key_vault.gps_kv.id
 }
 
+resource "azurerm_api_management_subscription" "gpd_node_for_ecommerce_subkey" {
+  api_management_name = local.pagopa_apim_name
+  resource_group_name = local.pagopa_apim_rg
+  product_id          = data.azurerm_api_management_product.apim_node_for_ecommerce_product.id
+  display_name        = "GPD for Node for Ecommerce"
+  allow_tracing       = false
+  state               = "active"
+}
+
+resource "azurerm_key_vault_secret" "gpd_node_for_ecommerce_subkey_secret" {
+  name         = "gpd-${var.env_short}-node-for-ecommerce-subkey"
+  value        = azurerm_api_management_subscription.gpd_node_for_ecommerce_subkey.primary_key
+  content_type = "text/plain"
+  key_vault_id = data.azurerm_key_vault.gps_kv.id
+}
