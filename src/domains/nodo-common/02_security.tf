@@ -521,12 +521,31 @@ resource "azurerm_key_vault_secret" "ai_instrumentation_key" {
 /**
 API
  */
+data "azurerm_api_management_api" "apim_cache_api" {
+  name                = "${var.env_short}-apim-cache-v1"
+  api_management_name = local.pagopa_apim_name
+  resource_group_name = local.pagopa_apim_rg
+  revision            = "1"
+}
+
 resource "azurerm_api_management_subscription" "apim_cache_subkey" {
   api_management_name = local.pagopa_apim_name
   resource_group_name = local.pagopa_apim_rg
-  api_id              = "${var.env_short}-apim-cache-v1"
+  api_id              = replace(data.azurerm_api_management_api.apim_cache_api.id, ";rev=1", "")
   display_name        = "Subscription APIM Cache for Node Testing-Support"
+  subscription_id     = "apim-cache-v1"
   allow_tracing       = false
   state               = "active"
   user_id             = data.azurerm_api_management_user.pagoapa_core_user.id
+}
+
+resource "azurerm_key_vault_secret" "apim_cache_subkey_kv" {
+  depends_on   = [
+    azurerm_api_management_subscription.apim_cache_subkey
+  ]
+  name         = "apim-cache-subscription-key"
+  value        = azurerm_api_management_subscription.apim_cache_subkey.primary_key
+  content_type = "text/plain"
+
+  key_vault_id = data.azurerm_key_vault.key_vault.id
 }
