@@ -186,17 +186,12 @@ resource "azurerm_key_vault_secret" "azure_data_explorer_re_client_id" {
   }
 }
 
-### TODO migrate in SOPS
-resource "azurerm_key_vault_secret" "azure_data_explorer_re_application_key" {
-  name         = "azure-data-explorer-re-application-key"
-  value        = "<TO UPDATE MANUALLY ON PORTAL>"
-  content_type = "text/plain"
-  key_vault_id = module.key_vault.id
+# migrated in SOPS: now managed by qi-secrets
+removed {
+  from = azurerm_key_vault_secret.azure_data_explorer_re_application_key
 
   lifecycle {
-    ignore_changes = [
-      value,
-    ]
+    destroy = false
   }
 }
 
