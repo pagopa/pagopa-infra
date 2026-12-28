@@ -54,6 +54,12 @@ data "azurerm_servicebus_queue_authorization_rule" "wisp_rpt_timeout_queue" {
   depends_on = [azurerm_servicebus_queue.service_bus_wisp_queue]
 }
 
+data "azurerm_api_management_user" "pagoapa_core_user" {
+  user_id             = "pagopa-core-usr"
+  api_management_name = local.pagopa_apim_name
+  resource_group_name = local.pagopa_apim_rg
+}
+
 /*****************
 Storage Account
 *****************/
@@ -510,4 +516,17 @@ resource "azurerm_key_vault_secret" "ai_instrumentation_key" {
   value        = data.azurerm_application_insights.application_insights.instrumentation_key
   content_type = "text/plain"
   key_vault_id = data.azurerm_key_vault.key_vault.id
+}
+
+/**
+API
+ */
+resource "azurerm_api_management_subscription" "apim_cache_subkey" {
+  api_management_name = local.pagopa_apim_name
+  resource_group_name = local.pagopa_apim_rg
+  api_id              = "${var.env_short}-apim-cache-v1"
+  display_name        = "Subscription APIM Cache for Node Testing-Support"
+  allow_tracing       = false
+  state               = "active"
+  user_id             = data.azurerm_api_management_user.pagoapa_core_user.id
 }
