@@ -70,7 +70,7 @@ AzureDiagnostics
 | extend expectedAvailability = iff(total >= trafficLinear, toreal(highTrafficThreshold), iff(total <= trafficMin, toreal(lowTrafficThreshold), (deltaRatio * (availabilityDelta)) + lowTrafficThreshold))
 | extend availability = ((success * 1.0) / total) * 100
 | project timeslot, availability, threshold=expectedAvailability, total
-| where availability < threshold and total > 10
+| where availability < threshold and total > 2
   QUERY
   )
   severity    = 1

@@ -42,7 +42,7 @@ dns_zone_internal_prefix                  = "internal.platform"
 apim_dns_zone_prefix                      = "platform"
 eventhub_name                             = "nodo-dei-pagamenti-fdr"
 event_name                                = "nodo-dei-pagamenti-tx"
-private_endpoint_network_policies_enabled = false
+private_endpoint_network_policies_enabled = "Disabled"
 
 # common
 cidr_subnet_reporting_fdr = ["10.1.135.0/24"]
@@ -71,4 +71,4 @@ ftp_organization = "80078750587,00488410010,97532760580"
 
 # fdr xml to json
 fdr_xml_to_json_function_subnet                   = ["10.1.182.0/24"]
-fdr_xml_to_json_function_network_policies_enabled = true
+fdr_xml_to_json_function_network_policies_enabled = "Enabled"

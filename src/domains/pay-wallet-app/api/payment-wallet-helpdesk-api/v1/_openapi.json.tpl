@@ -168,30 +168,34 @@
         }
       }
     },
-    "/helpdesk/wallets/{walletId}/deactivationRetryCount": {
-      "patch": {
-        "operationId": "resetWalletDeactivationRetryCount",
+    "/helpdesk/wallets/{walletId}/contractId/deactivation": {
+      "get": {
+        "operationId": "getWalletContractIdDeactivation",
         "tags": [
           "helpdesk"
         ],
-        "summary": "Reset the wallet contract deactivation retry counter",
-        "description": "Set deactivationRetryCount to zero on an existing wallet, regardless of\nits status. A missing counter is initialized to zero. Repeated requests\nsucceed even when the counter is already zero. No other wallet fields\nor DLQ entries are changed, and no deactivation attempt is triggered\ndirectly by this operation.",
+        "summary": "Check the contract ID deactivation of a wallet",
+        "description": "Verify that the contract ID of the given wallet has been successfully\ndeactivated, i.e. a WalletContractIdDeactivatedEvent exists for it.",
         "parameters": [
           {
             "in": "path",
             "name": "walletId",
             "required": true,
-            "description": "Wallet ID as a canonical lowercase UUID",
             "schema": {
-              "type": "string",
-              "format": "uuid",
-              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              "$ref": "#/components/schemas/WalletId"
             }
           }
         ],
         "responses": {
-          "204": {
-            "description": "Counter reset, or already zero"
+          "200": {
+            "description": "Contract ID deactivated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalletContractIdDeactivation"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid wallet ID",
@@ -214,7 +218,7 @@
             }
           },
           "404": {
-            "description": "Wallet not found",
+            "description": "No contract ID deactivation found for the wallet",
             "content": {
               "application/json": {
                 "schema": {
@@ -236,9 +240,201 @@
         }
       }
     },
-    "/helpdesk/wallets/{userId}": {
+    "/helpdesk/wallets/{walletId}": {
       "get": {
-        "operationId": "getWallets",
+        "operationId": "getWalletById",
+        "tags": [
+          "helpdesk"
+        ],
+        "description": "Retrieve the full wallet by its ID",
+        "summary": "Retrieve wallet by id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "walletId",
+            "required": true,
+            "description": "Wallet id",
+            "schema": {
+              "$ref": "#/components/schemas/WalletId"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Wallet details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Wallet"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Formally invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "title": "Bad request",
+                  "status": 400,
+                  "detail": "Invalid input request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Unauthorized request"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No wallet found for input search criteria",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "title": "Not found",
+                  "status": 404,
+                  "detail": "No wallet found for input search criteria"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error handling command",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "title": "Internal Server Error",
+                  "status": 500,
+                  "detail": "There was an error processing the request"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteWallet",
+        "tags": [
+          "helpdesk"
+        ],
+        "summary": "Deactivate the wallet contract and then delete the wallet",
+        "description": "Deactivate the wallet contract and, if successful, also delete\nthe wallet.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "walletId",
+            "required": true,
+            "description": "Wallet ID",
+            "schema": {
+              "$ref": "#/components/schemas/WalletId"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Wallet deleted successfully"
+          },
+          "400": {
+            "description": "Invalid wallet ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No wallet found for input search criteria",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "title": "Not found",
+                  "status": 404,
+                  "detail": "No wallet found for input search criteria"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Wallet found but its status prevents deletions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "title": "Unable to deactivate wallet contract",
+                  "status": 409,
+                  "detail": "Wallet is VALIDATED"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Database error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "title": "Bad Gateway",
+                  "status": 502,
+                  "detail": "Unable to deactivate wallet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/helpdesk/users/{userId}/wallets": {
+      "get": {
+        "operationId": "getWalletsByUserId",
         "tags": [
           "helpdesk"
         ],
@@ -370,6 +566,25 @@
           "continuationCursor"
         ]
       },
+      "WalletContractIdDeactivation": {
+        "type": "object",
+        "description": "Successful contract ID deactivation of a wallet",
+        "properties": {
+          "deactivatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "timestamp of the successful contractId deactivation"
+          },
+          "npgResponseCode": {
+            "type": "string",
+            "description": "NPG response code recorded in the contractId deactivation event"
+          }
+        },
+        "required": [
+          "deactivatedAt",
+          "npgResponseCode"
+        ]
+      },
       "WalletContractIdDeactivationDlqDetail": {
         "type": "object",
         "description": "Wallet entry from the DLQ. If there are no matching events, contractId\nand deactivationErrors are omitted. If matching event data is malformed,\nboth detail fields are also omitted.",
@@ -381,6 +596,11 @@
           "contractId": {
             "type": "string",
             "description": "Latest contract ID whose deactivation failed; omitted when event details are unavailable"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "DLQ event creation timestamp"
           },
           "deactivationErrors": {
             "type": "array",
@@ -411,6 +631,11 @@
           "npgErrorCode": {
             "type": "string",
             "description": "Application error code received from NPG, when available"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "timestamp of when the error was generated"
           }
         },
         "required": [
@@ -433,6 +658,212 @@
           "version": "1.0.0"
         }
       },
+      "Wallet": {
+        "type": "object",
+        "required": [
+          "id",
+          "userId",
+          "status",
+          "paymentMethodId",
+          "contractId",
+          "validationOperationResult",
+          "validationOperationType",
+          "validationErrorCode",
+          "errorReason",
+          "applications",
+          "details",
+          "clients",
+          "version",
+          "creationDate",
+          "updateDate",
+          "onboardingChannel",
+          "ttl",
+          "deactivationRetryCount"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/WalletId"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "paymentMethodId": {
+            "type": "string"
+          },
+          "contractId": {
+            "type": "string",
+            "nullable": true
+          },
+          "validationOperationResult": {
+            "type": "string",
+            "nullable": true
+          },
+          "validationOperationType": {
+            "type": "string",
+            "nullable": true
+          },
+          "validationErrorCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "errorReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "applications": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WalletApplication"
+            }
+          },
+          "details": {
+            "type": "object",
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WalletCardDetails"
+              },
+              {
+                "$ref": "#/components/schemas/WalletPayPalDetails"
+              }
+            ]
+          },
+          "clients": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WalletClient"
+            }
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "onboardingChannel": {
+            "type": "string"
+          },
+          "ttl": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "deactivationRetryCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        }
+      },
+      "WalletApplication": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "creationDate",
+          "updateDate",
+          "metadata"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        }
+      },
+      "WalletClient": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "WalletCardDetails": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "bin",
+          "lastFourDigits",
+          "expiryDate",
+          "brand",
+          "paymentInstrumentGatewayId"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "CARDS"
+            ]
+          },
+          "bin": {
+            "type": "string"
+          },
+          "lastFourDigits": {
+            "type": "string"
+          },
+          "expiryDate": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "paymentInstrumentGatewayId": {
+            "type": "string"
+          }
+        }
+      },
+      "WalletPayPalDetails": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "maskedEmail",
+          "pspId",
+          "pspBusinessName"
+        ],
+        "properties": {
+          "maskedEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "pspId": {
+            "type": "string"
+          },
+          "pspBusinessName": {
+            "type": "string"
+          }
+        }
+      },
       "WalletsDetails": {
         "type": "object",
         "properties": {
@@ -452,8 +883,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string",
-            "description": "wallet unique identifier"
+            "$ref": "#/components/schemas/WalletId"
           },
           "status": {
             "type": "string",
@@ -464,8 +894,7 @@
           },
           "applications": {
             "type": "array",
-            "minLength": 1,
-            "description": "list of all applications for the wallet",
+            "description": "List of all applications for the wallet; empty when none are associated.",
             "items": {
               "$ref": "#/components/schemas/WalletApplicationInfo"
             }
@@ -482,6 +911,12 @@
           "applications",
           "onboardingChannel"
         ]
+      },
+      "WalletId": {
+        "description": "Wallet ID as a canonical lowercase UUID",
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
       },
       "WalletApplicationInfo": {
         "type": "object",

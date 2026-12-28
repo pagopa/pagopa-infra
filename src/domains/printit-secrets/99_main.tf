@@ -2,23 +2,23 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "<= 3.106.0"
+      version = "~> 4.16"
     }
     azuread = {
       source  = "hashicorp/azuread"
-      version = "<= 2.47.0"
+      version = "~> 3.1.0"
     }
     null = {
       source  = "hashicorp/null"
-      version = "<= 3.2.1"
+      version = "<= 3.2.3"
     }
     external = {
       source  = "hashicorp/external"
-      version = "<= 2.2.3"
+      version = "<= 2.3.4"
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "<= 2.16.1"
+      version = "<= 2.33.0"
     }
   }
 
@@ -41,3 +41,9 @@ provider "kubernetes" {
 data "azurerm_subscription" "current" {}
 
 data "azurerm_client_config" "current" {}
+
+module "__v4__" {
+  # v9.0.1
+  source = "git::https://github.com/pagopa/terraform-azurerm-v4?ref=498aa770edfe95264936e9e8f7e209322e4a3820"
+}
+

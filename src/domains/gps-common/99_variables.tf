@@ -139,6 +139,7 @@ variable "pgres_flex_params" {
     zone                                             = number
     backup_retention_days                            = number
     geo_redundant_backup_enabled                     = bool
+    auto_grow_enabled                                = bool
     high_availability_enabled                        = bool
     standby_availability_zone                        = number
     pgbouncer_enabled                                = bool
@@ -239,6 +240,11 @@ variable "gpd_db_name" {
   type        = string
   description = "Name of the DB to connect to"
   default     = "apd"
+}
+
+variable "gpd_lifecycle_management_schedule_activated" {
+  type        = bool
+  description = "Whether the GPD lifecycle management schedule trigger is active."
 }
 
 variable "gpd_upload_status_ttl" {

@@ -23,7 +23,7 @@ resource "azurerm_api_management_api_version_set" "api_fdr_2_event_hub_api" {
 
 
 module "apim_api_fdr_2_event_hub_api" {
-  source = "./.terraform/modules/__v3__/api_management_api"
+  source = "./.terraform/modules/__v4__/api_management_api"
 
   name                  = "${local.project}-fdr-2-event-hub-api"
   api_management_name   = local.pagopa_apim_name

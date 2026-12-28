@@ -8,7 +8,6 @@ location_itn       = "italynorth"
 location_itn_short = "itn"
 instance           = "dev"
 
-
 ### External resources
 
 monitor_resource_group_name                 = "pagopa-d-monitor-rg"
@@ -66,6 +65,7 @@ pgres_flex_params = {
   zone                                             = 1
   backup_retention_days                            = 7
   geo_redundant_backup_enabled                     = false
+  auto_grow_enabled                                = false
   create_mode                                      = "Default"
   high_availability_enabled                        = false
   standby_availability_zone                        = 2
@@ -194,3 +194,5 @@ pgflex_storico_params = {
   max_worker_processes                   = 16
   storage_mb                             = 32768
 }
+
+gpd_lifecycle_management_schedule_activated = true

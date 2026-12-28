@@ -2,23 +2,23 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "<= 3.106.0"
+      version = "~> 4.16"
     }
     azuread = {
       source  = "hashicorp/azuread"
-      version = "<= 2.47.0"
+      version = "~> 3.1.0"
     }
     null = {
       source  = "hashicorp/null"
-      version = "<= 3.2.1"
+      version = "<= 3.2.3"
     }
     external = {
       source  = "hashicorp/external"
-      version = "<= 2.2.3"
+      version = "<= 2.3.4"
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "<= 2.16.1"
+      version = "<= 2.33.0"
     }
   }
 
@@ -42,7 +42,6 @@ data "azurerm_subscription" "current" {}
 
 data "azurerm_client_config" "current" {}
 
-module "__v3__" {
-  # v8.60.0
-  source = "git::https://github.com/pagopa/terraform-azurerm-v3?ref=551a56a4bf841cd431b51ec951639e74260daf6a"
+module "__v4__" {
+  source = "git::https://github.com/pagopa/terraform-azurerm-v4?ref=b7f9217e580b2b14913aecd052a1c3687e860a5d"
 }

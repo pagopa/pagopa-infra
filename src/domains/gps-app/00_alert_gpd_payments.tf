@@ -12,10 +12,10 @@ resource "azurerm_monitor_scheduled_query_rules_alert" "opex_pagopa-gpd-payments
   }
 
   data_source_id = data.azurerm_api_management.apim.id
-  description    = "Response time for /gpd-payments/api is less than or equal to 1.5s - https://portal.azure.com/?l=en.en-us#@pagopait.onmicrosoft.com/dashboard/arm/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourcegroups/dashboards/providers/microsoft.portal/dashboards/pagopa-p-opex_pagopa-gpd-payments"
+  description    = "Response time for /gpd-payments/api is greater than or equal to 8s - https://portal.azure.com/?l=en.en-us#@pagopait.onmicrosoft.com/dashboard/arm/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourcegroups/dashboards/providers/microsoft.portal/dashboards/pagopa-p-opex_pagopa-gpd-payments"
   enabled        = true
   query = (<<-QUERY
-let threshold = 1500;
+let threshold = 8000;
 AzureDiagnostics
 | where url_s matches regex "/gpd-payments/api"
 | summarize
@@ -83,10 +83,10 @@ resource "azurerm_monitor_scheduled_query_rules_alert" "opex_pagopa-gpd-payments
   }
 
   data_source_id = data.azurerm_api_management.apim.id
-  description    = "Response time for /gpd/payments-receipts-service is less than or equal to 1.5s - https://portal.azure.com/?l=en.en-us#@pagopait.onmicrosoft.com/dashboard/arm/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourcegroups/dashboards/providers/microsoft.portal/dashboards/pagopa-p-opex_pagopa-gpd-payments"
+  description    = "Response time for /gpd/payments-receipts-service is greater than or equal to 8s - https://portal.azure.com/?l=en.en-us#@pagopait.onmicrosoft.com/dashboard/arm/subscriptions/b9fc9419-6097-45fe-9f74-ba0641c91912/resourcegroups/dashboards/providers/microsoft.portal/dashboards/pagopa-p-opex_pagopa-gpd-payments"
   enabled        = true
   query = (<<-QUERY
-let threshold = 1500;
+let threshold = 8000;
 AzureDiagnostics
 | where apiId_s == 'p-gpd-payments-rest-api-aks-v1'
 | where url_s matches regex '/gpd/payments-receipts-service'
@@ -127,15 +127,15 @@ AzureDiagnostics
 | where url_s matches regex '/gpd/payments-receipts-service'
 | summarize
     Total=count(),
-    Success=count(responseCode_d < 500)
-    by bin(TimeGenerated, 5m)
+    Success=count(responseCode_d < 500 and responseCode_d != 0)
+    by bin(TimeGenerated, 7m)
 | extend availability=toreal(Success) / Total
 | where availability < threshold
   QUERY
   )
   severity    = 1
   frequency   = 5
-  time_window = 5
+  time_window = 7
   trigger {
     operator  = "GreaterThanOrEqual"
     threshold = 1

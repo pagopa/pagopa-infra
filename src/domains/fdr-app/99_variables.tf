@@ -127,8 +127,9 @@ variable "cidr_subnet_reporting_fdr" {
 }
 
 variable "private_endpoint_network_policies_enabled" {
-  type        = bool
+  type        = string
   description = "Enables or network policies for private endpoints in Azure."
+  default     = "Disabled"
 }
 
 variable "reporting_fdr_function_always_on" {
@@ -254,9 +255,9 @@ variable "fdr_xml_to_json_function_subnet" {
 }
 
 variable "fdr_xml_to_json_function_network_policies_enabled" {
-  type        = bool
+  type        = string
   description = "Network policies enabled"
-  default     = false
+  default     = "Disabled"
 }
 
 variable "ftp_organization" {
