@@ -41,9 +41,6 @@
         </when>
     </choose>
 
-    <!-- Removing locking state variable -->
-    <cache-remove-value key="@("authorizer_" + context.Variables["domain"] + "_in_progress")" caching-type="internal" />
-
     <!-- Look up for cached authorized entity list stringified -->
     <cache-lookup-value variable-name="cached_authorized_entities" key="@((string)context.Variables["authorization_cache_key"])" caching-type="external" default-value="value-not-set-cached_authorized_entities" />
 
@@ -54,13 +51,13 @@
     <choose>
         <!--
           Return a 403 Forbidden error if:
-          - first condition -> the caching of the authorizations for the required domain is currently in progress.
-          - second condition -> there is not valid authorization for the required domain cached after the caching operation.
-          - third condition -> there is a valid authorization for the required domain but it does not authorize the passed entity.
+          - first condition -> there is not valid authorization for the required domain cached.
+          - second condition -> there is a valid authorization for the required domain but it does not authorize the passed entity.
           The last condition is enforced only if the cached authorization does not contains the wildcard value (*)
+          An in-progress cache regeneration does not cause a 403: the per-subscription authorizations are cached with
+          a longer TTL than the domain "store" variable, so the previous values are still valid while the regeneration runs.
         -->
-        <when condition="@(context.Variables.ContainsKey("authorizer_domain_in_progress") ||
-          !context.Variables.ContainsKey("cached_authorized_entities") ||
+        <when condition="@(!context.Variables.ContainsKey("cached_authorized_entities") ||
           (context.Variables.ContainsKey("cached_authorized_entities") && !((string)context.Variables["cached_authorized_entities"]).Contains((string)context.Variables["auth_entity"])) )">
             <choose>
                 <when condition="@(!((string)context.Variables["cached_authorized_entities"]).Contains("#*#;;"))">
