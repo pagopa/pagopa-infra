@@ -2,6 +2,17 @@
     <inbound>
         <base />
          <set-variable name="transactionId" value="@(context.Request.MatchedParameters["idTransaction"])" />
+        <set-variable name="maskedSubscriptionKey" value="@{
+            string key = context.Request.Headers.GetValueOrDefault("x-api-key", context.Request.Headers.GetValueOrDefault("Ocp-Apim-Subscription-Key", ""));
+            if (string.IsNullOrEmpty(key)) { return "missing"; }
+            return key.Length > 8 ? key.Substring(0, 4) + "****" + key.Substring(key.Length - 4) : "****";
+        }" />
+        <trace source="ecommerce_redirect_outcome" severity="information">
+            <message>Redirect outcome request received</message>
+            <metadata name="idTransaction" value="@((string)context.Variables["transactionId"])" />
+            <metadata name="subscriptionKey" value="@((string)context.Variables["maskedSubscriptionKey"])" />
+            <metadata name="subscriptionId" value="@(context.Subscription?.Id ?? "-")" />
+        </trace>
         <!-- start request validation
         <validate-content unspecified-content-type-action="prevent" max-size="102400" size-exceeded-action="prevent" errors-variable-name="requestBodyValidation">
            <content type="application/json" validate-as="json" action="prevent" />
@@ -99,6 +110,19 @@
     <outbound />
     <on-error>
         <base />
+        <set-variable name="maskedSubscriptionKey" value="@{
+            string key = context.Request.Headers.GetValueOrDefault("x-api-key", context.Request.Headers.GetValueOrDefault("Ocp-Apim-Subscription-Key", ""));
+            if (string.IsNullOrEmpty(key)) { return "missing"; }
+            return key.Length > 8 ? key.Substring(0, 4) + "****" + key.Substring(key.Length - 4) : "****";
+        }" />
+        <trace source="ecommerce_redirect_outcome" severity="error">
+            <message>Redirect outcome error</message>
+            <metadata name="idTransaction" value="@(context.Request.MatchedParameters.GetValueOrDefault("idTransaction", "-"))" />
+            <metadata name="subscriptionKey" value="@((string)context.Variables["maskedSubscriptionKey"])" />
+            <metadata name="subscriptionId" value="@(context.Subscription?.Id ?? "-")" />
+            <metadata name="errorSource" value="@(context.LastError?.Source ?? "-")" />
+            <metadata name="errorReason" value="@(context.LastError?.Reason ?? "-")" />
+        </trace>
          <choose>
             <when condition="@(context.LastError.Source == "validate-content")">
                 <return-response>
